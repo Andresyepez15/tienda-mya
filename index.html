@@ -397,7 +397,10 @@ p { margin: 0; }
 .footer__legal { padding-block: 0 20px; font-size: 12px; line-height: 1.55; color: #8f9abb; }
 .footer__legal p { margin: 0; max-width: 1100px; }
 .footer__legal b { color: #c4ccdf; }
-.pnote--img { font-size: 12px; }
+.gal__cap { margin: 10px 2px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.gal__cap a { color: var(--navy); font-weight: 600; }
+.notas { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.notas b { color: var(--ink); }
 .footer__bottom { border-top: 1px solid rgba(255,255,255,.08); }
 .footer__bottom .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 18px; font-size: 13px; color: #8f9abb; }
 
@@ -1803,6 +1806,7 @@ const TIENDA = {
             ${isRef(i) ? '<span class="gal__tag">Imagen de referencia</span>' : ''}
             <span class="gal__hint"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Pase el cursor para ampliar</span>` : icon(i)}
           </div>
+          ${i.f ? `<p class="gal__cap">Foto de referencia: puede no ser idéntica al producto entregado. <a href="#notas">Ver notas</a></p>` : ''}
         </div>
         <div class="pinfo">
           ${i.b ? `<a class="card__brand" href="#" data-brand="${esc(i.b)}">${esc(i.b)}</a>` : `<span class="card__brand">${esc(i.sc)}</span>`}
@@ -1828,6 +1832,7 @@ const TIENDA = {
         <a href="#especificaciones">Especificaciones</a>
         <a href="#descripcion">Descripción</a>
         <a href="#documentos">Documentos</a>
+        <a href="#notas">Notas</a>
         <a href="#relacionados">Más para usted</a>
       </nav>
 
@@ -1843,8 +1848,6 @@ const TIENDA = {
           <dl class="sp__grid">${base.map(cell).join('')}</dl>
           ${groups.map(([g, rows]) => `<h3>${esc(g)}</h3><dl class="sp__grid">${rows.map(cell).join('')}</dl>`).join('')}
         </div>
-        ${i.f ? `<p class="pnote pnote--img">${isRef(i) ? 'Imagen de referencia, solo ilustrativa: el producto entregado puede diferir en color, diseño, marca, medida o acabado, y no es una fotografía del artículo exacto. Los accesorios, cables, empaques, herrajes o complementos que aparezcan en la imagen y no estén en la descripción no se incluyen. Valide la referencia y las características antes de comprar.' : 'Imagen tomada de la información publicada por el fabricante, con fines informativos. Los accesorios, cables, empaques o complementos que aparezcan en la imagen y no estén en la descripción no se incluyen. Valide la referencia y las características antes de comprar.'}${i.b ? ' ' + esc(i.b) + ' y sus logos son marcas de sus titulares; su mención no implica vínculo, patrocinio ni representación oficial.' : ''}</p>` : ''}
-        ${F && F.x ? `<p class="pnote">Datos tomados de la referencia comercial del artículo. Si necesita un dato técnico adicional, pregúntenos al cotizar.</p>` : F ? `<p class="pnote">Las características pueden variar entre lotes del fabricante.</p>` : pending}
       </section>
 
       <section class="psec" id="descripcion" aria-labelledby="h-desc">
@@ -1871,6 +1874,19 @@ const TIENDA = {
             ${(F.doc || []).map(([t, u]) => `<tr><td>${esc(t)}<small>Documento publicado por el fabricante</small></td><td><a class="btn btn--sm btn--line" href="${esc(u)}" target="_blank" rel="noopener"><svg class="ic ic--s" aria-hidden="true"><use href="#i-doc"/></svg>Abrir</a></td></tr>`).join('')}
           </tbody>
         </table>` : '<p class="pnote">Los documentos del fabricante (ficha técnica, certificados) se publicarán aquí en cuanto los confirmemos.</p>'}
+      </section>
+
+      <section class="psec" id="notas" aria-labelledby="h-notas">
+        <h2 id="h-notas">Notas</h2>
+        <ul class="notas">
+          ${i.f ? `<li><b>Foto de referencia.</b> La fotografía es ilustrativa y puede no ser idéntica al producto entregado: puede diferir en color, diseño, empaque, medida, acabado o marca${isRef(i) ? ' y corresponde al tipo de producto, no necesariamente al artículo exacto' : ', y proviene de la información publicada por el fabricante'}.</li>` : ''}
+          <li><b>Contenido.</b> Solo se incluye lo indicado en el nombre y la descripción. Los accesorios, cables, empaques, herrajes o complementos que aparezcan en la foto y no estén descritos no se incluyen.</li>
+          <li><b>Datos técnicos.</b> ${F && F.x ? 'Se toman de la referencia comercial del artículo y de la información publicada por el fabricante.' : 'Las características pueden variar entre lotes del fabricante.'} Valide la referencia y las características antes de comprar; si necesita un dato adicional, pregúntenos al cotizar.</li>
+          ${groups.some(([g]) => /certific/i.test(g)) ? '<li><b>Certificaciones.</b> Corresponden a la línea del fabricante y su vigencia debe confirmarse en el certificado; solicítelo al cotizar.</li>' : ''}
+          ${i.b ? `<li><b>Marca.</b> ${esc(i.b)} y su logotipo son marcas de su titular. Su mención identifica el producto que se comercializa y no implica vínculo, patrocinio ni representación oficial.</li>` : ''}
+          <li><b>Precio.</b> Precio de lista en pesos colombianos, sujeto a confirmación al cotizar y a disponibilidad.</li>
+          <li><b>Imágenes y contenido.</b> Si es titular de una imagen o dato y desea que se retire o corrija, escríbanos por WhatsApp y lo atenderemos de inmediato.</li>
+        </ul>
       </section>
 
       <div id="relacionados" class="psec">
