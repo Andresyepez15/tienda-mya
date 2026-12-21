@@ -187,7 +187,7 @@ p { margin: 0; }
 .top { padding: 0; }
 .top__grid { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 28fr); column-gap: 2%; align-items: stretch; }
 .top__banner { display: block; line-height: 0; background: #1a8a3a; }
-.top__banner img { display: block; width: 100%; height: auto; }
+.top__banner img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 302; object-fit: cover; object-position: 50% 22%; }
 .sec--shelf { padding-top: 34px; }
 .sec--shelf .sec__head { margin-bottom: 16px; }
 .sec--shelf .sec__head h2 { font-size: clamp(20px, 1.8vw, 26px); }
@@ -915,7 +915,7 @@ p { margin: 0; }
   <section class="top" aria-label="Inicio">
     <h1 class="sr">Materiales eléctricos para obra, hogar e industria en Barranquilla</h1>
     <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
-      <img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="100vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="465" fetchpriority="high">
+      <img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="100vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="302" fetchpriority="high">
     </a>
   </section>
   <section class="sec cats-first" aria-labelledby="cat-h">
