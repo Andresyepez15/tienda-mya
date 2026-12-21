@@ -153,43 +153,11 @@ p { margin: 0; }
 .mega__feat strong { color: var(--txt); }
 
 /* ---------- héroe ---------- */
-.hero { padding: 24px 0 8px; }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 20px; }
-.hero__copy { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 100% 100%, #2f4278 0%, var(--navy) 46%, var(--navy-d) 100%); color: #fff; border-radius: var(--r-lg); padding: 52px 48px 40px; display: flex; flex-direction: column; isolation: isolate; min-height: 560px; }
-.hero__copy::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 36px 36px; mask-image: radial-gradient(90% 80% at 90% 100%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(90% 80% at 90% 100%, #000 20%, transparent 75%); }
-.hero__copy::after { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; bottom: -200px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,148,29,.55), rgba(247,148,29,0)); filter: blur(10px); }
-.hero__circuit { position: absolute; right: 0; bottom: 0; width: 62%; height: auto; z-index: -1; pointer-events: none; }
-.hero__circuit path { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 1.5; }
-.hero__circuit .pulse { stroke: var(--orange); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 14 400; animation: run 4.5s linear infinite; filter: drop-shadow(0 0 6px rgba(247,148,29,.9)); }
-.hero__circuit .pulse:nth-of-type(5) { animation-delay: -1.6s; animation-duration: 5.5s; }
-.hero__circuit .pulse:nth-of-type(6) { animation-delay: -3.1s; animation-duration: 6.5s; }
-.hero__circuit circle { fill: var(--navy-d); stroke: rgba(247,148,29,.7); stroke-width: 2; }
 @keyframes run { from { stroke-dashoffset: 414; } to { stroke-dashoffset: 0; } }
 .eyebrow { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font-size: 13px; font-weight: 600; color: #dfe5f4; }
 .eyebrow b { background: var(--orange); color: var(--navy-d); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; }
-.hero h1 { font-size: clamp(34px, 3.9vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; margin: 22px 0 18px; font-stretch: 88%; }
-.hero h1 em { font-style: normal; color: var(--orange); }
-.hero__lead { font-size: 17px; color: #c9d1e6; max-width: 34em; }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero__stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 34px; margin-top: auto; padding-top: 36px; }
-.hero__stats strong { display: block; font-size: 34px; font-weight: 800; color: #fff; line-height: 1; font-stretch: 90%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.hero__stats span { font-size: 13px; color: #aeb8d3; }
 
-.stage { position: relative; overflow: hidden; border-radius: var(--r-lg); background: radial-gradient(70% 60% at 55% 55%, #ffffff 0%, #f3f6fb 55%, #e6ecf5 100%); min-height: 560px; isolation: isolate; }
-.stage::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(rgba(31,43,77,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(31,43,77,.06) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(75% 70% at 50% 50%, transparent 30%, #000 100%); -webkit-mask-image: radial-gradient(75% 70% at 50% 50%, transparent 30%, #000 100%); }
-.stage__word { position: absolute; left: -0.04em; bottom: -0.2em; z-index: -1; font-size: clamp(90px, 11vw, 168px); font-weight: 800; font-stretch: 80%; letter-spacing: -0.04em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(31,43,77,.13); white-space: nowrap; }
-.stage__tabs { position: absolute; top: 18px; left: 18px; right: 18px; z-index: 5; display: flex; gap: 8px; }
-.stage__tab { position: relative; overflow: hidden; border: 0; background: rgba(255,255,255,.85); box-shadow: 0 1px 2px rgba(20,28,51,.08), inset 0 0 0 1px var(--line); border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 13.5px; color: var(--muted); transition: color .2s, background .2s; white-space: nowrap; }
-.stage__tab.on { color: var(--txt); background: #fff; }
-.stage__tab i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
-.stage__tab.on i { animation: fill var(--dur, 7s) linear forwards; }
-.stage.paused .stage__tab.on i { animation-play-state: paused; }
 @keyframes fill { to { transform: scaleX(1); } }
-.stage__head { position: absolute; left: 26px; bottom: 26px; z-index: 6; max-width: 44%; }
-.stage__head small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-ink); margin-bottom: 6px; }
-.stage__head h2 { font-size: clamp(20px, 1.8vw, 26px); color: var(--txt); font-weight: 800; }
-.stage__head a { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 700; color: var(--txt); text-decoration: none; font-size: 14px; border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
-.stage__items { position: absolute; inset: 0; }
 .prod { position: absolute; transition: opacity .55s var(--ease), transform .7s var(--ease); opacity: 0; transform: translateY(26px) scale(.96); transition-delay: calc(var(--i, 0) * 90ms); }
 .prod.in { opacity: 1; transform: none; }
 .prod.out { opacity: 0; transform: translateY(-14px) scale(.98); transition-delay: calc(var(--i, 0) * 40ms); }
@@ -210,6 +178,22 @@ p { margin: 0; }
 .p4 .tag { bottom: -8%; left: 0; transform: none; }
 
 /* ---------- ventajas ---------- */
+.top { padding: 16px 0 4px; }
+.top__grid { display: grid; grid-template-columns: minmax(0, 28fr) minmax(0, 70fr); column-gap: 2%; align-items: stretch; }
+.side { display: flex; flex-direction: column; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 6px; overflow: hidden; }
+.side a { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--txt); text-decoration: none; transition: background .15s, color .15s; }
+.side a:hover, .side a:focus-visible { background: var(--orange-t); color: var(--orange-ink); }
+.side a .ic { width: 18px; height: 18px; flex: none; color: var(--orange-d); }
+.side a > span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side a .go { width: 14px; height: 14px; opacity: .45; }
+.side a.all { font-weight: 800; }
+.top__banner { display: block; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); line-height: 0; background: #1a8a3a; }
+.top__banner img { display: block; width: 100%; height: auto; }
+.sec--shelf { padding-top: 34px; }
+.sec--shelf .sec__head { margin-bottom: 16px; }
+.sec--shelf .sec__head h2 { font-size: clamp(20px, 1.8vw, 26px); }
+.shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.shelf > .card:nth-child(n+6) { display: none; }
 .perks { padding: 12px 0 8px; }
 .perks__row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); background: #fff; border-radius: var(--r); box-shadow: var(--shadow); }
 .perk { display: flex; gap: 14px; align-items: center; padding: 20px 22px; }
@@ -645,6 +629,8 @@ p { margin: 0; }
 .rel + .rel { padding-top: 28px; }
 .rel__more { margin-top: 18px; text-align: center; }
 @media (max-width: 1240px) {
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shelf > .card:nth-child(n+5) { display: none; }
   .pdp__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .rel .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -662,7 +648,6 @@ p { margin: 0; }
 
 @media (max-width: 1240px) {
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #dest-grid > .card:nth-child(n+9) { display: none; }
   .results.grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .logos { --per: 4; }
   .menu__note { display: none; }
@@ -680,9 +665,6 @@ p { margin: 0; }
   .header__actions { grid-column: 3; }
   .search { grid-column: 1 / -1; grid-row: 2; margin-bottom: 14px; }
   .search select { display: none; }
-  .hero__grid { grid-template-columns: 1fr; }
-  .hero__copy { min-height: 0; padding: 40px 32px 32px; }
-  .stage { min-height: 540px; }
   .perks__row { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .perk:nth-child(3) { border-left: 0; }
   .perk:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -722,20 +704,6 @@ p { margin: 0; }
   .search input { padding-left: 18px; }
   .menu__all { padding: 0 14px; margin-right: 6px; }
   .menu__all span { display: none; }
-  .hero { padding-top: 14px; }
-  .hero__grid { gap: 12px; }
-  .hero__copy { padding: 30px 22px 26px; }
-  .hero h1 { margin: 16px 0 12px; }
-  .hero__lead { font-size: 15.5px; }
-  .hero__ctas .btn { flex: 1; }
-  .hero__stats { gap: 22px; padding-top: 26px; }
-  .hero__stats strong { font-size: 26px; }
-  .stage { min-height: 0; aspect-ratio: 4 / 4.7; }
-  .stage__tabs { overflow-x: auto; scrollbar-width: none; left: 12px; right: 0; top: 12px; padding-right: 12px; }
-  .stage__tabs::-webkit-scrollbar { display: none; }
-  .stage__tab { font-size: 12.5px; padding: 7px 12px; }
-  .stage__head { left: 18px; bottom: 16px; max-width: 58%; }
-  .stage__head h2 { font-size: 18px; }
   .prod.p1 { left: 1%; top: 14%; width: 60%; }
   .prod.p2 { right: 1%; top: 13%; width: 40%; }
   .prod.p3 { right: 2%; top: auto; bottom: 4%; width: 40%; }
@@ -743,7 +711,6 @@ p { margin: 0; }
   .tag { font-size: 12px; gap: 6px; padding: 4px 4px 4px 10px; }
   .tag span { display: none; }
   .tag button { width: 26px; height: 26px; }
-  .stage__word { font-size: 84px; }
   .perks__row { grid-template-columns: 1fr; }
   .perk { padding: 14px 16px; }
   .perk + .perk { border-left: 0; border-top: 1px solid var(--line); }
@@ -755,7 +722,6 @@ p { margin: 0; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .grid, .results.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  #dest-grid > .card:nth-child(n+7) { display: none; }
   .card__body { padding: 10px 10px 12px; }
   .card__name { font-size: 13.5px; }
   .card__foot { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -791,6 +757,13 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 900px) {
+  .top { padding-top: 10px; }
+  .top__grid { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .shelf > .card:nth-child(n+5) { display: none; }
 }
 </style>
 <style>
@@ -901,38 +874,13 @@ p { margin: 0; }
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <svg class="hero__circuit" viewBox="0 0 420 300" aria-hidden="true">
-          <path d="M0 250 H120 L160 210 H300 L340 170 H420"/>
-          <path d="M60 300 V270 L100 230 H220 L260 270 H420"/>
-          <path d="M180 300 V250 L220 210 V120 L260 80 H420"/>
-          <path class="pulse" d="M0 250 H120 L160 210 H300 L340 170 H420"/>
-          <path class="pulse" d="M60 300 V270 L100 230 H220 L260 270 H420"/>
-          <path class="pulse" d="M180 300 V250 L220 210 V120 L260 80 H420"/>
-          <circle cx="160" cy="210" r="5"/><circle cx="340" cy="170" r="5"/><circle cx="100" cy="230" r="5"/><circle cx="220" cy="120" r="5"/><circle cx="260" cy="270" r="5"/>
-        </svg>
-        <span class="eyebrow"><b>Barranquilla</b>Distribuidor de material eléctrico</span>
-        <h1 id="hero-h">Todo el material eléctrico para su obra, <em>con precio a la vista.</em></h1>
-        <p class="hero__lead">Cable, tubería, iluminación LED, breakers y tableros de las marcas que usa el electricista. Busque, arme su lista y envíela cotizada por WhatsApp.</p>
-        <div class="hero__ctas">
-          <a class="btn btn--orange" href="#catalogo" data-cat="">Ver el catálogo <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--ghost" href="#" data-wa>Cotizar por WhatsApp</a>
-          <button class="btn btn--ghost" type="button" data-scan><svg class="ic ic--s" aria-hidden="true"><use href="#i-camera"/></svg>Escanear un producto</button>
-        </div>
-        <div class="hero__stats">
-          <div><strong data-count="items">0</strong><span>productos con precio</span></div>
-          <div><strong data-count="brands">0</strong><span>marcas</span></div>
-          <div><strong data-count="cats">0</strong><span>categorías</span></div>
-        </div>
-      </div>
-      <div class="stage" id="stage" aria-roledescription="vitrina" aria-label="Productos destacados">
-        <div class="stage__tabs" role="tablist" id="stage-tabs" aria-label="Líneas"></div>
-        <div class="stage__word" id="stage-word" aria-hidden="true"></div>
-        <div class="stage__items" id="stage-items"></div>
-        <div class="stage__head" id="stage-head" aria-live="polite"></div>
-      </div>
+  <section class="top" aria-label="Inicio">
+    <div class="wrap top__grid">
+      <h1 class="sr">Materiales eléctricos para obra, hogar e industria en Barranquilla</h1>
+      <nav class="side" id="side" aria-label="Categorías de productos"></nav>
+      <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
+        <img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="(max-width: 900px) 100vw, 70vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="745" fetchpriority="high">
+      </a>
     </div>
   </section>
 
@@ -963,15 +911,7 @@ p { margin: 0; }
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="dest-h">
-    <div class="wrap">
-      <div class="sec__head">
-        <div><span class="kicker">Destacados</span><h2 id="dest-h">Lo que más se lleva para la obra</h2></div>
-        <div class="tabs" role="tablist" id="dest-tabs" aria-label="Categorías destacadas"></div>
-      </div>
-      <div class="grid" id="dest-grid"></div>
-    </div>
-  </section>
+  <div id="shelves"></div>
 
   <section class="sec" aria-label="Líneas de producto">
     <div class="wrap promos">
@@ -1276,65 +1216,6 @@ const TIENDA = {
       </div>
     </article>`;
 
-  /* ---------- vitrina del héroe ---------- */
-  const find = (re) => D.find(i => i.f && re.test(i._n));
-  const SLIDES = [
-    { tab: 'Protección', word: 'PROTECCIÓN', cat: 'Protección y tableros', title: 'Tableros y breakers para cada circuito',
-      items: [byId.get('00366'), byId.get('02122'), byId.get('00368'), byId.get('02213')] },
-    { tab: 'Iluminación', word: 'ILUMINACIÓN', cat: 'Iluminación', title: 'Reflectores, paneles y bombillos LED',
-      items: [byId.get('06484'), byId.get('06848'), byId.get('03663'), byId.get('01597')] },
-    { tab: 'Instalación', word: 'INSTALACIÓN', cat: 'Canalización', title: 'Cable, tubería y cajas para la obra',
-      items: [find(/^cable thhn\/thwn # 12 rojo/), find(/^tubo emt 3\/4/), byId.get('00487'), byId.get('07458')] },
-    { tab: 'Tomas', word: 'ACABADOS', cat: 'Tomas e interruptores', title: 'Tomas e interruptores para acabados',
-      items: [byId.get('04539'), byId.get('07823'), byId.get('04823'), byId.get('00151')] }
-  ].map(s => ({ ...s, items: s.items.filter(i => i && i.f) })).filter(s => s.items.length >= 3);
-  const DUR = 7000;
-  let slide = 0, timer = null, paused = false;
-  const stage = $('#stage');
-  stage.style.setProperty('--dur', DUR + 'ms');
-  $('#stage-tabs').innerHTML = SLIDES.map((s, k) => `<button class="stage__tab" type="button" role="tab" data-slide="${k}" aria-selected="false">${esc(s.tab)}<i></i></button>`).join('');
-  const shortName = (n) => n.replace(/\s+(lumek|vatio|tercol|mercury|karluz|centelsa|procables)\b.*$/i, '').replace(/\s+/g, ' ');
-  function showSlide(k) {
-    slide = (k + SLIDES.length) % SLIDES.length;
-    const s = SLIDES[slide];
-    $$('.stage__tab').forEach((b, j) => { b.classList.toggle('on', j === slide); b.setAttribute('aria-selected', j === slide); const bar = b.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
-    const box = $('#stage-items');
-    $$('.prod', box).forEach(p => { p.classList.remove('in'); p.classList.add('out'); setTimeout(() => p.remove(), 650); });
-    box.insertAdjacentHTML('beforeend', s.items.slice(0, 4).map((i, j) => `
-      <div class="prod p${j + 1} fresh" style="--i:${j}">
-        <img src="${picSrc(i.f, 600)}" alt="${esc(i.n)}" width="600" height="600" ${slide === 0 && j === 0 ? 'fetchpriority="high"' : ''}>
-        <div class="tag"><span>${esc(shortName(i.n))}</span><strong>${money(i.p)}</strong><button type="button" data-add="${esc(i.id)}" aria-label="Agregar ${esc(i.n)} al carrito"></button></div>
-      </div>`).join(''));
-    const fresh = $$('.prod.fresh', box);
-    fresh.forEach(p => { p.classList.remove('fresh'); $$('[data-add]', p).forEach(markAdd); });
-    requestAnimationFrame(() => requestAnimationFrame(() => fresh.forEach(p => p.classList.add('in'))));
-    $('#stage-word').textContent = s.word;
-    $('#stage-head').innerHTML = `<small>${esc(s.tab)}</small><h2>${esc(s.title)}</h2><a href="#catalogo" data-cat="${esc(s.cat)}">Ver ${esc(s.tab.toLowerCase())} <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
-    schedule();
-  }
-  function schedule() { clearTimeout(timer); if (reduce || paused || SLIDES.length < 2) return; timer = setTimeout(() => showSlide(slide + 1), DUR); }
-  function pause(v) {
-    if (paused === v) return;
-    paused = v; stage.classList.toggle('paused', v);
-    if (v) clearTimeout(timer);
-    else { const bar = $('.stage__tab.on i'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } schedule(); }
-  }
-  stage.addEventListener('mouseenter', () => pause(true));
-  stage.addEventListener('mouseleave', () => pause(false));
-  stage.addEventListener('focusin', () => pause(true));
-  stage.addEventListener('focusout', (e) => { if (!stage.contains(e.relatedTarget)) pause(false); });
-  document.addEventListener('visibilitychange', () => pause(document.hidden));
-  if (SLIDES.length) showSlide(0); else stage.hidden = true;
-
-  /* contadores */
-  const counts = { items: D.length, brands: BRANDS.length, cats: CATS.length };
-  $$('[data-count]').forEach(el => {
-    const to = counts[el.dataset.count] || 0, fmt = (v) => Math.round(v).toLocaleString('es-CO');
-    if (reduce) { el.textContent = fmt(to); return; }
-    const t0 = performance.now(), dur = 1400;
-    const tick = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  });
   $('#perk-items').textContent = `${D.length.toLocaleString('es-CO')} productos con precio de lista`;
 
   /* ---------- categorías ---------- */
@@ -1352,22 +1233,19 @@ const TIENDA = {
   $('#foot-cats').innerHTML = CATS.map(x => `<li><a href="#catalogo" data-cat="${esc(x.c)}">${esc(x.c)}</a></li>`).join('');
   $('#search-cat').insertAdjacentHTML('beforeend', CATS.map(x => `<option value="${esc(x.c)}">${esc(x.c)}</option>`).join(''));
 
-  /* ---------- destacados ---------- */
+  /* ---------- menú lateral del inicio ---------- */
+  $('#side').innerHTML = CATS.map(x => `<a href="#catalogo" data-cat="${esc(x.c)}"><svg class="ic" aria-hidden="true"><use href="#ic-${x.ic}"/></svg><span>${esc(x.c)}</span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>`).join('') + `<a class="all" href="#catalogo" data-cat=""><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Todo el catálogo</span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+
+  /* ---------- estantes de productos por categoría (como el inicio de una tienda) ---------- */
   const DEST = ['Iluminación', 'Protección y tableros', 'Tomas e interruptores', 'Cables y conductores', 'Canalización', 'Control y arranque'].filter(c => CAT[c]);
   const destFor = (c) => {
     const seen = new Set(), out = [];
     const pool = D.filter(i => i.c === c && i.f).sort((a, b) => (isRef(a) - isRef(b)) || a.p - b.p);
-    for (const i of pool) { if (seen.has(i.f)) continue; seen.add(i.f); out.push(i); if (out.length === 10) break; }
+    for (const i of pool) { if (seen.has(i.f)) continue; seen.add(i.f); out.push(i); if (out.length === 6) break; }
     return out;
   };
-  const destLabel = { 'Protección y tableros': 'Breakers y tableros', 'Cables y conductores': 'Cables', 'Control y arranque': 'Control' };
-  $('#dest-tabs').innerHTML = DEST.map((c, k) => `<button type="button" role="tab" aria-selected="${k === 0}" data-dest="${esc(c)}">${esc(destLabel[c] || c)}</button>`).join('');
-  function showDest(c) {
-    $$('#dest-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.dest === c));
-    $('#dest-grid').innerHTML = destFor(c).map(card).join('');
-    $$('#dest-grid [data-add]').forEach(markAdd);
-  }
-  if (DEST.length) showDest(DEST[0]);
+  $('#shelves').innerHTML = DEST.map(c => `<section class="sec sec--shelf" aria-label="${esc(c)}"><div class="wrap"><div class="sec__head"><div><h2>${esc(c)}</h2></div><a class="more" href="#catalogo" data-cat="${esc(c)}">Ver todo <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="shelf">${destFor(c).map(card).join('')}</div></div></section>`).join('');
+  $$('#shelves [data-add]').forEach(markAdd);
 
   /* ---------- marcas ---------- */
   /* ---------- proveedores: carrusel de logos (6 a la vez, avanza cada 2 s, sin fin; se mueve siempre, como pidió el cliente) ---------- */
@@ -1975,7 +1853,6 @@ const TIENDA = {
     if (on('[data-close-qv]')) { closeQv(); return; }
     if (on('[data-wa]')) { e.preventDefault(); window.open(waLink(cartLines().length ? quoteText() : 'Hola M&A Eléctricos, quiero una cotización de materiales eléctricos.'), '_blank', 'noopener'); return; }
     if ((el = on('[data-slide]'))) { showSlide(+el.dataset.slide); return; }
-    if ((el = on('[data-dest]'))) { showDest(el.dataset.dest); return; }
     if ((el = on('[data-fcat]'))) { setFilter({ cat: el.dataset.fcat, sub: '' }, false); return; }
     if ((el = on('[data-fsub]'))) { setFilter({ sub: S.sub === el.dataset.fsub ? '' : el.dataset.fsub }, false); return; }
     if ((el = on('[data-fbrand]'))) { const b = el.dataset.fbrand; if (S.brands.has(b)) S.brands.delete(b); else S.brands.add(b); setFilter({}, false); return; }
