@@ -1529,11 +1529,12 @@ const TIENDA = {
   const posKey = () => 'pos:' + location.pathname + location.search;
   const savePos = () => { try { sessionStorage.setItem(posKey(), JSON.stringify({ y: scrollY, S: PDP ? null : { ...S, brands: [...S.brands] } })); } catch (e) {} };
   const readPos = () => { try { return JSON.parse(sessionStorage.getItem(posKey()) || 'null'); } catch (e) { return null; } };
-  const navType = (() => { try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; } })();
+  // Solo se restaura la posición si se vuelve desde un producto; recargar o abrir la página siempre empieza arriba.
+  const navType = (() => { let t = ''; try { t = performance.getEntriesByType('navigation')[0].type; } catch (e) {} if (t !== 'back_forward') return t; let f = null; try { f = sessionStorage.getItem('ma-from-product'); sessionStorage.removeItem('ma-from-product'); } catch (e) {} return f ? t : 'navigate'; })();
   const jump = (y) => scrollTo({ top: y, left: 0, behavior: 'instant' });
   addEventListener('pagehide', savePos);
   function openProduct(id) {
-    savePos();
+    savePos(); try { sessionStorage.setItem('ma-from-product', '1'); } catch (e) {}
     location.href = productUrl(id);
   }
   const loadFichas = () => new Promise((ok) => {
