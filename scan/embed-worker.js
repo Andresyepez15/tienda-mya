@@ -9,11 +9,13 @@ let session = null;
 const S = 224, MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
 async function fetchWithProgress(url, onProgress) {
   const r = await fetch(url); if (!r.ok) throw new Error('No se pudo descargar el modelo (' + r.status + ')');
-  const total = +r.headers.get('content-length') || 0;
+  // content-length es el tamaño comprimido si el servidor usa gzip, y los datos llegan ya descomprimidos: se junta por trozos
+  const total = +r.headers.get('content-length') || 0, gz = !!r.headers.get('content-encoding');
   if (!r.body || !total) return new Uint8Array(await r.arrayBuffer());
-  const rd = r.body.getReader(), buf = new Uint8Array(total); let got = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; buf.set(value, got); got += value.length; onProgress(got / total); }
-  return buf;
+  const rd = r.body.getReader(), parts = []; let got = 0; const est = gz ? total * 1.28 : total;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress(Math.min(0.99, got / est)); }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  onProgress(1); return buf;
 }
 async function load(m) {
   const bytes = await fetchWithProgress(BASE + 'models/dinov2_small/onnx/model_int8.onnx' + (m.q || ''), (p) => self.postMessage({ type: 'progress', p }));
