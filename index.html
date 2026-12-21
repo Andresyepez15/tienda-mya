@@ -178,11 +178,15 @@ p { margin: 0; }
 .p4 .tag { bottom: -8%; left: 0; transform: none; }
 
 /* ---------- ventajas ---------- */
-.cats-first { padding: 14px 0 0; }
+.cats-first { padding: 18px 0 0; }
+.cats-first .logos__dots { display: none; }
+.cats-first .cat { gap: 10px; }
+.cats-first .cat__pic { width: 106px; height: 106px; }
+.cats-first .cat strong { font-size: 12px; }
 .cats-first .sec__head { display: none; }
-.top { padding: 16px 0 4px; }
+.top { padding: 0; }
 .top__grid { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 28fr); column-gap: 2%; align-items: stretch; }
-.top__banner { display: block; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); line-height: 0; background: #1a8a3a; }
+.top__banner { display: block; line-height: 0; background: #1a8a3a; }
 .top__banner img { display: block; width: 100%; height: auto; }
 .sec--shelf { padding-top: 34px; }
 .sec--shelf .sec__head { margin-bottom: 16px; }
@@ -908,6 +912,12 @@ p { margin: 0; }
 </header>
 
 <main id="main">
+  <section class="top" aria-label="Inicio">
+    <h1 class="sr">Materiales eléctricos para obra, hogar e industria en Barranquilla</h1>
+    <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
+      <img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="100vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="465" fetchpriority="high">
+    </a>
+  </section>
   <section class="sec cats-first" aria-labelledby="cat-h">
     <div class="wrap">
       <div class="sec__head">
@@ -923,18 +933,7 @@ p { margin: 0; }
       <div class="logos__dots" id="cats-dots" role="group" aria-label="Páginas de categorías"></div>
     </div>
   </section>
-  <section class="top" aria-label="Inicio">
-    <div class="wrap top__grid">
-      <h1 class="sr">Materiales eléctricos para obra, hogar e industria en Barranquilla</h1>
-      <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
-        <img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="(max-width: 900px) 100vw, 70vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="745" fetchpriority="high">
-      </a>
-      <div class="top__tiles">
-        <a class="tile tile--wa" href="#" data-wa><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><strong>Cotice por WhatsApp</strong><span>Arme su lista y reciba precio y disponibilidad.</span><em>Escribir ahora</em></a>
-        <button class="tile tile--scan" type="button" data-scan><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>Busque por foto</strong><span>Escanee un producto con la cámara y encuentre su referencia.</span><em>Escanear</em></button>
-      </div>
-    </div>
-  </section>
+  
   
   <section class="icards" aria-label="Compre por línea"><div class="wrap"><div class="icards__row" id="icards"></div></div></section>
 
