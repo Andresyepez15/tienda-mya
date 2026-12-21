@@ -178,15 +178,10 @@ p { margin: 0; }
 .p4 .tag { bottom: -8%; left: 0; transform: none; }
 
 /* ---------- ventajas ---------- */
+.cats-first { padding: 14px 0 0; }
+.cats-first .sec__head { display: none; }
 .top { padding: 16px 0 4px; }
-.top__grid { display: grid; grid-template-columns: minmax(0, 28fr) minmax(0, 70fr); column-gap: 2%; align-items: stretch; }
-.side { display: flex; flex-direction: column; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 6px; overflow: hidden; }
-.side a { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--txt); text-decoration: none; transition: background .15s, color .15s; }
-.side a:hover, .side a:focus-visible { background: var(--orange-t); color: var(--orange-ink); }
-.side a .ic { width: 18px; height: 18px; flex: none; color: var(--orange-d); }
-.side a > span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.side a .go { width: 14px; height: 14px; opacity: .45; }
-.side a.all { font-weight: 800; }
+.top__grid { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 28fr); column-gap: 2%; align-items: stretch; }
 .top__banner { display: block; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); line-height: 0; background: #1a8a3a; }
 .top__banner img { display: block; width: 100%; height: auto; }
 .sec--shelf { padding-top: 34px; }
@@ -194,6 +189,37 @@ p { margin: 0; }
 .sec--shelf .sec__head h2 { font-size: clamp(20px, 1.8vw, 26px); }
 .shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .shelf > .card:nth-child(n+6) { display: none; }
+.top__tiles { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+.tile { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 4px; border: 0; border-radius: var(--r); padding: 16px 18px 16px 74px; text-align: left; text-decoration: none; color: #fff; overflow: hidden; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s; box-shadow: var(--shadow); }
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.tile .ic { position: absolute; left: 18px; top: 50%; width: 38px; height: 38px; margin-top: -19px; }
+.tile strong { font-size: 17px; font-weight: 800; line-height: 1.15; }
+.tile span { font-size: 13px; line-height: 1.35; opacity: .92; }
+.tile em { font-style: normal; font-size: 13px; font-weight: 800; margin-top: 2px; text-decoration: underline; text-underline-offset: 3px; }
+.tile--wa { background: linear-gradient(135deg, #1fae55, #13803d); }
+.tile--scan { background: linear-gradient(135deg, var(--navy-l), var(--navy-d)); }
+.icards { padding: 26px 0 0; }
+.icards__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.icard { display: flex; flex-direction: column; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: var(--txt); transition: transform .2s var(--ease), box-shadow .2s; }
+.icard:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.icard__pic { position: relative; aspect-ratio: 1 / 0.95; display: grid; place-items: center; padding: 22px; background: radial-gradient(75% 70% at 50% 45%, #fff 0%, #eef2f8 70%, #e1e8f2 100%); }
+.icard__pic img { width: 88%; height: 88%; object-fit: contain; transition: transform .3s var(--ease); }
+.icard:hover .icard__pic img { transform: scale(1.04); }
+.icard__t { position: absolute; left: 12px; top: 12px; background: #fff; color: var(--txt); font-weight: 800; font-size: 16px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.icard__s { position: absolute; left: 14px; bottom: 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.icard__f { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 12px 14px; background: #f0f2f6; }
+.icard__f b { display: grid; place-items: center; text-align: center; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 800; color: #c4191f; line-height: 1.1; box-shadow: inset 0 0 0 1px var(--line); }
+.icard__f span { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.b4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.b4a { display: flex; flex-direction: column; border: 0; padding: 0; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; text-align: center; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s; }
+.b4a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.b4a__pic { aspect-ratio: 1 / .72; display: grid; place-items: center; padding: 14px; background: radial-gradient(70% 70% at 50% 45%, #fff 0%, #edf1f7 100%); }
+.b4a__pic img { width: 82%; height: 100%; object-fit: contain; }
+.b4a__pan { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 14px 16px; color: #fff; background: var(--c, #1f2b4d); }
+.b4a__pan strong { font-size: 15px; font-weight: 800; }
+.b4a__pan i { background: #fff; border-radius: 8px; padding: 6px 12px; line-height: 0; }
+.b4a__pan i img { height: 26px; width: auto; max-width: 110px; object-fit: contain; }
+.b4a__pan u { text-decoration: none; background: #111; color: #fff; font-size: 12px; font-weight: 800; padding: 7px 14px; border-radius: 999px; letter-spacing: .02em; }
 .perks { padding: 12px 0 8px; }
 .perks__row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); background: #fff; border-radius: var(--r); box-shadow: var(--shadow); }
 .perk { display: flex; gap: 14px; align-items: center; padding: 20px 22px; }
@@ -759,6 +785,14 @@ p { margin: 0; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
 @media (max-width: 900px) {
+  .top__tiles { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .tile { padding: 14px 12px 14px 14px; }
+  .tile .ic { display: none; }
+  .tile span { display: none; }
+  .icards__row, .b4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .icard__f { grid-template-columns: 1fr; gap: 8px; }
+  .icard__f span { font-size: 13px; }
+  .icard__t { font-size: 14px; }
   .top { padding-top: 10px; }
   .top__grid { grid-template-columns: 1fr; }
   .side { display: none; }
@@ -874,28 +908,7 @@ p { margin: 0; }
 </header>
 
 <main id="main">
-  <section class="top" aria-label="Inicio">
-    <div class="wrap top__grid">
-      <h1 class="sr">Materiales eléctricos para obra, hogar e industria en Barranquilla</h1>
-      <nav class="side" id="side" aria-label="Categorías de productos"></nav>
-      <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
-        <img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="(max-width: 900px) 100vw, 70vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="745" fetchpriority="high">
-      </a>
-    </div>
-  </section>
-
-  <section class="perks" aria-label="Por qué comprar aquí">
-    <div class="wrap">
-      <div class="perks__row">
-        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span><div><strong>Precios a la vista</strong><span id="perk-items">Todo el catálogo con precio de lista</span></div></div>
-        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Marcas reconocidas</strong><span>Centelsa, Lumek, Tercol, Vatio, Legrand y más</span></div></div>
-        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>Cotización por WhatsApp</strong><span>Arme la lista y envíela en un toque</span></div></div>
-        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><div><strong>Por unidad o por metro</strong><span>Lleve lo que la obra necesita</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="cat-h">
+  <section class="sec cats-first" aria-labelledby="cat-h">
     <div class="wrap">
       <div class="sec__head">
         <div><span class="kicker">Explore</span><h2 id="cat-h">Compre por categoría</h2></div>
@@ -910,6 +923,33 @@ p { margin: 0; }
       <div class="logos__dots" id="cats-dots" role="group" aria-label="Páginas de categorías"></div>
     </div>
   </section>
+  <section class="top" aria-label="Inicio">
+    <div class="wrap top__grid">
+      <h1 class="sr">Materiales eléctricos para obra, hogar e industria en Barranquilla</h1>
+      <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
+        <img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="(max-width: 900px) 100vw, 70vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="745" fetchpriority="high">
+      </a>
+      <div class="top__tiles">
+        <a class="tile tile--wa" href="#" data-wa><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><strong>Cotice por WhatsApp</strong><span>Arme su lista y reciba precio y disponibilidad.</span><em>Escribir ahora</em></a>
+        <button class="tile tile--scan" type="button" data-scan><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>Busque por foto</strong><span>Escanee un producto con la cámara y encuentre su referencia.</span><em>Escanear</em></button>
+      </div>
+    </div>
+  </section>
+  
+  <section class="icards" aria-label="Compre por línea"><div class="wrap"><div class="icards__row" id="icards"></div></div></section>
+
+  <section class="perks" aria-label="Por qué comprar aquí">
+    <div class="wrap">
+      <div class="perks__row">
+        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span><div><strong>Precios a la vista</strong><span id="perk-items">Todo el catálogo con precio de lista</span></div></div>
+        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Marcas reconocidas</strong><span>Centelsa, Lumek, Tercol, Vatio, Legrand y más</span></div></div>
+        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>Cotización por WhatsApp</strong><span>Arme la lista y envíela en un toque</span></div></div>
+        <div class="perk"><span class="perk__ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><div><strong>Por unidad o por metro</strong><span>Lleve lo que la obra necesita</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  
 
   <div id="shelves"></div>
 
@@ -935,6 +975,8 @@ p { margin: 0; }
       </a>
     </div>
   </section>
+
+  <section class="sec" aria-labelledby="b4-h"><div class="wrap"><div class="sec__head"><div><h2 id="b4-h">Marcas que distribuimos</h2></div></div><div class="b4" id="b4"></div></div></section>
 
   <section class="sec" id="marcas" aria-labelledby="marcas-h">
     <div class="wrap">
@@ -1233,8 +1275,16 @@ const TIENDA = {
   $('#foot-cats').innerHTML = CATS.map(x => `<li><a href="#catalogo" data-cat="${esc(x.c)}">${esc(x.c)}</a></li>`).join('');
   $('#search-cat').insertAdjacentHTML('beforeend', CATS.map(x => `<option value="${esc(x.c)}">${esc(x.c)}</option>`).join(''));
 
-  /* ---------- menú lateral del inicio ---------- */
-  $('#side').innerHTML = CATS.map(x => `<a href="#catalogo" data-cat="${esc(x.c)}"><svg class="ic" aria-hidden="true"><use href="#ic-${x.ic}"/></svg><span>${esc(x.c)}</span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>`).join('') + `<a class="all" href="#catalogo" data-cat=""><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Todo el catálogo</span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+  /* ---------- tarjetas de imagen del inicio ---------- */
+  const ICARDS = [
+    { t: 'Cables', c: 'Cables y conductores', s: 'Variedad de referencias', x: 'Alambre y cable THHN, encauchetado y más.' },
+    { t: 'Iluminación', c: 'Iluminación', s: 'Variedad de referencias', x: 'Paneles, reflectores y bombillos LED.' },
+    { t: 'Breakers', c: 'Protección y tableros', s: 'Variedad de referencias', x: 'Breakers y tableros para cada circuito.' },
+    { t: 'Tomas y acabados', c: 'Tomas e interruptores', s: 'Variedad de referencias', x: 'Tomas e interruptores de calidad.' }
+  ];
+  $('#icards').innerHTML = ICARDS.map(k => { const x = CATS.find(y => y.c === k.c) || {}; return `<a class="icard" href="#catalogo" data-cat="${esc(k.c)}"><div class="icard__pic">${x.f ? `<img src="${picSrc(x.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}<span class="icard__t">${esc(k.t)}</span><span class="icard__s">${esc(k.s)}</span></div><div class="icard__f"><b>Comprar<br>ahora</b><span>${esc(k.x)}</span></div></a>`; }).join('');
+  const B4 = [['Lumek', '#1a8a3a', 'lumek'], ['Centelsa', '#c4570a', 'centelsa'], ['Tercol', '#c4191f', 'tercol'], ['Vatio', '#1d5fb8', 'vatio']];
+  $('#b4').innerHTML = B4.map(([n, col, lg]) => { const p = D.filter(i => i.b === n && i.f && !isRef(i)).sort((u, v) => v.p - u.p)[Math.min(3, 0)] || D.find(i => i.b === n && i.f); return `<button class="b4a" type="button" data-brand="${esc(n)}" style="--c:${col}" aria-label="Ver productos ${esc(n)}"><span class="b4a__pic">${p ? `<img src="${picSrc(p.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}</span><span class="b4a__pan"><strong>Productos certificados</strong><i><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" height="26"></i><u>COMPRAR AHORA</u></span></button>`; }).join('');
 
   /* ---------- estantes de productos por categoría (como el inicio de una tienda) ---------- */
   const DEST = ['Iluminación', 'Protección y tableros', 'Tomas e interruptores', 'Cables y conductores', 'Canalización', 'Control y arranque'].filter(c => CAT[c]);
