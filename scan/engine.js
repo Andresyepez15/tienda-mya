@@ -1,4 +1,4 @@
-// Motor del escáner: huella visual (MobileCLIP en un hilo aparte), lectura de texto (Tesseract) y coincidencia con el catálogo.
+// Motor del escáner: huella visual (DINOv2 en un hilo aparte), lectura de texto (Tesseract) y coincidencia con el catálogo.
 const BASE = new URL('./', import.meta.url).href;
 const Q = new URL(import.meta.url).search;
 const { TextIndex } = await import('./textmatch.js' + Q);
@@ -59,12 +59,22 @@ export async function createEngine({ catalog, onStatus = () => {} }) {
   onStatus('Cargando el catálogo visual…');
   const meta = await fetch(BASE + 'data/emb.json' + Q).then((r) => r.json());
   const bin = new Int8Array(await fetch(BASE + 'data/emb.bin' + Q).then((r) => r.arrayBuffer()));
-  const dim = meta.dim, nKeys = meta.keys.length;
+  // tipos de producto: clasificador entrenado con las fotos del catálogo (sin depender de la marca)
+  let TJ = null, PRB = null;
+  try {
+    TJ = await fetch(BASE + 'data/types.json' + Q).then((r) => r.json());
+    const pb = new Float32Array(await fetch(BASE + 'data/probe.bin' + Q).then((r) => r.arrayBuffer())), K = TJ.types.length, D = TJ.D;
+    PRB = { K, D, W: pb.subarray(0, K * D), b: pb.subarray(K * D, K * D + K), proto: pb.subarray(K * D + K, K * D + K + K * 512) };
+  } catch (e) { TJ = null; PRB = null; }
+  const dim = meta.dim, nKeys = meta.keys.length, SUBK = meta.subScale || 60, VLO = meta.vLo ?? 0.52, VRG = meta.vRange ?? 0.40;
   const nIds = meta.ids.length, nSubs = meta.subs.length;
   const PH = bin.subarray(0, nKeys * dim), NM = bin.subarray(nKeys * dim, (nKeys + nIds) * dim), SC = bin.subarray((nKeys + nIds) * dim, (nKeys + nIds + nSubs) * dim);
   const keyRow = new Map(meta.keys.map((k, i) => [k, i])), idRow = new Map(meta.ids.map((k, i) => [k, i])), subRow = new Map(meta.subs.map((k, i) => [k, i]));
   const photoOf = items.map((it) => (it.f && keyRow.has(it.f) ? keyRow.get(it.f) : -1));
   const nameOf = items.map((it) => (idRow.has(it.id) ? idRow.get(it.id) : -1));
+  const tOf = new Int16Array(items.length).fill(-1);
+  if (TJ) { const ix = new Map(items.map((it, i) => [it.id, i])); for (const [id, t] of Object.entries(TJ.map)) if (ix.has(id)) tOf[ix.get(id)] = t; }
+  const tCount = TJ ? new Int32Array(TJ.types.length) : null; if (TJ) for (let i = 0; i < tOf.length; i++) if (tOf[i] >= 0) tCount[tOf[i]]++;
   const subOf = items.map((it) => (subRow.has(it.c + ' > ' + it.sc) ? subRow.get(it.c + ' > ' + it.sc) : -1));
   // estadísticas del espacio texto-imagen (para normalizar)
   const worker = new Worker(BASE + 'embed-worker.js' + Q, { type: 'module' });
@@ -79,7 +89,7 @@ export async function createEngine({ catalog, onStatus = () => {} }) {
     };
     worker.onerror = (e) => no(new Error(e.message || 'No se pudo iniciar el modelo'));
   });
-  worker.postMessage({ type: 'init', dtype: 'fp16' });
+  worker.postMessage({ type: 'init' });
   onStatus('Preparando el reconocimiento…');
   let fichaText = {};
   try {
@@ -108,13 +118,29 @@ export async function createEngine({ catalog, onStatus = () => {} }) {
     const vis = new Float32Array(items.length), nmS = new Float32Array(items.length), subP = new Float32Array(nSubs);
     // clasificación por texto (cero ejemplos): probabilidad de cada subcategoría (softmax con la escala de CLIP)
     { let mx = -9; const z = new Float32Array(nSubs); for (let s = 0; s < nSubs; s++) { let v = -9; for (const a of sb) if (a[s] > v) v = a[s]; z[s] = v; if (v > mx) mx = v; }
-      let sum = 0; for (let s = 0; s < nSubs; s++) { subP[s] = Math.exp((z[s] - mx) * 60); sum += subP[s]; } for (let s = 0; s < nSubs; s++) subP[s] /= sum; }
+      let sum = 0; for (let s = 0; s < nSubs; s++) { subP[s] = Math.exp((z[s] - mx) * SUBK); sum += subP[s]; } for (let s = 0; s < nSubs; s++) subP[s] /= sum; }
     for (let k = 0; k < items.length; k++) {
       if (photoOf[k] >= 0) { let mx = -1, sum = 0; for (const a of ph) { const v = a[photoOf[k]]; if (v > mx) mx = v; sum += v; } vis[k] = 0.65 * mx + 0.35 * sum / ph.length; } else vis[k] = NaN;
       if (nameOf[k] >= 0) { let mx = -1, sum = 0; for (const a of nm) { const v = a[nameOf[k]]; if (v > mx) mx = v; sum += v; } nmS[k] = 0.6 * mx + 0.4 * sum / nm.length; } else nmS[k] = NaN;
     }
     return { vis, nm: nmS, subP };
   };
+
+  // probabilidad de cada tipo para una o varias vistas (media de los logits)
+  function typeLogits(views) {
+    const { K, D, W, b, proto } = PRB, lg = new Float32Array(K), sc = TJ.scale, zs = TJ.zs;
+    for (const v of views) {
+      const x = new Float32Array(D); x.set(v.length > D ? v.subarray(0, D) : v);
+      for (let k = 0; k < K; k++) {
+        let a = b[k], z = 0; const w = k * D, pz = k * 512;
+        for (let j = 0; j < D; j++) a += W[w + j] * x[j];
+        if (zs) for (let j = 0; j < 512; j++) z += proto[pz + j] * x[j];
+        lg[k] += (a * sc + z * zs) / views.length;
+      }
+    }
+    return lg;
+  }
+  const softmax = (lg) => { let m = -1e9; for (const x of lg) if (x > m) m = x; const p = new Float32Array(lg.length); let z = 0; for (let i = 0; i < lg.length; i++) { p[i] = Math.exp(lg[i] - m); z += p[i]; } for (let i = 0; i < p.length; i++) p[i] /= z; return p; };
 
   /* --- OCR --- */
   let ocrP = null;
@@ -159,22 +185,32 @@ export async function createEngine({ catalog, onStatus = () => {} }) {
     const T = hasT ? tindex.match(lines) : null;
         const out = [];
     const brandSet = new Set((T ? T.brands : []).map((b) => b.name));
+    // tipo de producto: la imagen propone, el texto leído refuerza
+    let tp = null, types = [], pmax = 1;
+    if (PRB) {
+      const lg = hasV ? typeLogits(views) : new Float32Array(PRB.K);
+      if (T) { const tt = new Float32Array(PRB.K); for (let k = 0; k < items.length; k++) { const t = tOf[k]; if (t >= 0 && T.scores[k] > tt[t]) tt[t] = T.scores[k]; } for (let t = 0; t < PRB.K; t++) lg[t] += (TJ.txtBeta || 14) * Math.max(0, tt[t] - 0.25) / 0.75; }
+      tp = softmax(lg);
+      types = Array.from(tp, (p, i) => ({ i, k: TJ.types[i].k, es: TJ.types[i].es, pl: TJ.types[i].pl, p, n: tCount[i] })).filter((t) => t.n > 0).sort((a, b) => b.p - a.p).slice(0, 8);
+      pmax = types.length ? types[0].p : 1;
+    }
     for (let k = 0; k < items.length; k++) {
       const it = items[k];
       const vis = V && !Number.isNaN(V.vis[k]) ? V.vis[k] : null, nm = V && !Number.isNaN(V.nm[k]) ? V.nm[k] : null;
-      const visN = vis == null ? 0 : clamp01((vis - 0.52) / 0.40), nmN = nm == null ? 0 : clamp01((nm - 0.12) / 0.15);
+      const visN = vis == null ? 0 : clamp01((vis - VLO) / VRG), nmN = nm == null ? 0 : clamp01((nm - 0.12) / 0.15);
       const txt = T ? T.scores[k] : 0;
       const sp = V && subOf[k] >= 0 ? V.subP[subOf[k]] : 0;
-      const visSig = hasV ? clamp01((0.84 * visN + 0.16 * nmN) * (mode === 'texto' ? 0.7 : 1) + 0.05 * sp) : 0;
+      const visSig = hasV ? clamp01((nIds ? 0.84 * visN + 0.16 * nmN : visN) * (mode === 'texto' ? 0.7 : 1) + 0.05 * sp) : 0;
       const txtSig = hasT ? clamp01(txt * (mode === 'texto' ? 1.5 : 1.3)) : 0;
       let s = 1 - (1 - visSig) * (1 - txtSig);
       const bm = it.b && brandSet.has(norm(it.b));
       if (bm) s += 0.07 * (1 - s);
+      if (tp) { const t = tOf[k], rel = t >= 0 ? tp[t] / pmax : 0.3; s *= 0.62 + 0.38 * rel; if (t >= 0) s += 0.16 * tp[t] * (1 - s); }
       out.push({ k, item: it, score: s, vis, visN, nm, nmN, txt, sp, brand: bm });
     }
     out.sort((a, b) => b.score - a.score);
     let topSub = -1, pm = 0; if (V) for (let s = 0; s < nSubs; s++) if (V.subP[s] > pm) { pm = V.subP[s]; topSub = s; }
-    return { list: out, text: T, topSub: topSub >= 0 ? { key: meta.subs[topSub], p: pm } : null };
+    return { list: out, text: T, topSub: topSub >= 0 ? { key: meta.subs[topSub], p: pm } : null, types, tOf, tp };
   }
-  return { items, embedViews, rank, readText, tindex, ready, dim, worker };
+  return { items, embedViews, rank, readText, tindex, ready, dim, worker, tOf, tCount, typeInfo: TJ ? TJ.types : null };
 }

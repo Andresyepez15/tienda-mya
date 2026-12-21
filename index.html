@@ -1537,7 +1537,7 @@ const TIENDA = {
   const warmScan = () => {
     loadScan().catch(() => {});
     if (scanWarm) return; scanWarm = true;
-    ['scan/models/mobileclip_s0/onnx/vision_model_fp16.onnx', 'scan/vendor/ort-wasm-simd-threaded.wasm', 'scan/data/emb.bin?v=' + (window.__V || '1')].forEach((u) => fetch(u, { priority: 'low' }).catch(() => {}));
+    ['scan/models/dinov2_small/onnx/model_int8.onnx', 'scan/vendor/ort-wasm-simd-threaded.wasm', 'scan/data/emb.bin?v=' + (window.__V || '1')].forEach((u) => fetch(u, { priority: 'low' }).catch(() => {}));
   };
   ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('[data-scan]')) warmScan(); }, { passive: true, capture: true }));
   document.addEventListener('click', (e) => {

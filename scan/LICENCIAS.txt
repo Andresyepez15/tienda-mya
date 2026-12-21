@@ -1,0 +1,10 @@
+Escáner de productos: componentes de terceros y sus licencias
+
+- DINOv2 (modelo de visión "small"): Meta Platforms, Inc. Licencia Apache 2.0.
+  https://github.com/facebookresearch/dinov2 — conversión a ONNX y cuantización a 8 bits: comunidad de Hugging Face (onnx-community/dinov2-small).
+  Modificación: el modelo se usa tal cual, cuantizado a 8 bits; no se reentrena ni se redistribuye con otro nombre.
+- ONNX Runtime Web: Microsoft. Licencia MIT. https://github.com/microsoft/onnxruntime
+- Tesseract.js y Tesseract OCR (lectura de texto): licencia Apache 2.0. https://github.com/naptha/tesseract.js
+
+Las fotos se procesan en el propio dispositivo; no se envían a ningún servidor.
+Los datos del catálogo visual (data/emb.bin, data/probe.bin) se generaron con las fotos de este mismo catálogo.

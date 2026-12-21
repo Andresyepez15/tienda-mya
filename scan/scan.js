@@ -37,8 +37,10 @@ const ICONS = {
 let root, ui = {}, eng = null, engP = null, engErr = null, items = [], opened = false, lastFocus = null, trigger = null;
 let stream = null, facing = 'environment', torchOn = false, torchOK = false, camErr = null, devCount = 0;
 let mode = 'producto', view = 'cam';
-let src = null, sel = null, srcKind = 'gallery', runId = 0, timer = null, liveTimer = null, liveBusy = false, lastTop = [], lockCount = 0, lastRes = null, shown = 24, filt = 'todos', thumb = '';
+let src = null, sel = null, srcKind = 'gallery', runId = 0, timer = null, liveTimer = null, liveBusy = false, lastTop = [], lockCount = 0, lastRes = null, shown = 24, filt = 'todos', tyFilter = -2, thumb = '';
 let ocrWords = [], ocrHit = new Set();
+let autoOn = true, autoCount = 0, autoKey = null; const AUTO_N = 3;
+try { autoOn = localStorage.getItem('ms-auto') !== '0'; } catch (e) { /* sin almacenamiento */ }
 
 /* ---------- estructura ---------- */
 function build() {
@@ -48,10 +50,11 @@ function build() {
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${Object.entries(ICONS).map(([k, v]) => `<symbol id="ms-i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')}</svg>
   <section class="ms-view ms-cam" aria-label="Cámara">
     <video class="ms-video" playsinline muted autoplay></video>
-    <div class="ms-reticle"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="ms-sweep"></div><div class="ms-hint" role="status">Centra el producto en el recuadro</div></div>
+    <div class="ms-reticle"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="ms-sweep"></div><div class="ms-autobar" aria-hidden="true"><i></i></div><div class="ms-hint" role="status">Centra el producto en el recuadro</div></div>
     <div class="ms-top">
       <button class="ms-ib" type="button" data-a="close" aria-label="Cerrar el escáner">${ic('x')}</button>
       <h2>Escáner de productos<small>Apunta, toma la foto y lo encuentras</small></h2>
+      <button class="ms-ib ms-auto" type="button" data-a="auto" aria-pressed="true" aria-label="Escaneo automático: activado" title="Cuando reconozca el producto, toma la foto sola">${ic('spark')}<span>Auto</span></button>
       <button class="ms-ib" type="button" data-a="torch" aria-pressed="false" aria-label="Encender la linterna" hidden>${ic('zap')}</button>
     </div>
     <div class="ms-loadbar" role="status"><span class="ms-spin"></span><span class="t">Preparando el reconocimiento…</span></div>
@@ -90,7 +93,7 @@ function build() {
           <div class="ms-st" data-st="1"><span class="ms-dot">${ic('check')}</span><span class="l">Leyendo el texto</span><small></small></div>
           <div class="ms-st" data-st="2"><span class="ms-dot">${ic('check')}</span><span class="l">Comparando con el catálogo</span><small></small></div>
         </div>
-        <div class="ms-reads" hidden><h4>Texto que leí</h4><div class="ms-chips"></div></div>
+        <div class="ms-reads" hidden><h4>Texto que leí</h4><div class="ms-chips"></div><div class="ms-specs" aria-label="Datos que encontré en el texto"></div></div>
         <div class="ms-btnrow"><button class="ms-btn ghost sm" type="button" data-a="back">${ic('camera')}Otra foto</button><button class="ms-btn ghost sm" type="button" data-a="gallery">${ic('image')}Galería</button></div>
       </aside>
       <div class="ms-list" tabindex="-1"></div>
@@ -101,10 +104,11 @@ function build() {
   <div class="ms-toast" role="status"></div>`;
   document.body.appendChild(el);
   root = el;
+  el.querySelector('.ms-auto').setAttribute('aria-pressed', String(autoOn));
   const q = (s) => el.querySelector(s);
   ui = { top: q('.ms-top'), ctrl: q('.ms-ctrl'), liveT: q('.ms-live-t'), video: q('.ms-video'), reticle: q('.ms-reticle'), hint: q('.ms-hint'), live: q('.ms-live'), liveRow: q('.ms-live-row'), loadbar: q('.ms-loadbar'), flash: q('.ms-flash'), seg: q('.ms-seg'),
     torch: q('[data-a=torch]'), flip: q('[data-a=flip]'), cam: q('.ms-cam'), file: q('.ms-file'), filecam: q('.ms-filecam'), toast: q('.ms-toast'), stage: q('.ms-stage'), img: q('.ms-stage img'), words: q('.ms-words'), selEl: q('.ms-sel'),
-    list: q('.ms-list'), rt: q('.ms-rt'), steps: [...el.querySelectorAll('.ms-st')], reads: q('.ms-reads'), chips: q('.ms-reads .ms-chips'), phonecam: q('[data-a=phonecam]'), retrycam: q('[data-a=retrycam]'), ncTitle: q('[data-t=nc-title]'), ncText: q('[data-t=nc-text]') };
+    list: q('.ms-list'), rt: q('.ms-rt'), steps: [...el.querySelectorAll('.ms-st')], reads: q('.ms-reads'), chips: q('.ms-reads .ms-chips'), specs: q('.ms-reads .ms-specs'), phonecam: q('[data-a=phonecam]'), retrycam: q('[data-a=retrycam]'), ncTitle: q('[data-t=nc-title]'), ncText: q('[data-t=nc-text]') };
   el.addEventListener('click', onClick);
   ui.file.addEventListener('change', () => { const f = ui.file.files[0]; ui.file.value = ''; if (f) loadFile(f); });
   ui.filecam.addEventListener('change', () => { const f = ui.filecam.files[0]; ui.filecam.value = ''; if (f) loadFile(f); });
@@ -207,18 +211,23 @@ async function liveTick() {
     if (!opened || view !== 'cam') return;
     const res = eng.rank({ views: [v], mode });
     const top = res.list.slice(0, 3), t0 = top[0];
-    const ok = t0 && t0.score >= LIVE_MIN;
+    const ty = res.types && res.types[0], tyOk = !!ty && ty.p >= 0.5;
+    const ok = (t0 && t0.score >= LIVE_MIN) || tyOk;
+    if (autoOn && mode === 'producto' && tyOk) {
+      autoCount = autoKey === ty.k ? autoCount + 1 : 1; autoKey = ty.k; ui.reticle.classList.add('autoing'); ui.reticle.style.setProperty('--auto', Math.min(1, autoCount / AUTO_N));
+      if (autoCount >= AUTO_N) { autoCount = 0; autoKey = null; ui.reticle.classList.remove('autoing'); shoot(); return; }
+    } else { autoCount = 0; autoKey = null; ui.reticle.classList.remove('autoing'); ui.reticle.style.setProperty('--auto', 0); }
     if (ok) {
       const same = lastTop[0] === t0.item.id; lockCount = same ? lockCount + 1 : 0; lastTop = top.map((x) => x.item.id);
       ui.live.hidden = false;
-      ui.liveRow.innerHTML = top.filter((x) => x.score >= LIVE_MIN * 0.82).map((x) => `<a class="ms-lc" href="${prodUrl(x.item.id)}">${x.item.f ? `<img src="${picSrc(x.item.f)}" alt="" width="54" height="54">` : ''}<span><b>${esc(x.item.n)}</b><span>${esc(x.item.b || 'Sin marca')} · <em>${pct(x)}%</em></span></span></a>`).join('');
+      ui.liveRow.innerHTML = top.filter((x, i) => x.score >= LIVE_MIN * 0.82 || (tyOk && i < 3)).map((x) => `<a class="ms-lc" href="${prodUrl(x.item.id)}">${x.item.f ? `<img src="${picSrc(x.item.f)}" alt="" width="54" height="54">` : ''}<span><b>${esc(x.item.n)}</b><span>${esc(x.item.b || 'Sin marca')} · <em>${pct(x)}%</em></span></span></a>`).join('');
       ui.reticle.classList.toggle('lock', lockCount >= 1);
       const cmp = ui.cam.classList.contains('compact');
       if (cmp) { ui.hint.hidden = false; ui.hint.classList.add('live'); ui.hint.innerHTML = `<a href="${prodUrl(t0.item.id)}">${esc(t0.item.n.length > 34 ? t0.item.n.slice(0, 33) + '…' : t0.item.n)}</a> · ${pct(t0)}%`; } else ui.hint.hidden = true;
-      ui.liveT.textContent = lockCount >= 1 ? 'Listo: toca el botón blanco' : 'Se parece a';
+      ui.liveT.textContent = tyOk ? 'Parece ' + (ty.es.charAt(0).toLowerCase() + ty.es.slice(1)) : lockCount >= 1 ? 'Listo: toca el botón blanco' : 'Se parece a';
       if (lockCount === 1) buzz(10);
     } else {
-      lastTop = []; lockCount = 0; ui.live.hidden = true; ui.reticle.classList.remove('lock'); ui.hint.hidden = false; ui.hint.classList.remove('live');
+      autoCount = 0; autoKey = null; ui.reticle.classList.remove('autoing'); lastTop = []; lockCount = 0; ui.live.hidden = true; ui.reticle.classList.remove('lock'); ui.hint.hidden = false; ui.hint.classList.remove('live');
       ui.hint.textContent = mode === 'texto' ? 'Enfoca la caja o la etiqueta con el texto' : 'Centra el producto en el recuadro';
     }
   } catch (e) { /* una pasada fallida no detiene el escáner */ }
@@ -258,10 +267,10 @@ async function loadFile(file) {
 
 /* ---------- pantalla de resultados ---------- */
 function showResult(canvas, rect, kind) {
-  src = canvas; sel = { x: rect.x, y: rect.y, w: rect.w, h: rect.h }; srcKind = kind; lastRes = null; ocrWords = []; ocrHit = new Set(); shown = 24; filt = 'todos';
+  src = canvas; sel = { x: rect.x, y: rect.y, w: rect.w, h: rect.h }; srcKind = kind; lastRes = null; ocrWords = []; ocrHit = new Set(); shown = 24; filt = 'todos'; tyFilter = -2;
   thumb = canvas.toDataURL('image/jpeg', 0.82);
   ui.img.src = thumb; ui.stage.style.setProperty('--ar', (canvas.width / canvas.height).toFixed(4));
-  ui.words.innerHTML = ''; ui.reads.hidden = true; ui.chips.innerHTML = '';
+  ui.words.innerHTML = ''; ui.reads.hidden = true; ui.chips.innerHTML = ''; ui.specs.innerHTML = '';
   ui.list.innerHTML = skeleton(); setView('res'); placeSel(); analyze();
 }
 const skeleton = () => `<div class="ms-sum"><div class="ico">${ic('spark')}</div><div><h3>Buscando coincidencias…</h3><p>Estoy mirando la imagen y comparándola con todo el catálogo.</p></div></div><div class="ms-skel" style="height:190px;border-radius:22px"></div><div class="ms-grid" style="margin-top:22px">${'<div class="ms-skel"></div>'.repeat(6)}</div>`;
@@ -296,7 +305,7 @@ async function analyze() {
     if (ocr && ocr.lines.length) {
       const lines = ocr.lines.filter((l) => l.text.replace(/[^A-Za-z0-9]/g, '').length >= 3);
       res = e.rank({ views: vs, lines, mode }); showWords(ocr, res);
-    } else { ocrWords = []; ui.reads.hidden = true; ui.words.innerHTML = ''; }
+    } else { ocrWords = []; ui.reads.hidden = true; ui.words.innerHTML = ''; ui.specs.innerHTML = ''; }
     setStep(1, 'ok', ocr && ocr.words.length ? ocr.words.filter((w) => w.conf > 0.6).length + ' palabras' : 'sin texto');
     render(res, true); ui.stage.classList.remove('busy');
   } catch (err) { if (id === runId) { console.error(err); fail('Algo falló al analizar la imagen. Inténtalo de nuevo con otra foto.'); } }
@@ -304,6 +313,28 @@ async function analyze() {
 function fail(msg) {
   ui.stage.classList.remove('busy'); resetSteps(); ui.rt.firstChild.nodeValue = 'No se pudo completar'; ui.rt.querySelector('small').textContent = '';
   ui.list.innerHTML = `<div class="ms-empty"><div class="big">${ic('retry')}</div><h3>Algo salió mal</h3><p>${esc(msg)}</p><button class="ms-btn" type="button" data-a="again">${ic('retry')}Intentar de nuevo</button></div>`;
+}
+// Datos técnicos que se pueden sacar del texto leído (voltaje, corriente, potencia, calibre, referencia…)
+function extractSpecs(text, brands) {
+  const T = ' ' + text.toUpperCase().replace(/[|_]/g, ' ') + ' ', out = [], seen = new Set();
+  const add = (k, v) => { const id = k + v; if (!seen.has(id)) { seen.add(id); out.push({ k, v }); } };
+  for (const b of brands) add('Marca', b);
+  let m;
+  const num = (x) => x.replace(',', '.');
+  const R = (re, f) => { re.lastIndex = 0; while ((m = re.exec(T))) f(m); };
+  R(/(\d{2,4}(?:\s?[-\/–]\s?\d{2,4})?)\s?V(?:AC|DC|CA|CC)?\b/g, (x) => { const v = x[1].replace(/\s/g, ''); if (+v.split(/[-\/–]/)[0] >= 12) add('Voltaje', v + ' V'); });
+  R(/\b(\d{1,4}(?:[.,]\d)?)\s?(?:A|AMP|AMPS|AMPERIOS)\b/g, (x) => add('Corriente', num(x[1]) + ' A'));
+  R(/\b(\d{1,5}(?:[.,]\d)?)\s?(KVA|VA|KW|W|HP)\b/g, (x) => add('Potencia', num(x[1]) + ' ' + x[2].replace('KVA', 'kVA').replace('KW', 'kW')));
+  R(/\b(\d{4})\s?K\b/g, (x) => { if (+x[1] >= 1800 && +x[1] <= 7500) add('Luz', x[1] + ' K'); });
+  R(/(?:\bAWG\s?#?\s?(\d{1,2}(?:\/0)?)\b|#\s?(\d{1,2}(?:\/0)?)\s?AWG\b|\b(\d{1,2}(?:\/0)?)\s?AWG\b)/g, (x) => add('Calibre', (x[1] || x[2] || x[3]) + ' AWG'));
+  R(/\b(\d+(?:[.,]\d+)?)\s?MM\s?[²2]/g, (x) => add('Sección', num(x[1]) + ' mm²'));
+  R(/\b(\d{1,2})\s?(?:P\b|POLOS?\b|CIRCUITOS?\b|CTOS?\b|PUESTOS?\b)/g, (x) => add(/CIRC|CTO|PUESTO/.test(x[0]) ? 'Circuitos' : 'Polos', x[1]));
+  R(/\b(\d+(?:[.,]\d+)?)\s?(?:X|×)\s?(\d+(?:[.,]\d+)?)\b/g, (x) => { if (+x[1] <= 8 && +x[2] <= 600) add('Medida', num(x[1]) + ' × ' + num(x[2])); });
+  R(/\b(\d{1,3}(?:[.,]\d)?)\s?KA\b/g, (x) => add('Ruptura', num(x[1]) + ' kA'));
+  R(/\bREF(?:ERENCIA)?\.?\s*:?\s*([A-Z0-9][A-Z0-9-]{2,15})\b/g, (x) => add('Referencia', x[1]));
+  R(/\b(?:MOD(?:ELO)?|CAT(?:ALOGO)?|COD(?:IGO)?)\.?\s*:?\s*([A-Z0-9][A-Z0-9-]{2,15})\b/g, (x) => add('Modelo', x[1]));
+  R(/\b(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9-]{5,16}\b/g, (x) => { if (!/^(?:\d+-?V|AWG|THHN|THWN)/.test(x[0]) && !/^\d+(?:MM|AWG)/.test(x[0])) add('Referencia', x[0]); });
+  return out.slice(0, 12);
 }
 function showWords(ocr, res) {
   const matched = new Set(res.text ? res.text.matched.map((m) => m.token) : []), hitTok = new Set();
@@ -314,7 +345,11 @@ function showWords(ocr, res) {
   const seen = new Set(), chips = [];
   for (const b of (res.text ? res.text.brands : [])) { const nm = items.find((x) => x.b && norm(x.b) === b.name); chips.push(`<span class="ms-chip ms-brand">${ic('tag')}${esc(nm ? nm.b : b.name)}</span>`); seen.add(b.name); }
   for (const w of words) { const t = w.text.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, ''); const k = norm(t); if (t.length < 2 || seen.has(k)) continue; seen.add(k); chips.push(`<span class="ms-chip ${terms.has(k) || matched.has(k) ? 'hit' : ''}">${esc(t)}</span>`); if (chips.length >= 18) break; }
-  ui.chips.innerHTML = chips.join(''); ui.reads.hidden = !chips.length;
+  ui.chips.innerHTML = chips.join('');
+  const brandNames = (res.text ? res.text.brands : []).map((b) => { const nm = items.find((x) => x.b && norm(x.b) === b.name); return nm ? nm.b : b.name; });
+  const specs = extractSpecs(ocr.lines.map((l) => l.text).join(' | '), brandNames);
+  ui.specs.innerHTML = specs.map((p) => `<div class="ms-spec"><small>${esc(p.k)}</small><b>${esc(p.v)}</b></div>`).join('');
+  ui.reads.hidden = !chips.length && !specs.length;
 }
 
 /* ---------- lista de resultados ---------- */
@@ -340,17 +375,28 @@ function render(res, final) {
   if (best.brand) why.push(`<span>${ic('tag')}Marca ${esc(best.item.b)}</span>`);
   if (txtHit.length) why.push(`<span>${ic('text')}Leí ${txtHit.slice(0, 4).map((t) => '«' + esc(t.toUpperCase()) + '»').join(' ')}</span>`);
   const vars = sure ? variantsOf(best, list) : [];
-  const sub = best.item.sc;
+  const types = res.types || [], top = types[0], tOf = res.tOf, sureT = !!top && top.p >= 0.5;
+  if (tyFilter === -2) tyFilter = sureT ? top.i : -1;
   const brandSet = best.item.b ? list.filter((r) => r.item.b === best.item.b && r.k !== best.k) : [];
   const anyText = list.some((r) => r.txt > 0.28);
-  const filters = [['todos', 'Todos'], ['tipo', 'Mismo tipo'], ...(brandSet.length ? [['marca', 'Misma marca']] : []), ...(anyText ? [['texto', 'Coincide con el texto']] : [])];
-  const apply = (rows) => filt === 'tipo' ? rows.filter((r) => r.item.sc === sub && r.item.c === best.item.c) : filt === 'marca' ? rows.filter((r) => r.item.b === best.item.b) : filt === 'texto' ? rows.filter((r) => r.txt > 0.28) : rows;
+  const tychips = types.filter((t, j) => j < 6 && (t.p >= 0.04 || j < 3));
+  const filters = [['todos', 'Todos'], ...(brandSet.length ? [['marca', 'Misma marca']] : []), ...(anyText ? [['texto', 'Coincide con el texto']] : [])];
+  const apply = (rows) => rows.filter((r) => (tyFilter < 0 || !tOf || tOf[r.k] === tyFilter) && (filt !== 'marca' || r.item.b === best.item.b) && (filt !== 'texto' || r.txt > 0.28));
   const vk = new Set(vars.map((v) => v.k)); const rest = apply(list.slice(1)).filter((r) => !vk.has(r.k) || filt !== 'todos');
   const pool = rest.slice(0, shown), more = rest.length > shown;
   ui.rt.firstChild.nodeValue = sure ? 'Esto es lo que encontré' : 'Esto es lo más parecido';
   ui.rt.querySelector('small').textContent = final ? (txtHit.length ? 'Combiné la imagen con el texto que leí' : 'Comparé la imagen con todo el catálogo') : 'Leyendo el texto para afinar…';
   const meter = pct(best);
+  const chipOf = (k, t, on, extra = '') => `<button class="ms-chip" type="button" ${k} aria-pressed="${on}">${t}${extra}</button>`;
+  const fchips = [chipOf('data-filt="todos"', 'Todos', filt === 'todos' && tyFilter < 0),
+    ...tychips.map((t) => chipOf(`data-ty="${t.i}"`, esc(t.es), tyFilter === t.i, ` <small>${t.n}</small>`)),
+    ...filters.slice(1).map(([k, t]) => chipOf(`data-filt="${k}"`, t, filt === k))].join('');
+  const curT = tyFilter >= 0 && types.find((t) => t.i === tyFilter);
+  const identHTML = types.length ? `<section class="ms-ident${sureT ? ' sure' : ''}" aria-label="Tipo de producto"><span class="k">${ic('spark')}${sureT ? 'Identificado como' : 'Parece ser uno de estos tipos'}</span>
+      ${sureT ? `<h3>${esc(top.es)}</h3><div class="conf"><div><i style="width:${Math.round(top.p * 100)}%"></i></div><em>${Math.round(top.p * 100)}% de seguridad</em></div>` : ''}
+      <div class="alts">${sureT && types.length > 1 ? '<small>¿O es…?</small>' : ''}${(sureT ? types.slice(1, 4) : types.slice(0, 4)).filter((t) => t.p >= 0.03).map((t) => `<button class="ms-chip" type="button" data-ty="${t.i}">${esc(t.es)} <small>${Math.round(t.p * 100)}%</small></button>`).join('')}</div></section>` : '';
   ui.list.innerHTML = `
+    ${identHTML}
     <div class="ms-sum"><div class="ico">${ic('spark')}</div><div><h3>${sure ? 'Creo que es este producto' : 'No estoy seguro, mira estos'}</h3>
       <p>${esc(lv[1])}${final ? '' : ' · afinando con el texto…'}</p></div></div>
     ${best.score < LEVELS[2][0] ? `<div class="ms-empty" style="margin:0 0 18px;text-align:left;padding:18px 20px"><h3 style="font-size:16.5px;margin:0 0 6px">Para acertar mejor</h3><ul style="margin:0;max-width:none"><li>Acércate para que el producto llene el recuadro.</li><li>Busca buena luz y un fondo liso.</li><li>Si tiene caja o etiqueta, enfoca el texto en el modo «Caja o etiqueta».</li></ul></div>` : ''}
@@ -363,8 +409,8 @@ function render(res, final) {
           <a class="ms-btn ghost sm" href="${prodUrl(best.item.id)}" style="color:#1f2b4d!important;background:#fff;box-shadow:inset 0 0 0 1.5px #d3d9e4">Ver producto</a>
           <button class="ms-btn" type="button" data-add="${esc(best.item.id)}">${ic('plus')}Agregar</button></div></div></article>
     ${vars.length ? `<section class="ms-sec"><h3>Otras medidas, colores y versiones <em>${vars.length}</em></h3><div class="ms-vars">${vars.map((v, i) => card(v, i, { nopct: true })).join('')}</div></section>` : ''}
-    <section class="ms-sec"><h3>Productos parecidos <em>${rest.length}</em></h3>
-      <div class="ms-filters" role="group" aria-label="Filtrar resultados">${filters.map(([k, t]) => `<button class="ms-chip" type="button" data-filt="${k}" aria-pressed="${filt === k}">${t}</button>`).join('')}</div>
+    <section class="ms-sec res"><h3>${curT ? esc(curT.pl) : 'Productos parecidos'} <em>${rest.length}</em></h3>
+      <div class="ms-filters" role="group" aria-label="Filtrar resultados">${fchips}</div>
       ${pool.length ? `<div class="ms-grid">${pool.map((r, i) => card(r, i)).join('')}</div>` : `<p style="color:#5d667d;font-size:14px">No hay más productos con ese filtro.</p>`}
       ${more ? `<div style="text-align:center;margin-top:18px"><button class="ms-btn" type="button" data-a="more">Ver más productos parecidos</button></div>` : ''}
     </section>`;
@@ -397,7 +443,8 @@ function onClick(e) {
   const t = e.target; let b;
   if ((b = t.closest('[data-add]'))) { const it = items.find((x) => x.id === b.dataset.add); if (it) toast('Agregado al carrito: ' + (it.n.length > 40 ? it.n.slice(0, 38) + '…' : it.n)); return; }
   if ((b = t.closest('[data-mode]'))) { setMode(b.dataset.mode); return; }
-  if ((b = t.closest('[data-filt]'))) { filt = b.dataset.filt; shown = 24; if (lastRes) render(lastRes, true); return; }
+  if ((b = t.closest('[data-filt]'))) { filt = b.dataset.filt; if (filt === 'todos') tyFilter = -1; shown = 24; if (lastRes) render(lastRes, true); return; }
+  if ((b = t.closest('[data-ty]'))) { const i = +b.dataset.ty; tyFilter = tyFilter === i && !b.closest('.ms-ident') ? -1 : i; shown = 24; if (lastRes) { render(lastRes, true); const sec = ui.list.querySelector('.ms-sec.res'); if (sec && b.closest('.ms-ident')) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (!(b = t.closest('[data-a]'))) return;
   switch (b.dataset.a) {
     case 'close': close(); break;
@@ -406,6 +453,7 @@ function onClick(e) {
     case 'phonecam': ui.filecam.click(); break;
     case 'retrycam': startCamera(); break;
     case 'torch': toggleTorch(); break;
+    case 'auto': autoOn = !autoOn; autoCount = 0; autoKey = null; try { localStorage.setItem('ms-auto', autoOn ? '1' : '0'); } catch (x) { /* nada */ } b.setAttribute('aria-pressed', String(autoOn)); b.setAttribute('aria-label', 'Escaneo automático: ' + (autoOn ? 'activado' : 'desactivado')); ui.reticle.classList.remove('autoing'); toast(autoOn ? 'Escaneo automático activado: tomo la foto cuando reconozca el producto' : 'Escaneo automático desactivado'); break;
     case 'flip': facing = facing === 'environment' ? 'user' : 'environment'; startCamera(); break;
     case 'back': case 'again': runId++; clearTimeout(timer); setView('cam'); startCamera(); break;
     case 'full': sel = { x: 0.02, y: 0.02, w: 0.96, h: 0.96 }; placeSel(); clearTimeout(timer); timer = setTimeout(analyze, 120); break;
