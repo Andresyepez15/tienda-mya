@@ -178,11 +178,12 @@ p { margin: 0; }
 .p4 .tag { bottom: -8%; left: 0; transform: none; }
 
 /* ---------- ventajas ---------- */
-.cats-first { padding: 18px 0 0; }
+section.sec.cats-first { padding: 2px 0 0; }
+@media (min-width: 1000px) { .cats-first .logos.cats-car { --per: 7; --gap: 6px; } }
 .cats-first .logos__dots { display: none; }
-.cats-first .cat { gap: 10px; }
-.cats-first .cat__pic { width: 106px; height: 106px; }
-.cats-first .cat strong { font-size: 12px; }
+.cats-first .cat { gap: 8px; padding-top: 4px; }
+.cats-first .cat__pic { width: 92px; height: 92px; }
+.cats-first .cat strong { font-size: 11.5px; }
 .cats-first .sec__head { display: none; }
 .top { padding: 0; }
 .top__grid { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 28fr); column-gap: 2%; align-items: stretch; }
@@ -890,7 +891,7 @@ p { margin: 0; }
     <div class="wrap">
       <button class="menu__all" type="button" id="mega-btn" aria-expanded="false" aria-controls="mega"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Categorías</span></button>
       <div class="menu__links">
-        <a href="#catalogo" data-cat="Iluminación">Iluminación LED</a>
+        <a href="#arriba" data-inicio>Inicio</a>
         <a href="#catalogo" data-cat="Cables y conductores">Cables</a>
         <a href="#catalogo" data-cat="Protección y tableros">Breakers y tableros</a>
         <a href="#catalogo" data-cat="Tomas e interruptores">Tomas e interruptores</a>
