@@ -229,7 +229,17 @@ section.sec.cats-first { padding: 18px 0 0; }
 .top__banner { display: block; line-height: 0; background: #157f33; }
 .top__banner img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 302; }
 /* carrusel de banners: una sola tira que se desliza, así las dos imágenes van siempre pegadas */
-.top__car { overflow: hidden; background: #0d1b4c; touch-action: pan-y; }
+.top__car { position: relative; overflow: hidden; background: #0d1b4c; touch-action: pan-y; }
+/* flechas finas: invisibles hasta poner el ratón sobre el banner; solo en equipos con ratón */
+.top__arr { display: none; position: absolute; top: 0; bottom: 0; z-index: 2; width: 56px; padding: 0; border: 0; background: none; color: #fff; place-items: center; cursor: pointer; opacity: 0; transition: opacity .25s; }
+.top__arr--prev { left: 0; }
+.top__arr--next { right: 0; }
+.top__arr svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(0,0,0,.65)); }
+@media (hover: hover) and (pointer: fine) {
+  .top__arr { display: grid; }
+  .top__car:hover .top__arr, .top__arr:focus-visible { opacity: .75; }
+  .top__car .top__arr:hover { opacity: 1; }
+}
 .top__track { display: grid; will-change: transform; }
 .top__car .top__banner { grid-area: 1 / 1; min-width: 0; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .top__car img { -webkit-user-drag: none; }
@@ -1017,6 +1027,8 @@ section.sec.cats-first { padding: 18px 0 0; }
       <picture><source media="(max-width: 767px)" srcset="assets/banner-procables-movil-1000.webp 1000w, assets/banner-procables-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-procables.webp" srcset="assets/banner-procables-1000.webp 1000w, assets/banner-procables.webp 2000w" sizes="100vw" alt="Procables, una marca de Prysmian Group: rollos y carretes de cable" width="2000" height="302" fetchpriority="low"></picture>
     </a>
     </div>
+    <button class="top__arr top__arr--prev" type="button" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="top__arr top__arr--next" type="button" aria-label="Banner siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
     </div>
   </section>
   <section class="sec cats-first" aria-labelledby="cat-h">
@@ -2110,9 +2122,12 @@ const TIENDA = {
         play();
       }, 3800);
     };
+    const step = dir => { if (busy) return; const to = (cur + dir + n) % n; place(to, dir); slide(to, -dir * 100 + '%', 700, 'cubic-bezier(.65,0,.35,1)'); play(); };
+    car.querySelector('.top__arr--prev').addEventListener('click', () => step(-1));
+    car.querySelector('.top__arr--next').addEventListener('click', () => step(1));
     car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
     car.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
-    car.addEventListener('pointerdown', e => { moved = false; if (e.button || busy) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; stop(); });
+    car.addEventListener('pointerdown', e => { moved = false; if (e.button || busy || e.target.closest('.top__arr')) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; stop(); });
     car.addEventListener('pointermove', e => {
       if (x0 === null) return;
       const mx = e.clientX - x0;
