@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>try{history.scrollRestoration='manual';if(/[?&]p=/.test(location.search)){document.documentElement.classList.add('pdp-wait');setTimeout(function(){document.documentElement.classList.remove('pdp-wait')},2500)}}catch(e){}</script>
-<style>html.pdp-wait body{visibility:hidden}</style>
+<script>try{history.scrollRestoration='manual';if(/[?&]p=/.test(location.search)){document.documentElement.classList.add('pdp-wait');setTimeout(function(){document.documentElement.classList.remove('pdp-wait')},12000)}}catch(e){}</script>
+<style>html.pdp-wait #main,html.pdp-wait footer{display:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1346,7 +1346,8 @@ strong, b, th { font-weight: 600; }
 <script src="variantes.js?v=2"></script>
 <script>
 // Versión del sitio: se pide sin caché en cada carga para que data.js y fichas.js nunca queden viejos tras una actualización.
-window.__V='1797976529319';document.write('<script src="data.js?v=1797976529319"><\/script>');
+window.__V='1797976842898';document.write('<script src="data.js?v=1797976842898"><\/script>');
+if (/[?&]p=/.test(location.search)) document.write('<link rel="preload" as="script" href="fichas.js?v=' + window.__V + '">');
 </script>
 <script>
 /* ===== Datos de contacto de la tienda: llenar cuando el cliente los entregue =====
@@ -2038,6 +2039,7 @@ const TIENDA = {
     document.title = `${i.n} | M&A Eléctricos e Ingeniería`;
     const md = document.querySelector('meta[name="description"]'); if (md) md.content = `${i.n}${i.b ? ' ' + i.b : ''}. Referencia ${i.id}, ${money(i.p)} por ${unitOf(i.u)}. Eléctricos e Ingeniería M&A S.A.S., Barranquilla.`;
     const F = (await loadFichas())[i.id] || null;
+    if (F) for (const k of ['empaque', 'usos', 'instal', 'rasgos']) if (typeof F[k] === 'string') F[k] = [F[k]];
     const base = [['Marca', i.b || 'Sin marca registrada'], ['Referencia en tienda', i.id], ['Categoría', i.sc], ['Unidad de venta', unitOf(i.u)]];
     const groups = F ? F.g : [];
     const keys = groups.flatMap(g => g[1]).slice(0, 6);
@@ -2247,7 +2249,7 @@ const TIENDA = {
     const back = navType === 'back_forward' ? readPos() : null;
     const place = () => { if (back) jump(back.y); else if (!location.hash) jump(0); };
     place();
-    renderPdp().then(() => { place(); requestAnimationFrame(() => { place(); document.documentElement.classList.remove('pdp-wait'); }); });
+    renderPdp().catch((e) => { console.error(e); const box = $('#pdp'); box.hidden = false; box.innerHTML = '<div class="wrap" style="padding:40px 16px;text-align:center"><h1>No se pudo mostrar este producto</h1><p>Recargue la página o vuelva al <a href="' + location.pathname + '">inicio</a>.</p></div>'; }).then(() => { place(); requestAnimationFrame(() => { place(); document.documentElement.classList.remove('pdp-wait'); }); });
   }
   else if (navType === 'back_forward' && readPos() && readPos().S) {
     const b = readPos();
