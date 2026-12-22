@@ -1966,8 +1966,8 @@ const TIENDA = {
   // «Inicio» (y el logo) llevan siempre arriba de la página.
   document.addEventListener('click', (e) => {
     const l = e.target.closest && e.target.closest('a[href="#arriba"]'); if (!l) return;
-    if (PDP) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    if (PDP) { location.href = location.pathname; return; } // desde un producto, vuelve al inicio de la tienda
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
     try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
