@@ -1379,6 +1379,7 @@ const TIENDA = {
   };
   /* los estantes quedan debajo de la pantalla: se arman cuando el navegador queda libre (menos bloqueo al cargar) */
   const armarEstantes = () => {
+    if (armarEstantes.hecho) return; armarEstantes.hecho = true;
   $('#shelves').innerHTML = DEST.map(c => `<section class="sec sec--shelf" aria-label="${esc(c)}"><div class="wrap"><div class="sec__head"><div><h2>${esc(c)}</h2></div><a class="more" href="#catalogo" data-cat="${esc(c)}">Ver todo <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="shelf">${destFor(c).map(card).join('')}</div></div></section>`).join('');
   $$('#shelves [data-add]').forEach(markAdd);
   };
@@ -2046,7 +2047,7 @@ const TIENDA = {
     if (navType !== 'back_forward' && location.hash && !/[?&](q|cat|marca|sub)=/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
     /* mismo enlace abierto en esta misma pestaña: se queda donde estaba; pegado en otra pestaña o navegador empieza arriba */
     const mp = navType === 'navigate' ? readPos() : null, Y0 = (mp && mp.y > 0 && Date.now() - (mp.t || 0) < 1800000) ? mp.y : 0;
-    const ir = () => { jump(Y0); requestAnimationFrame(() => jump(Y0)); setTimeout(() => jump(Y0), 150); setTimeout(() => jump(Y0), 500); };
+    const ir = () => { if (Y0) { armarEstantes(); render(); jump(Y0); requestAnimationFrame(() => jump(Y0)); return; } jump(0); requestAnimationFrame(() => jump(0)); setTimeout(() => jump(0), 150); setTimeout(() => jump(0), 500); };
     if (navType !== 'back_forward' && !/[?&](q|cat|marca|sub)=/.test(location.search)) { ir(); }
     const P = new URLSearchParams(location.search);
     if (P.get('q') || P.get('cat') || P.get('marca')) {
