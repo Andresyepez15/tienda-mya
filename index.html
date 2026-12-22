@@ -1617,7 +1617,7 @@ const TIENDA = {
   const productUrl = (id) => location.pathname + '?p=' + encodeURIComponent(id);
   /* posición y filtros de cada página, para volver exactamente donde estaba */
   const posKey = () => 'pos:' + location.pathname + location.search;
-  const savePos = () => { try { sessionStorage.setItem(posKey(), JSON.stringify({ y: scrollY, S: PDP ? null : { ...S, brands: [...S.brands] } })); } catch (e) {} };
+  const savePos = () => { try { sessionStorage.setItem(posKey(), JSON.stringify({ t: Date.now(), y: scrollY, S: PDP ? null : { ...S, brands: [...S.brands] } })); } catch (e) {} };
   const readPos = () => { try { return JSON.parse(sessionStorage.getItem(posKey()) || 'null'); } catch (e) { return null; } };
   // Solo se restaura la posición si se vuelve desde un producto; recargar o abrir la página siempre empieza arriba.
   const navType = (() => { let t = ''; try { t = performance.getEntriesByType('navigation')[0].type; } catch (e) {} if (t !== 'back_forward') return t; let f = null; try { f = sessionStorage.getItem('ma-from-product'); sessionStorage.removeItem('ma-from-product'); } catch (e) {} return f ? t : 'navigate'; })();
@@ -2044,12 +2044,15 @@ const TIENDA = {
   else {
     // Al recargar o entrar, el inicio siempre arranca arriba (un #catalogo guardado en la URL lo llevaba al catálogo).
     if (navType !== 'back_forward' && location.hash && !/[?&](q|cat|marca|sub)=/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
-    if (navType !== 'back_forward' && !/[?&](q|cat|marca|sub)=/.test(location.search)) { jump(0); requestAnimationFrame(() => jump(0)); setTimeout(() => jump(0), 150); }
+    /* mismo enlace abierto en esta misma pestaña: se queda donde estaba; pegado en otra pestaña o navegador empieza arriba */
+    const mp = navType === 'navigate' ? readPos() : null, Y0 = (mp && mp.y > 0 && Date.now() - (mp.t || 0) < 1800000) ? mp.y : 0;
+    const ir = () => { jump(Y0); requestAnimationFrame(() => jump(Y0)); setTimeout(() => jump(Y0), 150); setTimeout(() => jump(Y0), 500); };
+    if (navType !== 'back_forward' && !/[?&](q|cat|marca|sub)=/.test(location.search)) { ir(); }
     const P = new URLSearchParams(location.search);
     if (P.get('q') || P.get('cat') || P.get('marca')) {
       if (P.get('q')) qIn.value = P.get('q');
       setFilter({ q: P.get('q') || '', cat: P.get('cat') || '', sub: P.get('sub') || '', brands: new Set(P.get('marca') ? [P.get('marca')] : []) }, false);
-      if (true) { jump(0); requestAnimationFrame(() => jump(0)); setTimeout(() => jump(0), 150); setTimeout(() => jump(0), 500); } else setTimeout(goCatalog, 50); // al recargar siempre arriba; el filtro se conserva
+      if (true) { ir(); } else setTimeout(goCatalog, 50); // al recargar siempre arriba; el filtro se conserva
     } else render();
   }
   // «Inicio» (y el logo) llevan siempre arriba de la página.
