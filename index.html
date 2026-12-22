@@ -95,7 +95,15 @@ a.tb__slot:hover { background: rgba(255,255,255,.07); }
 
 
 /* ---------- cabecera ---------- */
-.header { background: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 0 var(--line); }
+.header { background: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 0 var(--line); transition: transform .3s var(--ease); }
+@media (min-width: 768px) {
+  .hdr-off .header { transform: translateY(-110%); box-shadow: none; }
+  .filters, .gal, .ptabs { transition: top .3s var(--ease); }
+  .hdr-off .filters { top: 20px; max-height: calc(100vh - 40px); }
+  .hdr-off .gal { top: 20px; }
+  .hdr-off .ptabs { top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .header, .filters, .gal, .ptabs { transition: none; } }
 .header__main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 32px; min-height: 84px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--txt); }
 .logo img { height: 52px; width: auto; display: block; }
@@ -2033,6 +2041,17 @@ const TIENDA = {
       if (paused || document.hidden) return; i++; go(i, true); mark();
       if (i === n) setTimeout(() => { i = 0; go(0, false); roll.offsetHeight; mark(); }, 560);
     }, 3200);
+  })();
+  // Escritorio: el encabezado (logo, buscador y menú) se oculta al bajar y reaparece al subir.
+  (function ocultarEncabezado() {
+    const hd = $('.header'); if (!hd) return; const mq = matchMedia('(min-width: 768px)'); let last = scrollY;
+    const set = (off) => document.documentElement.classList.toggle('hdr-off', off);
+    addEventListener('scroll', () => {
+      const y = scrollY, dy = y - last;
+      if (!mq.matches || y < 120 || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
+      if (dy > 6) { set(true); last = y; } else if (dy < -6) { set(false); last = y; }
+    }, { passive: true });
+    mq.addEventListener('change', () => set(false));
   })();
   (function swipeNav() {
     if (!('ontouchstart' in window)) return;
