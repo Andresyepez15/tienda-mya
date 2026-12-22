@@ -94,7 +94,7 @@ a.tb__slot:hover { background: rgba(255,255,255,.07); }
 @keyframes tb-swing { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-9deg); } 60% { transform: rotate(7deg); } }
 @keyframes tb-turn { 0%, 55%, 100% { transform: rotate(0); } 80% { transform: rotate(14deg); } }
 @keyframes tb-fly { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2.5px, -2.5px); } }
-@media (prefers-reduced-motion: reduce) { .tb__item { transition: none; } .tb__ic, .tb__txt b, .tb__txt small { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tb__item.is-on .tb__ic { animation: tb-pop .75s .15s cubic-bezier(.2,.9,.3,1.3) both; } }
 
 
 /* ---------- cabecera ---------- */
@@ -907,7 +907,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 <div class="topbar" role="region" aria-label="Ventajas de la tienda">
   <div class="tb">
     <div class="tb__slot tb__roller" data-ms="3700">
-      <div class="tb__item is-on" style="--c:#3bd3e8"><svg class="tb__ic tb__ic--pin" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 29s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15z"/><path class="f" d="M17.2 7.5l-4.4 7h3.2l-1.2 5.5 5-7.5h-3.3z"/></svg><span class="tb__txt"><b>Desde Barranquilla para tu obra</b><small>Materiales eléctricos para obra, hogar e industria</small></span></div>
+      <div class="tb__item is-on" style="--c:#3bd3e8"><svg class="tb__ic tb__ic--pin" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 29s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15z"/><path class="f" d="M17.2 7.5l-4.4 7h3.2l-1.2 5.5 5-7.5h-3.3z"/></svg><span class="tb__txt"><b>Todo para energizar tu proyecto</b><small>Materiales eléctricos para obra, hogar e industria</small></span></div>
       <div class="tb__item" style="--c:#36e592"><svg class="tb__ic tb__ic--sello" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 2.5l11 6.2v12.6L16 27.5 5 21.3V8.7z"/><path d="M11 15.2l3.6 3.6L21.5 12" fill="none"/><path d="M12 30h8" fill="none"/></svg><span class="tb__txt"><b>Marcas con respaldo</b><small>Centelsa, Lumek, Tercol, Vatio y más</small></span></div>
       <div class="tb__item" style="--c:#6db8ff"><svg class="tb__ic tb__ic--tablero" viewBox="0 0 32 32" aria-hidden="true"><rect class="d" x="5" y="4" width="22" height="24" rx="3"/><path d="M11 9v6M16 9v6M21 9v6" fill="none"/><path class="f" d="M9.5 15h3v4h-3zM14.5 15h3v4h-3zM19.5 15h3v4h-3z"/><path d="M10 24h12" fill="none"/></svg><span class="tb__txt"><b>Todo el circuito en un solo lugar</b><small>Cables, breakers, tomas y canalización</small></span></div>
       <div class="tb__item" style="--c:#8fe3c8"><svg class="tb__ic tb__ic--foco" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 3a8.5 8.5 0 0 0-4.5 15.7V22h9v-3.3A8.5 8.5 0 0 0 16 3z"/><path d="M12.5 25h7M14 28.2h4" fill="none"/><path d="M13.3 12.2l2.7 3.2 2.7-3.2" fill="none"/></svg><span class="tb__txt"><b>Luz para cada espacio</b><small>Paneles, reflectores y bombillos LED</small></span></div>
@@ -2036,9 +2036,8 @@ const TIENDA = {
   }, true);
   // Barra superior: cada espacio cambia de mensaje a su propio ritmo; el texto viejo baja y entra el nuevo desde arriba.
   (function barra() {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     $$('.tb__roller').forEach((slot) => {
-      const items = [...slot.querySelectorAll('.tb__item')]; if (items.length < 2 || reduce) return; let i = 0, hover = false;
+      const items = [...slot.querySelectorAll('.tb__item')]; if (items.length < 2) return; let i = 0, hover = false;
       slot.addEventListener('mouseenter', () => { hover = true; }); slot.addEventListener('mouseleave', () => { hover = false; });
       const next = () => {
         if (hover || document.hidden) return; const prev = items[i]; i = (i + 1) % items.length; const cur = items[i];
