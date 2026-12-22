@@ -864,6 +864,7 @@ section.sec.cats-first { padding: 18px 0 0; }
   html.hdr-off .header { transition-duration: .7s, .7s !important; }
   html .filters, html .gal, html .ptabs { transition-duration: .7s !important; }
 }
+@media (max-width: 767px) { html:not(.hdr-off) .header { transition-duration: .1s, .1s !important; transition-timing-function: ease-out !important; } } /* celular: al subir reaparece mucho más rápido, sin dejar de deslizarse */
 @media (max-width: 900px) {
   .top__tiles { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
   .tile { padding: 14px 12px 14px 14px; }
