@@ -923,6 +923,62 @@ strong, b, th { font-weight: 600; }
 .docs .btn { white-space: nowrap; }
 /* todos los títulos de sección se escriben igual, sin mayúsculas sostenidas */
 #marcas .sec__head h2, h3.propia__t { text-transform: none !important; letter-spacing: 0 !important; font-size: clamp(20px, 1.8vw, 26px); color: var(--txt); }
+
+/* Ventana de compra: se abre desde el icono del carrito de cada tarjeta */
+.vc { border: 0; padding: 0; border-radius: 10px; width: min(960px, calc(100% - 32px)); height: min(540px, calc(100% - 32px)); overflow: hidden; box-shadow: var(--shadow-lg); color: var(--txt); background: #fff; }
+.vc::backdrop { background: rgba(0,0,0,.55); }
+.vc__in { display: grid; grid-template-columns: 420px 1fr; grid-template-rows: 100%; height: 100%; }
+.vc__pic { display: grid; place-items: center; align-content: center; padding: 40px 0 40px 40px; position: relative; min-width: 0; }
+.vc__pic img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.vc__pic .ic { width: 140px; height: 140px; color: #c3cad9; }
+.vc__ref { position: absolute; left: 40px; bottom: 16px; font-size: 12px; color: var(--muted); }
+.vc__col { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 40px 40px 20px 36px; }
+.vc__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+.vc h2 { font-size: 21px !important; line-height: 1.3; margin: 0 0 8px; }
+.vc__sub { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.vc__tag { display: inline-block; background: #fff4e8; color: #8a3d05; border-radius: 4px; padding: 2px 8px; font-size: 13px; font-weight: 600; margin-right: 8px; }
+.vc__tags { font-size: 13px; margin: 0 0 12px; }
+.vc__price { font-size: 30px; font-weight: 600; line-height: 1.2; margin: 0; }
+.vc__price small { font-size: 13px; font-weight: 350; color: var(--muted); margin-left: 6px; }
+.vc__note { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: #b24c07; }
+.vc__op { margin-top: 16px; }
+.vc__op > p { margin: 0 0 8px; font-size: 14px; }
+.vc__op > p b { font-weight: 600; }
+.vc__colors, .vc__sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+.vc__color { width: 80px; border: 1px solid var(--line-2); border-radius: 6px; background: #fff; padding: 4px; cursor: pointer; font-size: 12px; text-transform: capitalize; }
+.vc__color img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+.vc__size { min-width: 48px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; cursor: pointer; font-size: 14px; }
+.vc__color[aria-pressed="true"], .vc__size[aria-pressed="true"] { border: 2px solid var(--txt); font-weight: 600; }
+.vc__data { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 14px; background: #f5f6f9; border-radius: 6px; padding: 10px 14px; font-size: 13px; text-decoration: none; color: inherit; }
+.vc__data span span { color: var(--muted); }
+.vc__data b { font-weight: 600; margin-right: 12px; }
+.vc__qty { display: flex; align-items: center; gap: 12px; margin: 16px 0 4px; font-size: 14px; }
+.vc__qty input { width: 84px; height: 36px; border: 1px solid var(--line-2); border-radius: 6px; text-align: center; font: inherit; }
+.vc__foot { padding-top: 12px; }
+.vc__add, .vc__step { width: 100%; height: 50px; border: 0; border-radius: 999px; background: #f7941d; color: #14213d; font: inherit; font-weight: 600; font-size: 16px; }
+.vc__add { cursor: pointer; }
+.vc__step { display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; text-align: center; overflow: hidden; }
+.vc__step button { height: 100%; border: 0; background: none; font: inherit; font-size: 24px; color: inherit; cursor: pointer; }
+.vc__step button:hover { background: rgba(255,255,255,.3); }
+.vc__step span { line-height: 1.2; }
+.vc__step small { display: block; font-size: 12px; font-weight: 350; }
+.vc__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 12px; font-size: 14px; }
+.vc__links a, .vc__links button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
+.vc__links button { font-weight: 600; text-decoration: underline; }
+.vc__close { position: absolute; top: 10px; right: 10px; z-index: 3; }
+.vc__ok { position: absolute; left: 50%; top: 45%; transform: translate(-50%,-50%); background: rgba(20,24,36,.86); color: #fff; border-radius: 8px; padding: 14px 22px; font-size: 15px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 4; }
+.vc__ok.on { opacity: 1; }
+@media (max-width: 767px) {
+  /* en celular la ventana sube desde abajo y ocupa el ancho */
+  .vc { width: 100%; max-width: 100%; height: min(88dvh, 720px); margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  .vc__in { grid-template-columns: 1fr; grid-template-rows: 200px minmax(0, 1fr); }
+  .vc__pic { padding: 12px 64px 0; }
+  .vc__pic img { height: 188px; width: auto; max-width: 100%; }
+  .vc__ref { left: 14px; bottom: 2px; }
+  .vc__col { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .vc h2 { font-size: 18px !important; }
+  .vc__color { width: 72px; }
+}
 </style>
 <script>addEventListener('load',function(){setTimeout(function(){document.documentElement.classList.toggle('sin-opiniones',!(window.claude&&typeof window.claude.use==='function'))},400)})</script>
 </head>
@@ -1262,6 +1318,11 @@ strong, b, th { font-weight: 600; }
   </div>
 </aside>
 
+<dialog class="vc" id="vc" aria-labelledby="vc-h">
+  <button class="iconbtn vc__close" type="button" data-vc-close aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="vc__in" id="vc-in"></div>
+  <p class="vc__ok" id="vc-ok" role="status"></p>
+</dialog>
 <dialog class="qv" id="qv" aria-labelledby="qv-h">
   <button class="iconbtn qv__close" type="button" data-close-qv aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   <div class="qv__in" id="qv-in"></div>
@@ -1653,6 +1714,72 @@ const TIENDA = {
     setFilter({ q: qIn.value.trim(), cat: $('#search-cat').value, sub: '', brands: new Set() });
   });
 
+  /* ---------- ventana de compra (icono del carrito) ---------- */
+  const vc = $('#vc');
+  const COLOR = /(?<![a-záéíóúñ])(amarill[oa]|azul|roj[oa]|verde|blanc[oa]|negr[oa]|rosad[oa]|naranja|morad[oa]|gris|café)(?![a-záéíóúñ])/i;
+  const CALIBRE = /#\s*(\d+(?:\/0)?)/;
+  // variantes: artículos de la misma subcategoría y marca cuyo nombre solo cambia en el color o en el calibre
+  const clave = (i, re) => i.sc + '|' + i.b + '|' + i.n.toLowerCase().replace(i.b.toLowerCase(), '').replace(re, '~').replace(/\s+/g, '');
+  const variantes = (i, re, orden) => {
+    if (!re.test(i.n)) return [];
+    const k = clave(i, re), m = new Map();
+    for (const x of [i, ...D]) { const v = x.n.match(re); if (v && clave(x, re) === k) { const t = v[1].toLowerCase().replace(/a$/, x => (re === COLOR ? 'o' : x)).replace('naranjo', 'naranja'); if (!m.has(t)) m.set(t, x); } }
+    return m.size > 1 ? [...m].sort(orden) : [];
+  };
+  const grosor = (t) => t.includes('/0') ? 100 + parseInt(t, 10) : 100 - parseInt(t, 10);
+  let vcId = null, okT;
+  const enCarro = (i) => { const n = cart[i.id] || 0, col = (i.n.match(COLOR) || [])[1], cal = (i.n.match(CALIBRE) || [])[1];
+    return n ? '<div class="vc__step"><button type="button" data-vc-menos aria-label="Quitar uno">−</button><span>' + n + (i.u === 'm' ? ' m en el carrito' : n === 1 ? ' añadido' : ' añadidos') + '<small>' + esc([col, cal ? '#' + cal : ''].filter(Boolean).join(' / ') || 'Ref. ' + i.id) + '</small></span><button type="button" data-vc-mas aria-label="Agregar uno">+</button></div>'
+      : '<button class="vc__add" type="button" data-vc-add>Agregar al carrito</button>'; };
+  const pie = () => { const i = byId.get(vcId); if (!i) return;
+    $('#vc-btn').innerHTML = enCarro(i);
+    $('#vc-qty').hidden = !!cart[i.id];
+    $('#vc-ir').hidden = !cartLines().length;
+    $('#vc-ir').textContent = 'Ir al carrito (' + cartLines().length + ') · ' + money(cartSum()); };
+  const aviso = (t) => { const o = $('#vc-ok'); o.textContent = t; o.classList.add('on'); clearTimeout(okT); okT = setTimeout(() => o.classList.remove('on'), 1600); };
+  function compra(id) {
+    const i = byId.get(id); if (!i) return; vcId = id;
+    const colores = variantes(i, COLOR, (a, b) => a[0].localeCompare(b[0], 'es')), calibres = variantes(i, CALIBRE, (a, b) => grosor(a[0]) - grosor(b[0]));
+    const mio = (re) => { const v = (i.n.match(re) || [])[1]; return v ? v.toLowerCase() : ''; };
+    const col = mio(COLOR).replace(/a$/, 'o').replace('naranjo', 'naranja');
+    $('#vc-in').innerHTML = `
+      <div class="vc__pic">${i.f ? `<img src="${picSrc(i.f, 600)}"${i.h ? ` srcset="${picSrc(i.f, 600)} 1x, ${picSrc(i.f, 1200)} 2x"` : ''} alt="${esc(i.n)}" width="600" height="600">` : icon(i)}${isRef(i) ? '<span class="vc__ref">Imagen de referencia</span>' : ''}</div>
+      <div class="vc__col">
+        <div class="vc__scroll">
+          <h2 id="vc-h">${esc(i.n)}</h2>
+          <p class="vc__sub">Vendido por M&amp;A Eléctricos e Ingeniería · Ref. ${esc(i.id)}</p>
+          <p class="vc__tags">${i.b ? `<span class="vc__tag">${esc(i.b)}</span>` : ''}en ${esc(i.sc)}</p>
+          <p class="vc__price">${money(i.p)}<small>por ${esc(unitOf(i.u))}</small></p>
+          <p class="vc__note">Precio de lista · se confirma al cotizar</p>
+          ${colores.length ? `<div class="vc__op"><p>Color: <b>${esc(col)}</b></p><div class="vc__colors">${colores.map(([t, x]) => `<button class="vc__color" type="button" data-vc-ver="${esc(x.id)}" aria-pressed="${t === col}">${x.f ? `<img src="${picSrc(x.f, 200)}" alt="" loading="lazy">` : ''}${esc(t)}</button>`).join('')}</div></div>` : ''}
+          ${calibres.length ? `<div class="vc__op"><p>Calibre (AWG)</p><div class="vc__sizes">${calibres.map(([t, x]) => `<button class="vc__size" type="button" data-vc-ver="${esc(x.id)}" aria-pressed="${t === mio(CALIBRE)}">#${esc(t)}</button>`).join('')}</div></div>` : ''}
+          <div id="vc-datos"></div>
+          <label class="vc__qty" id="vc-qty">${i.u === 'm' ? 'Metros' : 'Cantidad'} <input type="number" min="1" value="1" inputmode="numeric" id="vc-q"></label>
+        </div>
+        <div class="vc__foot">
+          <div id="vc-btn"></div>
+          <div class="vc__links"><a href="${productUrl(i.id)}" data-view="${esc(i.id)}">Todos los detalles ›</a><button type="button" id="vc-ir" data-vc-ir hidden></button></div>
+        </div>
+      </div>`;
+    pie();
+    if (!vc.open) { if (typeof vc.showModal === 'function') vc.showModal(); else vc.setAttribute('open', ''); $('#toast').classList.remove('show'); }
+    // datos clave de la ficha (se cargan la primera vez que se abre una ventana)
+    loadFichas().then((F) => { const f = F[id], box = $('#vc-datos'); if (vcId !== id || !f || !box) return;
+      const filas = (f.g || []).filter(g => !/certific/i.test(g[0])).flatMap(g => g[1]).filter(r => !/^(producto|color|marcaci)/i.test(r[0]) && String(r[1]).length < 28).slice(0, 4);
+      if (filas.length) box.innerHTML = `<a class="vc__data" href="${productUrl(id)}" data-view="${esc(id)}"><span>${filas.map(r => `<span>${esc(r[0])}:</span> <b>${esc(r[1])}</b>`).join(' ')}</span>›</a>`; });
+  }
+  const closeVc = () => { if (vc.open) vc.close(); };
+  vc.addEventListener('click', (e) => {
+    if (e.target === vc || e.target.closest('[data-vc-close]')) return closeVc();
+    const el = e.target.closest('[data-vc-ver]');
+    if (el) return compra(el.dataset.vcVer);
+    const i = byId.get(vcId); if (!i) return;
+    if (e.target.closest('[data-vc-add]')) { const q = Math.max(1, Math.round(+$('#vc-q').value || 1)); cart[i.id] = (cart[i.id] || 0) + q; save(); renderCart(true); pie(); aviso('✓ Añadido al carrito'); }
+    else if (e.target.closest('[data-vc-mas]')) { setQty(i.id, (cart[i.id] || 0) + 1); pie(); }
+    else if (e.target.closest('[data-vc-menos]')) { setQty(i.id, (cart[i.id] || 0) - 1); pie(); if (!cart[i.id]) aviso('Quitado del carrito'); }
+    else if (e.target.closest('[data-vc-ir]')) { closeVc(); openCart(); }
+  });
+
   /* ---------- vista rápida ---------- */
   const qv = $('#qv');
   function view(id) {
@@ -2041,7 +2168,7 @@ const TIENDA = {
     let el;
     if (!on('#search')) sugClose();
     if (!on('.menu')) megaOpen(false);
-    if ((el = on('[data-add]'))) { e.preventDefault(); add(el.dataset.add); return; }
+    if ((el = on('[data-add]'))) { e.preventDefault(); if (el.classList.contains('add')) compra(el.dataset.add); else add(el.dataset.add); return; }
     if ((el = on('[data-view]'))) { e.preventDefault(); sugClose(); openProduct(el.dataset.view); return; }
     if ((el = on('[data-ficha]'))) { e.preventDefault(); downloadFicha(el.dataset.ficha); return; }
     const pq = $('#pq');
@@ -2239,7 +2366,7 @@ const TIENDA = {
     const LIM = 70; let y0 = 0, on = false, d = 0, busy = false;
     const pos = (v) => { el.style.opacity = Math.min(1, v / 30); el.style.transform = 'translateY(' + (v - 52) + 'px) rotate(' + (v * 4) + 'deg)'; };
     addEventListener('touchstart', (e) => {
-      on = !busy && e.touches.length === 1 && scrollY <= 0 && !document.querySelector('#cart.open, #filters.open, #qv.open') && !e.target.closest('input,select,textarea,.filters');
+      on = !busy && e.touches.length === 1 && scrollY <= 0 && !document.querySelector('#cart.open, #filters.open, #qv.open, #vc[open]') && !e.target.closest('input,select,textarea,.filters');
       y0 = on ? e.touches[0].clientY : 0; d = 0; el.classList.remove('snap');
     }, { passive: true });
     addEventListener('touchmove', (e) => {
