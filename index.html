@@ -1963,6 +1963,15 @@ const TIENDA = {
       setTimeout(goCatalog, 50);
     } else render();
   }
+  // «Inicio» (y el logo) llevan siempre arriba de la página.
+  document.addEventListener('click', (e) => {
+    const l = e.target.closest && e.target.closest('a[href="#arriba"]'); if (!l) return;
+    if (PDP) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+  }, true);
   (function swipeNav() {
     if (!('ontouchstart' in window)) return;
     const arrow = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
