@@ -65,11 +65,13 @@ p { margin: 0; }
 .btn--sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
 
 /* ---------- barra superior ---------- */
-.topbar { background: #12126b; color: #fff; }
+.topbar { background: #07070f; color: #fff; }
 .tb { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; align-items: center; height: 52px; max-width: 1400px; margin: 0 auto; }
 .tb__sep { width: 1px; height: 33px; background: rgba(255,255,255,.22); }
-.tb__slot { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; height: 52px; color: #ADFFA2; text-decoration: none; padding: 0 14px; }
-.tb__slot--y { color: #FFF7A7; }
+.tb__slot { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; height: 52px; color: #3dff9e; text-decoration: none; padding: 0 14px; text-shadow: 0 0 14px currentColor; }
+.tb__slot--y { color: #ffe83d; }
+.tb__wa.tb__slot--y { color: #ff9a3d; }
+.tb__ic { filter: drop-shadow(0 0 5px currentColor); }
 a.tb__slot { transition: background-color .25s; }
 a.tb__slot:hover { background: rgba(255,255,255,.07); }
 .tb__ic { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 60%; }
