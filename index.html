@@ -938,6 +938,13 @@ strong, b, th { font-weight: 600; }
 .vc__desc { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; }
 .pinfo__desc { margin: 8px 0 12px; font-size: 15px; line-height: 1.6; }
 @media (max-width: 767px) { .vc__scroll { display: flex; flex-direction: column; } .vc__scroll > * { flex-shrink: 0; } .vc__desc { order: 1; margin-top: 12px; } .vc__op, #vc-datos, .vc__qty { order: 2; } .vc__tags, .vc__tag { align-self: flex-start; } }
+.vc__val, .vc__pre, .vc__mar { display: block; line-height: 1.25; }
+.vc__pre { font-size: 11.5px; font-weight: 350; color: var(--muted); text-transform: none; }
+.vc__mar { font-size: 10.5px; color: var(--muted); text-transform: none; }
+.vc__size { padding-block: 5px; border-radius: 12px; }
+.pvar:empty { display: none; }
+.pvar .vc__op:first-child { margin-top: 12px; }
+.pvar { margin-bottom: 14px; }
 .vc__sub { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
 .vc__tag { display: inline-block; background: #fff4e8; color: #8a3d05; border-radius: 4px; padding: 2px 8px; font-size: 13px; font-weight: 600; margin-right: 8px; }
 .vc__tags { font-size: 13px; margin: 0 0 12px; }
@@ -1334,6 +1341,7 @@ strong, b, th { font-weight: 600; }
 <div class="toast" id="toast" role="status"><span id="toast-t"></span><button type="button" data-open-cart>Ver carrito</button></div>
 
 <script src="textos.js?v=4"></script>
+<script src="variantes.js?v=1"></script>
 <script>
 // Versión del sitio: se pide sin caché en cada carga para que data.js y fichas.js nunca queden viejos tras una actualización.
 window.__V='1797964979143';document.write('<script src="data.js?v=1797964979143"><\/script>');
@@ -1720,20 +1728,15 @@ const TIENDA = {
 
   /* ---------- ventana de compra (icono del carrito) ---------- */
   const vc = $('#vc');
-  const COLOR = /(?<![a-záéíóúñ])(amarill[oa]|azul|roj[oa]|verde|blanc[oa]|negr[oa]|rosad[oa]|naranja|morad[oa]|gris|café)(?![a-záéíóúñ])/i;
-  const CALIBRE = /#\s*(\d+(?:\/0)?)/;
-  // variantes: artículos de la misma subcategoría y marca cuyo nombre solo cambia en el color o en el calibre
-  const clave = (i, re) => i.sc + '|' + i.b + '|' + i.n.toLowerCase().replace(i.b.toLowerCase(), '').replace(re, '~').replace(/\s+/g, '');
-  const variantes = (i, re, orden) => {
-    if (!re.test(i.n)) return [];
-    const k = clave(i, re), m = new Map();
-    for (const x of [i, ...D]) { const v = x.n.match(re); if (v && clave(x, re) === k) { const t = v[1].toLowerCase().replace(/a$/, x => (re === COLOR ? 'o' : x)).replace('naranjo', 'naranja'); if (!m.has(t)) m.set(t, x); } }
-    return m.size > 1 ? [...m].sort(orden) : [];
-  };
-  const grosor = (t) => t.includes('/0') ? 100 + parseInt(t, 10) : 100 - parseInt(t, 10);
+  // selectores de color, calibre, medida…: cada opción es un artículo con su referencia, foto y precio propios
+  const opcionesHtml = (i, attr) => (window.variantesDe ? variantesDe(i, D) : []).map((v) => {
+    const fotos = v.k === 'color' && v.opciones.every((o) => o.i.f);
+    const marcas = new Set(v.opciones.map((o) => o.i.b).filter(Boolean)).size > 1;
+    return `<div class="vc__op"><p>${esc(v.titulo)}: <b>${esc(v.valor)}</b></p><div class="${fotos ? 'vc__colors' : 'vc__sizes'}">${v.opciones.map((o) => `<button class="${fotos ? 'vc__color' : 'vc__size'}" type="button" ${attr}="${esc(o.i.id)}" aria-pressed="${o.i.id === i.id}" title="${esc(o.i.n)} · Ref. ${esc(o.i.id)}">${fotos ? `<img src="${picSrc(o.i.f, 200)}" alt="" loading="lazy">` : ''}<span class="vc__val">${esc(o.valor)}</span><span class="vc__pre">${money(o.i.p)}${o.i.u === 'm' ? ' /m' : ''}</span>${marcas && o.i.b ? `<span class="vc__mar">${esc(o.i.b)}</span>` : ''}</button>`).join('')}</div></div>`;
+  }).join('');
   let vcId = null, okT;
-  const enCarro = (i) => { const n = cart[i.id] || 0, col = (i.n.match(COLOR) || [])[1], cal = (i.n.match(CALIBRE) || [])[1];
-    return n ? '<div class="vc__step"><button type="button" data-vc-menos aria-label="Quitar uno">−</button><span>' + n + (i.u === 'm' ? ' m en el carrito' : n === 1 ? ' añadido' : ' añadidos') + '<small>' + esc([col, cal ? '#' + cal : ''].filter(Boolean).join(' / ') || 'Ref. ' + i.id) + '</small></span><button type="button" data-vc-mas aria-label="Agregar uno">+</button></div>'
+  const enCarro = (i) => { const n = cart[i.id] || 0, elegido = (window.variantesDe ? variantesDe(i, D) : []).slice(0, 3).map((v) => v.valor).join(' / ');
+    return n ? '<div class="vc__step"><button type="button" data-vc-menos aria-label="Quitar uno">−</button><span>' + n + (i.u === 'm' ? ' m en el carrito' : n === 1 ? ' añadido' : ' añadidos') + '<small>' + esc(elegido || 'Ref. ' + i.id) + '</small></span><button type="button" data-vc-mas aria-label="Agregar uno">+</button></div>'
       : '<button class="vc__add" type="button" data-vc-add>Agregar al carrito</button>'; };
   const pie = () => { const i = byId.get(vcId); if (!i) return;
     $('#vc-btn').innerHTML = enCarro(i);
@@ -1743,9 +1746,6 @@ const TIENDA = {
   const aviso = (t) => { const o = $('#vc-ok'); o.textContent = t; o.classList.add('on'); clearTimeout(okT); okT = setTimeout(() => o.classList.remove('on'), 1600); };
   function compra(id) {
     const i = byId.get(id); if (!i) return; vcId = id;
-    const colores = variantes(i, COLOR, (a, b) => a[0].localeCompare(b[0], 'es')), calibres = variantes(i, CALIBRE, (a, b) => grosor(a[0]) - grosor(b[0]));
-    const mio = (re) => { const v = (i.n.match(re) || [])[1]; return v ? v.toLowerCase() : ''; };
-    const col = mio(COLOR).replace(/a$/, 'o').replace('naranjo', 'naranja');
     $('#vc-in').innerHTML = `
       <div class="vc__pic">${i.f ? `<img src="${picSrc(i.f, 600)}"${i.h ? ` srcset="${picSrc(i.f, 600)} 1x, ${picSrc(i.f, 1200)} 2x"` : ''} alt="${esc(i.n)}" width="600" height="600">` : icon(i)}${isRef(i) ? '<span class="vc__ref">Imagen de referencia</span>' : ''}</div>
       <div class="vc__col">
@@ -1756,8 +1756,7 @@ const TIENDA = {
           <p class="vc__tags">${i.b ? `<span class="vc__tag">${esc(i.b)}</span>` : ''}en ${esc(i.sc)}</p>
           <p class="vc__price">${money(i.p)}<small>por ${esc(unitOf(i.u))}</small></p>
           <p class="vc__note">Precio de lista · se confirma al cotizar</p>
-          ${colores.length ? `<div class="vc__op"><p>Color: <b>${esc(col)}</b></p><div class="vc__colors">${colores.map(([t, x]) => `<button class="vc__color" type="button" data-vc-ver="${esc(x.id)}" aria-pressed="${t === col}">${x.f ? `<img src="${picSrc(x.f, 200)}" alt="" loading="lazy">` : ''}${esc(t)}</button>`).join('')}</div></div>` : ''}
-          ${calibres.length ? `<div class="vc__op"><p>Calibre (AWG)</p><div class="vc__sizes">${calibres.map(([t, x]) => `<button class="vc__size" type="button" data-vc-ver="${esc(x.id)}" aria-pressed="${t === mio(CALIBRE)}">#${esc(t)}</button>`).join('')}</div></div>` : ''}
+          ${opcionesHtml(i, 'data-vc-ver')}
           <div id="vc-datos"></div>
           <label class="vc__qty" id="vc-qty">${i.u === 'm' ? 'Metros' : 'Cantidad'} <input type="number" min="1" value="1" inputmode="numeric" id="vc-q"></label>
         </div>
@@ -2061,6 +2060,7 @@ const TIENDA = {
           <div class="pinfo__rate"><a href="#valoraciones"><span data-rev-stars>${stars(0)}</span><span data-rev-count>Sin opiniones todavía</span></a>${F && !F.x ? `<span class="okbadge"><svg class="ic ic--s" aria-hidden="true"><use href="#i-check"/></svg>Ficha técnica oficial</span>` : ''}</div>
           <div class="pinfo__meta"><span>Referencia: <b>${esc(i.id)}</b></span><span>Categoría: <a href="#" data-cat="${esc(i.c)}" data-sub="${esc(i.sc)}">${esc(i.sc)}</a></span></div>
           <div class="pprice"><strong>${money(i.p)}</strong><span>Precio de lista por ${esc(unitOf(i.u))}</span></div>
+          <div class="pvar">${opcionesHtml(i, 'data-var')}</div>
           ${keys.length ? `<dl class="keys">${keys.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
           <div class="pbuy">
             <span class="qty"><button type="button" data-pq-dec aria-label="Menos">−</button><input type="number" min="1" value="1" id="pq" aria-label="Cantidad"><button type="button" data-pq-inc aria-label="Más">+</button></span>
@@ -2174,6 +2174,10 @@ const TIENDA = {
     let el;
     if (!on('#search')) sugClose();
     if (!on('.menu')) megaOpen(false);
+    if ((el = on('[data-var]'))) { // otra variante: se abre su artículo (con su precio) sin mover la pantalla
+      if (el.dataset.var !== PID) { try { sessionStorage.setItem('ma-var-y', String(scrollY)); } catch (x) {} location.replace(productUrl(el.dataset.var)); }
+      return;
+    }
     if ((el = on('[data-add]'))) { e.preventDefault(); if (el.classList.contains('add')) compra(el.dataset.add); else add(el.dataset.add); return; }
     if ((el = on('[data-view]'))) { e.preventDefault(); sugClose(); openProduct(el.dataset.view); return; }
     if ((el = on('[data-ficha]'))) { e.preventDefault(); downloadFicha(el.dataset.ficha); return; }
@@ -2227,7 +2231,8 @@ const TIENDA = {
   if (PDP) {
     // La página del producto se abre siempre arriba (en celular el navegador conservaba el desplazamiento).
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    const back = navType === 'back_forward' ? readPos() : null;
+    let vy = null; try { vy = sessionStorage.getItem('ma-var-y'); sessionStorage.removeItem('ma-var-y'); } catch (x) {}
+    const back = vy !== null ? { y: +vy } : navType === 'back_forward' ? readPos() : null;
     const place = () => { if (back) jump(back.y); else if (!location.hash) jump(0); };
     place();
     renderPdp().then(() => { place(); requestAnimationFrame(() => { place(); document.documentElement.classList.remove('pdp-wait'); }); });
