@@ -1005,6 +1005,18 @@ html.is-tienda #main > #marcas { display: block; order: 3; border-top: 1px solid
   html.is-tienda #main > .top { display: block; order: 0; }
   html.is-tienda .top__banner img { aspect-ratio: 2000 / 250; }
 }
+.verfiltros { display: none; }
+@media (min-width: 768px) {
+  html.is-tienda .verfiltros { display: inline-flex; }
+  html.is-tienda.sin-filtros #catalogo .shop { grid-template-columns: minmax(0, 1fr); }
+  html.is-tienda.sin-filtros #filters { display: none; }
+  html.is-tienda.sin-filtros .results.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) { html.is-tienda.sin-filtros .results.grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+html.is-tienda #marcas .sec__head h2, html.is-tienda h3.propia__t { font-size: clamp(26px, 3vw, 38px) !important; font-weight: 700; line-height: 1.15; }
+html.is-tienda #marcas .sec__head h2::after, html.is-tienda h3.propia__t::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--orange); margin: 10px auto 0; }
+@media (max-width: 767px) { html.is-tienda #marcas .sec__head h2 { white-space: normal; padding-inline: 8px; } html.is-tienda #marcas .logos__nav { display: none; } }
+html.is-tienda .propia__logo img { width: min(220px, 56vw); }
 html.is-tienda .cats-first { padding-block: 18px 6px; }
 html.is-tienda #catalogo .shop { grid-template-columns: 292px minmax(0, 1fr); gap: 28px; }
 html.is-tienda #catalogo .sec__head { display: none; }
@@ -1290,6 +1302,7 @@ html.is-tienda #catalogo .sec__head { display: none; }
         <div>
           <div class="toolbar">
             <button class="btn btn--line btn--sm filt-btn" type="button" id="filt-open"><svg class="ic ic--s" aria-hidden="true"><use href="#i-filter"/></svg>Filtros</button>
+            <button class="btn btn--line btn--sm verfiltros" type="button" id="ver-filtros" aria-controls="filters"><svg class="ic ic--s" aria-hidden="true"><use href="#i-filter"/></svg><span></span></button>
             <span class="toolbar__count" id="count" aria-live="polite"></span>
             <div class="toolbar__right">
               <label class="sr" for="sort">Ordenar</label>
@@ -1636,7 +1649,8 @@ const TIENDA = {
 
   /* ---------- catálogo ---------- */
   const S = { q: '', cat: '', sub: '', brands: new Set(), min: '', max: '', sort: 'rel', page: 1, view: 'grid' };
-  const PER = () => (mobile() ? 12 : 24);
+  // sin la columna de filtros caben más productos: la página trae filas completas de 5 (o de 4 en pantallas medianas)
+  const PER = () => (mobile() ? 12 : !document.documentElement.matches('.is-tienda.sin-filtros') ? 24 : matchMedia('(min-width: 1200px)').matches ? 30 : 32);
   const tokens = (q) => norm(q).split(/\s+/).filter(Boolean);
   function score(i, toks) {
     let s = 0;
@@ -1738,6 +1752,18 @@ const TIENDA = {
     document.title = 'Tienda | Eléctricos e Ingeniería M&A S.A.S.';
     $('#filt-open').lastChild.textContent = 'Categorías y filtros';
     $('#sort option[value="rel"]').textContent = 'Surtido';
+  }
+  if (TIENDA_VISTA) {
+    const btn = $('#ver-filtros'), raiz = document.documentElement;
+    const rotulo = () => { const oculto = raiz.classList.contains('sin-filtros'); btn.lastElementChild.textContent = oculto ? 'Mostrar filtros' : 'Ocultar filtros'; btn.setAttribute('aria-expanded', String(!oculto)); };
+    try { if (localStorage.getItem('mya-sin-filtros') === '1') raiz.classList.add('sin-filtros'); } catch (e) {}
+    rotulo();
+    btn.addEventListener('click', () => {
+      const primero = (S.page - 1) * PER(), oculto = raiz.classList.toggle('sin-filtros');
+      try { localStorage.setItem('mya-sin-filtros', oculto ? '1' : '0'); } catch (e) {}
+      S.page = Math.floor(primero / PER()) + 1; // se sigue viendo la misma zona del listado
+      rotulo(); renderResults();
+    });
   }
   $$('[data-tienda]').forEach(a => { if (TIENDA_VISTA) a.setAttribute('aria-current', 'page'); });
   $$('[data-inicio]').forEach(a => { if (!TIENDA_VISTA && !/[?&]p=/.test(location.search)) a.setAttribute('aria-current', 'page'); });
