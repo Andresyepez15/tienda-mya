@@ -68,33 +68,33 @@ p { margin: 0; }
 .topbar { background: #07070f; color: #fff; }
 .tb { display: grid; grid-template-columns: 1fr 1.2px 1fr 1.2px 1fr; align-items: center; height: 52px; max-width: 1400px; margin: 0 auto; }
 .tb__sep { width: 1.2px; height: 38px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.18) 22%, rgba(255,255,255,.34) 50%, rgba(255,255,255,.18) 78%, rgba(255,255,255,0) 100%); clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); }
-.tb__slot { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; height: 52px; color: #36e592; text-decoration: none; padding: 0 14px; }
-.tb__slot--y { color: #ecd23a; }
-.tb__wa.tb__slot--y { color: #ef8f3d; }
+.tb__slot { position: relative; display: block; min-width: 0; height: 52px; overflow: hidden; text-decoration: none; }
 a.tb__slot { transition: background-color .25s; }
 a.tb__slot:hover { background: rgba(255,255,255,.07); }
-.tb__ic { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 60%; }
+.tb__item { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 14px; color: var(--c, #fff); opacity: 0; transform: translateY(-100%); transition: transform .65s cubic-bezier(.22,.61,.36,1), opacity .5s; }
+.tb__item.is-on { opacity: 1; transform: none; }
+.tb__item.is-out { opacity: 0; transform: translateY(100%); }
+.tb__item.is-reset { transition: none; }
+.tb__ic { flex: none; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 60%; }
 .tb__ic .d { fill: currentColor; fill-opacity: .2; }
 .tb__ic .f { fill: currentColor; stroke: none; }
 .tb__txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; text-align: left; }
 .tb__txt b { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb__txt small { font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tb__go { font-style: normal; display: inline-block; margin-left: 2px; font-size: 15px; line-height: 1; animation: tb-nudge 1.6s ease-in-out infinite; }
-.tb__mid { overflow: hidden; display: block; padding: 0; position: relative; }
-.tb__roll { transition: transform .5s ease; will-change: transform; }
-.tb__item { display: flex; align-items: center; justify-content: center; gap: 12px; height: 52px; padding: 0 14px; }
-.tb__ic--cam { animation: tb-flash 3.2s ease-in-out infinite; }
-.tb__ic--chat { animation: tb-bob 2.4s ease-in-out infinite; }
-.tb__item.is-on .tb__ic { animation: tb-pop .7s cubic-bezier(.2,.9,.3,1.3) both; }
-.tb__item.is-on .tb__ic--bolt { animation: tb-pop .7s cubic-bezier(.2,.9,.3,1.3) both, tb-zap 2.2s .9s ease-in-out infinite; }
-.tb__item.is-on .tb__ic--tag { animation: tb-pop .7s cubic-bezier(.2,.9,.3,1.3) both, tb-swing 2.4s .9s ease-in-out infinite; }
-@keyframes tb-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
-@keyframes tb-flash { 0%, 82%, 100% { transform: scale(1); } 88% { transform: scale(1.18); } 94% { transform: scale(1); } }
-@keyframes tb-bob { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-2px) rotate(-6deg); } 50% { transform: translateY(0); } 75% { transform: translateY(-1px) rotate(5deg); } }
+.tb__item.is-on .tb__ic { animation: tb-pop .75s .15s cubic-bezier(.2,.9,.3,1.3) both; }
+.tb__item.is-on .tb__txt b { animation: tb-rise .5s .1s ease-out both; }
+.tb__item.is-on .tb__txt small { animation: tb-rise .5s .22s ease-out both; }
+.tb__item.is-on .tb__ic--pin, .tb__item.is-on .tb__ic--casco, .tb__item.is-on .tb__ic--cubo { animation: tb-pop .75s .15s cubic-bezier(.2,.9,.3,1.3) both, tb-bob 2.6s 1.1s ease-in-out infinite; }
+.tb__item.is-on .tb__ic--bobina, .tb__item.is-on .tb__ic--escuadra { animation: tb-pop .75s .15s cubic-bezier(.2,.9,.3,1.3) both, tb-turn 3.4s 1.1s ease-in-out infinite; }
+.tb__item.is-on .tb__ic--sello, .tb__item.is-on .tb__ic--recibo, .tb__item.is-on .tb__ic--lista { animation: tb-pop .75s .15s cubic-bezier(.2,.9,.3,1.3) both, tb-swing 2.8s 1.1s ease-in-out infinite; }
+.tb__item.is-on .tb__ic--avion { animation: tb-pop .75s .15s cubic-bezier(.2,.9,.3,1.3) both, tb-fly 2.4s 1.1s ease-in-out infinite; }
+@keyframes tb-rise { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
+@keyframes tb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 @keyframes tb-pop { 0% { transform: scale(.3) rotate(-25deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-@keyframes tb-swing { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 60% { transform: rotate(10deg); } }
-@keyframes tb-zap { 0%, 70%, 100% { transform: scale(1); } 78% { transform: scale(1.22); } 86% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .tb__roll { transition: none; } .tb__ic, .tb__go { animation: none !important; } }
+@keyframes tb-swing { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-9deg); } 60% { transform: rotate(7deg); } }
+@keyframes tb-turn { 0%, 55%, 100% { transform: rotate(0); } 80% { transform: rotate(14deg); } }
+@keyframes tb-fly { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2.5px, -2.5px); } }
+@media (prefers-reduced-motion: reduce) { .tb__item { transition: none; } .tb__ic, .tb__txt b, .tb__txt small { animation: none !important; } }
 
 
 /* ---------- cabecera ---------- */
@@ -762,7 +762,7 @@ section.sec.cats-first { padding: 18px 0 0; }
   .wrap { padding-inline: 16px; }
   .tb { grid-template-columns: 1fr 1.2px 1fr; }
   .tb__wa, .tb > .tb__sep:last-of-type { display: none; }
-  .tb__slot, .tb__item { gap: 8px; padding: 0 8px; }
+  .tb__item { gap: 8px; padding: 0 8px; }
   .tb__ic { width: 20px; height: 20px; }
   .tb__txt small { display: none; }
   .tb__txt b { font-size: 11.5px; }
@@ -906,24 +906,25 @@ section.sec.cats-first { padding: 18px 0 0; }
 
 <div class="topbar" role="region" aria-label="Ventajas de la tienda">
   <div class="tb">
-    <a class="tb__slot tb__slot--g" href="#" data-scan>
-      <svg class="tb__ic tb__ic--cam" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M9 9h14v14H9z"/><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none"/><path class="f" d="M13 11v5.5a3 3 0 0 0 6 0V11h-2v5.5a1 1 0 0 1-2 0V11z" /><path d="M14 21.5v2M18 21.5v2" fill="none"/></svg>
-      <span class="tb__txt"><b>Muéstranos la pieza</b><small>Tu cámara la reconoce al instante</small></span>
-    </a>
-    <span class="tb__sep" aria-hidden="true"></span>
-    <div class="tb__slot tb__slot--y tb__mid" aria-live="off">
-      <div class="tb__roll" id="tb-roll">
-        <div class="tb__item"><svg class="tb__ic tb__ic--tag" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M7 3h18v26l-3-2.2-3 2.2-3-2.2-3 2.2-3-2.2L7 29z"/><path d="M11.5 10h9M11.5 14.5h9" fill="none"/><path class="f" d="M11.5 19h5v2.2h-5z"/></svg><span class="tb__txt"><b>Precio claro desde el primer clic</b><small>Más de 1.500 referencias con valor de lista</small></span></div>
-        <div class="tb__item"><svg class="tb__ic tb__ic--ruler" viewBox="0 0 32 32" aria-hidden="true"><circle class="d" cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7.5" fill="none"/><circle class="f" cx="16" cy="16" r="2.6"/><path d="M26.5 22.5c2.6.6 3.5 2.5 2.5 5" fill="none"/></svg><span class="tb__txt"><b>Cada metro cuenta</b><small>Cable cortado a la medida de tu obra</small></span></div>
-        <div class="tb__item"><svg class="tb__ic tb__ic--shield" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 2.5l11 6.2v12.6L16 27.5 5 21.3V8.7z"/><path d="M11 15.2l3.6 3.6L21.5 12" fill="none"/><path d="M12 30h8" fill="none"/></svg><span class="tb__txt"><b>Marcas con respaldo</b><small>Centelsa, Lumek, Tercol, Vatio y más</small></span></div>
-        <div class="tb__item"><svg class="tb__ic tb__ic--bolt" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 3l8 26H8z"/><path d="M12 12h8M10 20h12M12 12l8 8M20 12l-8 8" fill="none"/><path d="M5 9h22" fill="none"/></svg><span class="tb__txt"><b>De la acometida al interruptor</b><small>Obra, hogar e industria en Barranquilla</small></span></div>
-        <div class="tb__item"><svg class="tb__ic tb__ic--tag" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M7 3h18v26l-3-2.2-3 2.2-3-2.2-3 2.2-3-2.2L7 29z"/><path d="M11.5 10h9M11.5 14.5h9" fill="none"/><path class="f" d="M11.5 19h5v2.2h-5z"/></svg><span class="tb__txt"><b>Precio claro desde el primer clic</b><small>Más de 1.500 referencias con valor de lista</small></span></div>
-      </div>
+    <div class="tb__slot tb__roller" data-ms="3700">
+      <div class="tb__item is-on" style="--c:#3bd3e8"><svg class="tb__ic tb__ic--pin" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 29s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15z"/><path class="f" d="M17.2 7.5l-4.4 7h3.2l-1.2 5.5 5-7.5h-3.3z"/></svg><span class="tb__txt"><b>Desde Barranquilla para tu obra</b><small>Materiales eléctricos para obra, hogar e industria</small></span></div>
+      <div class="tb__item" style="--c:#36e592"><svg class="tb__ic tb__ic--sello" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 2.5l11 6.2v12.6L16 27.5 5 21.3V8.7z"/><path d="M11 15.2l3.6 3.6L21.5 12" fill="none"/><path d="M12 30h8" fill="none"/></svg><span class="tb__txt"><b>Marcas con respaldo</b><small>Centelsa, Lumek, Tercol, Vatio y más</small></span></div>
+      <div class="tb__item" style="--c:#6db8ff"><svg class="tb__ic tb__ic--tablero" viewBox="0 0 32 32" aria-hidden="true"><rect class="d" x="5" y="4" width="22" height="24" rx="3"/><path d="M11 9v6M16 9v6M21 9v6" fill="none"/><path class="f" d="M9.5 15h3v4h-3zM14.5 15h3v4h-3zM19.5 15h3v4h-3z"/><path d="M10 24h12" fill="none"/></svg><span class="tb__txt"><b>Todo el circuito en un solo lugar</b><small>Cables, breakers, tomas y canalización</small></span></div>
+      <div class="tb__item" style="--c:#8fe3c8"><svg class="tb__ic tb__ic--foco" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 3a8.5 8.5 0 0 0-4.5 15.7V22h9v-3.3A8.5 8.5 0 0 0 16 3z"/><path d="M12.5 25h7M14 28.2h4" fill="none"/><path d="M13.3 12.2l2.7 3.2 2.7-3.2" fill="none"/></svg><span class="tb__txt"><b>Luz para cada espacio</b><small>Paneles, reflectores y bombillos LED</small></span></div>
     </div>
     <span class="tb__sep" aria-hidden="true"></span>
-    <a class="tb__slot tb__slot--y tb__wa" href="#" data-wa>
-      <svg class="tb__ic tb__ic--chat" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M4 22a12 12 0 0 1 24 0z"/><path d="M2.5 22h27M16 8.2V22M10.5 12.5L12 22M21.5 12.5L20 22" fill="none"/><path class="f" d="M12 25.5h8v2.5h-8z"/></svg>
-      <span class="tb__txt"><b>Hablemos de tu obra</b><small>Un asesor te responde hoy mismo</small></span>
+    <div class="tb__slot tb__roller" data-ms="4400" data-delay="1500">
+      <div class="tb__item is-on" style="--c:#ecd23a"><svg class="tb__ic tb__ic--recibo" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M7 3h18v26l-3-2.2-3 2.2-3-2.2-3 2.2-3-2.2L7 29z"/><path d="M11.5 10h9M11.5 14.5h9" fill="none"/><path class="f" d="M11.5 19h5v2.2h-5z"/></svg><span class="tb__txt"><b>Precio claro desde el primer clic</b><small>Más de 1.500 referencias con valor de lista</small></span></div>
+      <div class="tb__item" style="--c:#b8e04a"><svg class="tb__ic tb__ic--bobina" viewBox="0 0 32 32" aria-hidden="true"><circle class="d" cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7.5" fill="none"/><circle class="f" cx="16" cy="16" r="2.6"/><path d="M26.5 22.5c2.6.6 3.5 2.5 2.5 5" fill="none"/></svg><span class="tb__txt"><b>Cada metro cuenta</b><small>Cable cortado a la medida de tu obra</small></span></div>
+      <div class="tb__item" style="--c:#f5b83a"><svg class="tb__ic tb__ic--cubo" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 3l11 6v14l-11 6-11-6V9z"/><path d="M5 9l11 6 11-6M16 15v14" fill="none"/><path class="f" d="M16 15l5.5-3v3.2L16 18.2z"/></svg><span class="tb__txt"><b>Por unidad o por metro</b><small>Lleva solo lo que tu obra necesita</small></span></div>
+      <div class="tb__item" style="--c:#e6e36a"><svg class="tb__ic tb__ic--lista" viewBox="0 0 32 32" aria-hidden="true"><rect class="d" x="7" y="6" width="18" height="23" rx="2.5"/><path class="f" d="M12 3.5h8v5h-8z"/><path d="M11.5 15l1.8 1.8L17 13M11.5 22.5l1.8 1.8L17 20.5M19.5 15.5h2.5M19.5 23h2.5" fill="none"/></svg><span class="tb__txt"><b>Tu lista, a tu ritmo</b><small>Arma tu carrito y envíalo por WhatsApp</small></span></div>
+    </div>
+    <span class="tb__sep" aria-hidden="true"></span>
+    <a class="tb__slot tb__roller tb__wa" href="#" data-wa data-ms="5100" data-delay="3000">
+      <div class="tb__item is-on" style="--c:#ef8f3d"><svg class="tb__ic tb__ic--casco" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M4 22a12 12 0 0 1 24 0z"/><path d="M2.5 22h27M16 8.2V22M10.5 12.5L12 22M21.5 12.5L20 22" fill="none"/><path class="f" d="M12 25.5h8v2.5h-8z"/></svg><span class="tb__txt"><b>Hablemos de tu obra</b><small>Un asesor te acompaña por WhatsApp</small></span></div>
+      <div class="tb__item" style="--c:#f2736a"><svg class="tb__ic tb__ic--duda" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M4 6a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H14l-6 6v-6H6a2 2 0 0 1-2-2z"/><path d="M12.8 11.2a3.2 3.2 0 1 1 4.7 2.8c-1 .6-1.5 1.2-1.5 2.3" fill="none"/><circle class="f" cx="16" cy="19.4" r="1.2"/></svg><span class="tb__txt"><b>¿Dudas con una referencia?</b><small>Escríbenos y la resolvemos juntos</small></span></div>
+      <div class="tb__item" style="--c:#e879b9"><svg class="tb__ic tb__ic--escuadra" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M5 5v22h22z"/><path d="M5 12h3M5 17h4.5M5 22h3M12 27v-3M17 27v-4.5M22 27v-3" fill="none"/><path class="f" d="M9.5 21.5v-5l5 5z"/></svg><span class="tb__txt"><b>Ingeniería de la mano</b><small>Asesoría técnica para tu proyecto</small></span></div>
+      <div class="tb__item" style="--c:#b392f5"><svg class="tb__ic tb__ic--avion" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M3 15.2L29 4 22.5 28l-6-9.5z"/><path d="M29 4L16.5 18.5" fill="none"/><path class="f" d="M16.5 18.5l-.8 6.2 3-3.4z"/></svg><span class="tb__txt"><b>Tu cotización, sin fila</b><small>Envía tu lista y te confirmamos precio</small></span></div>
     </a>
   </div>
 </div>
@@ -2033,29 +2034,19 @@ const TIENDA = {
     scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
     try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
   }, true);
-  // Barra superior: el centro sube un mensaje cada 3,2 s (como un teletipo vertical), se pausa al pasar el cursor.
+  // Barra superior: cada espacio cambia de mensaje a su propio ritmo; el texto viejo baja y entra el nuevo desde arriba.
   (function barra() {
-    const roll = $('#tb-roll'); if (!roll) return; const items = [...roll.children]; const n = items.length - 1; let i = 0, paused = false;
-    const mark = () => items.forEach((e, k) => e.classList.toggle('is-on', k === i)); mark();
-    const go = (v, anim) => { roll.style.transition = anim ? '' : 'none'; roll.style.transform = 'translateY(' + (-52 * v) + 'px)'; };
-    roll.parentElement.addEventListener('mouseenter', () => { paused = true; }); roll.parentElement.addEventListener('mouseleave', () => { paused = false; });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setInterval(() => {
-      if (paused || document.hidden) return; i++; go(i, true); mark();
-      if (i === n) setTimeout(() => { i = 0; go(0, false); roll.offsetHeight; mark(); }, 560);
-    }, 3200);
-  })();
-  // Escritorio: el encabezado (logo, buscador y menú) se oculta al bajar y reaparece al subir.
-  (function ocultarEncabezado() {
-    const hd = $('.header'); if (!hd) return; const mq = matchMedia('(min-width: 768px)'); let last = scrollY;
-    const set = (off) => document.documentElement.classList.toggle('hdr-off', off);
-    addEventListener('scroll', () => {
-      const y = scrollY, dy = y - last;
-      const sh = document.getElementById('shelves'); const desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; // empieza a ocultarse al llegar a la primera sección de productos (Iluminación)
-      if (!mq.matches || y < desde || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
-      if (dy > 6) { set(true); last = y; } else if (dy < -6) { set(false); last = y; }
-    }, { passive: true });
-    mq.addEventListener('change', () => set(false));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('.tb__roller').forEach((slot) => {
+      const items = [...slot.querySelectorAll('.tb__item')]; if (items.length < 2 || reduce) return; let i = 0, hover = false;
+      slot.addEventListener('mouseenter', () => { hover = true; }); slot.addEventListener('mouseleave', () => { hover = false; });
+      const next = () => {
+        if (hover || document.hidden) return; const prev = items[i]; i = (i + 1) % items.length; const cur = items[i];
+        prev.classList.remove('is-on'); prev.classList.add('is-out'); cur.classList.add('is-on');
+        setTimeout(() => { prev.classList.add('is-reset'); prev.classList.remove('is-out'); void prev.offsetHeight; prev.classList.remove('is-reset'); }, 720);
+      };
+      setTimeout(() => setInterval(next, +slot.dataset.ms || 4000), +slot.dataset.delay || 0);
+    });
   })();
   (function swipeNav() {
     if (!('ontouchstart' in window)) return;
