@@ -1034,6 +1034,19 @@ section.sec.cats-first { padding: 18px 0 0; }
     <button class="top__arr top__arr--prev" type="button" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
     <button class="top__arr top__arr--next" type="button" aria-label="Banner siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
     </div>
+    <script>
+    // el banner inicial es al azar y distinto al de la visita anterior; va aquí para elegirlo antes de pintar la página
+    (() => {
+      const car = document.getElementById('top-car'), movil = matchMedia('(max-width: 767px)').matches;
+      const todas = [...car.querySelectorAll('.top__banner')], sirven = todas.filter(a => movil || !a.dataset.solo);
+      let ultimo; try { ultimo = localStorage.getItem('mya-banner'); } catch (e) {}
+      const otras = sirven.filter(a => a.dataset.brand !== ultimo);
+      const elegida = otras[Math.floor(Math.random() * otras.length)] || sirven[0];
+      try { localStorage.setItem('mya-banner', elegida.dataset.brand); } catch (e) {}
+      todas.forEach(a => { a.style.transform = a === elegida ? 'none' : 'translateX(100%)'; a.style.visibility = a === elegida ? 'visible' : 'hidden'; });
+      car.dataset.inicial = elegida.dataset.brand;
+    })();
+    </script>
   </section>
   <section class="sec cats-first" aria-labelledby="cat-h">
     <div class="wrap">
@@ -2161,6 +2174,7 @@ const TIENDA = {
     const contar = () => { sl = todas.filter(s => getComputedStyle(s).display !== 'none'); n = sl.length; if (cur >= n) cur = 0; };
     matchMedia('(max-width: 767px)').addEventListener('change', () => { contar(); rest(); });
     contar();
+    cur = Math.max(0, sl.findIndex(s => s.dataset.brand === car.dataset.inicial));
     sl.forEach(s => { const im = s.querySelector('img'); if (im && im.decode) im.decode().catch(() => {}); });
     rest(); play();
   })();
