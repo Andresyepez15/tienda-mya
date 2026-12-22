@@ -889,7 +889,6 @@ section.sec.cats-first { padding: 2px 0 0; }
   </div>
   <nav class="menu" aria-label="Categorías">
     <div class="wrap">
-      <button class="menu__all" type="button" id="mega-btn" aria-expanded="false" aria-controls="mega"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Categorías</span></button>
       <div class="menu__links">
         <a href="#arriba" data-inicio>Inicio</a>
         <a href="#catalogo" data-cat="Cables y conductores">Cables</a>
@@ -1353,7 +1352,7 @@ const TIENDA = {
   }
   if (CATS.length) megaShow(CATS[0].c);
   const mega = $('#mega'), megaBtn = $('#mega-btn');
-  const megaOpen = (v) => { mega.classList.toggle('open', v); megaBtn.setAttribute('aria-expanded', String(v)); };
+  const megaOpen = (v) => { mega.classList.toggle('open', v); if (megaBtn) megaBtn.setAttribute('aria-expanded', String(v)); };
   $('#mega-cats').addEventListener('mouseover', (e) => { const b = e.target.closest('[data-mega]'); if (b && !mobile()) megaShow(b.dataset.mega); });
 
   /* ---------- catálogo ---------- */
