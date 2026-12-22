@@ -1377,8 +1377,14 @@ const TIENDA = {
     for (const i of pool) { if (seen.has(i.f)) continue; seen.add(i.f); out.push(i); if (out.length === 6) break; }
     return out;
   };
+  /* los estantes quedan debajo de la pantalla: se arman cuando el navegador queda libre (menos bloqueo al cargar) */
+  const armarEstantes = () => {
   $('#shelves').innerHTML = DEST.map(c => `<section class="sec sec--shelf" aria-label="${esc(c)}"><div class="wrap"><div class="sec__head"><div><h2>${esc(c)}</h2></div><a class="more" href="#catalogo" data-cat="${esc(c)}">Ver todo <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="shelf">${destFor(c).map(card).join('')}</div></div></section>`).join('');
   $$('#shelves [data-add]').forEach(markAdd);
+  };
+  { let nt = ""; try { nt = performance.getEntriesByType("navigation")[0].type; } catch (e) {}
+    if (nt === "back_forward" || location.hash || /[?&]p=/.test(location.search)) armarEstantes();
+    else { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200)); addEventListener("load", () => idle(armarEstantes, { timeout: 1500 }), { once: true }); } }
 
   /* ---------- marcas ---------- */
   /* ---------- proveedores: carrusel de logos (6 a la vez, avanza cada 2 s, sin fin; se mueve siempre, como pidió el cliente) ---------- */
