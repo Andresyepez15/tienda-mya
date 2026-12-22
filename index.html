@@ -2048,7 +2048,8 @@ const TIENDA = {
     const set = (off) => document.documentElement.classList.toggle('hdr-off', off);
     addEventListener('scroll', () => {
       const y = scrollY, dy = y - last;
-      if (!mq.matches || y < 120 || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
+      const sh = document.getElementById('shelves'); const desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; // empieza a ocultarse al llegar a la primera sección de productos (Iluminación)
+      if (!mq.matches || y < desde || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
       if (dy > 6) { set(true); last = y; } else if (dy < -6) { set(false); last = y; }
     }, { passive: true });
     mq.addEventListener('change', () => set(false));
