@@ -99,8 +99,9 @@ a.tb__slot:hover { background: rgba(255,255,255,.07); }
 
 /* ---------- cabecera ---------- */
 .header { background: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 0 var(--line); transition: transform .7s cubic-bezier(.22,.61,.36,1), box-shadow .7s; }
+.hdr-off .header { transform: translateY(-110%); box-shadow: none; }
+@media (max-width: 767px) { .hdr-off .ptabs { top: 0 !important; } }
 @media (min-width: 768px) {
-  .hdr-off .header { transform: translateY(-110%); box-shadow: none; }
   .filters, .gal, .ptabs { transition: top .7s cubic-bezier(.22,.61,.36,1); }
   .hdr-off .filters { top: 20px; max-height: calc(100vh - 40px); }
   .hdr-off .gal { top: 20px; }
@@ -2067,7 +2068,7 @@ const TIENDA = {
     addEventListener('scroll', () => {
       const y = scrollY, dy = y - last;
       const sh = document.getElementById('shelves'); const desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; // empieza a ocultarse al llegar a la primera sección de productos (Iluminación)
-      if (!mq.matches || y < desde || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
+      if (y < desde || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
       if (dy > 6) { set(true); last = y; } else if (dy < -6) { set(false); last = y; }
     }, { passive: true });
     mq.addEventListener('change', () => set(false));
