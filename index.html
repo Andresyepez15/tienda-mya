@@ -2049,7 +2049,7 @@ const TIENDA = {
     if (P.get('q') || P.get('cat') || P.get('marca')) {
       if (P.get('q')) qIn.value = P.get('q');
       setFilter({ q: P.get('q') || '', cat: P.get('cat') || '', sub: P.get('sub') || '', brands: new Set(P.get('marca') ? [P.get('marca')] : []) }, false);
-      if (navType === 'reload') { jump(0); requestAnimationFrame(() => jump(0)); setTimeout(() => jump(0), 150); setTimeout(() => jump(0), 500); } else setTimeout(goCatalog, 50); // al recargar siempre arriba; el filtro se conserva
+      if (true) { jump(0); requestAnimationFrame(() => jump(0)); setTimeout(() => jump(0), 150); setTimeout(() => jump(0), 500); } else setTimeout(goCatalog, 50); // al recargar siempre arriba; el filtro se conserva
     } else render();
   }
   // «Inicio» (y el logo) llevan siempre arriba de la página.
