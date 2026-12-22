@@ -226,7 +226,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 .cats-first .sec__head { display: none; }
 .top { padding: 0; }
 .top__grid { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 28fr); column-gap: 2%; align-items: stretch; }
-.top__banner { display: block; line-height: 0; background: #1a8a3a; }
+.top__banner { display: block; line-height: 0; background: #157f33; }
 .top__banner img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 302; }
 .sec--shelf { padding-top: 34px; }
 .sec--shelf .sec__head { margin-bottom: 16px; }
@@ -243,7 +243,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 .tile--wa { background: linear-gradient(135deg, #15803d, #0b5d2a); }
 .tile--scan { background: linear-gradient(135deg, var(--navy-l), var(--navy-d)); }
 .icards { padding: 18px 0 0; }
-.icards__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.icards__row { min-height: 280px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .icard { display: flex; flex-direction: column; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: var(--txt); transition: transform .2s var(--ease), box-shadow .2s; }
 .icard:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .icard__pic { position: relative; aspect-ratio: 1 / 0.95; display: grid; place-items: center; padding: 22px; background: radial-gradient(75% 70% at 50% 45%, #fff 0%, #eef2f8 70%, #e1e8f2 100%); }
@@ -870,6 +870,7 @@ section.sec.cats-first { padding: 18px 0 0; }
   .tile .ic { display: none; }
   .tile span { display: none; }
   .icards__row, .b4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .icards__row { min-height: 600px; }
   .icard__f { grid-template-columns: 1fr; gap: 8px; }
   .icard__f span { font-size: 13px; }
   .icard__t { font-size: 14px; }
@@ -959,19 +960,19 @@ section.sec.cats-first { padding: 18px 0 0; }
 <header class="header" id="arriba">
   <div class="wrap header__main">
     <a class="logo" href="#arriba" aria-label="M&amp;A Eléctricos e Ingeniería, inicio">
-      <img src="assets/logo.png" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="1014" height="264">
+      <img src="assets/logo-320.webp" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="320" height="83">
     </a>
     <form class="search" id="search" role="search" autocomplete="off">
       <label class="sr" for="search-cat">Categoría</label>
       <select id="search-cat"><option value="">Todas las categorías</option></select>
       <label class="sr" for="search-q">Buscar productos</label>
-      <input id="search-q" type="search" placeholder="Buscar productos, marcas o referencias…" aria-controls="suggest" aria-expanded="false">
+      <input id="search-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Buscar productos, marcas o referencias…" aria-controls="suggest" aria-expanded="false">
       <button type="button" class="search__cam" data-scan aria-label="Buscar por imagen con la cámara" title="Buscar por imagen"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span>Escanear</span></button>
       <button type="submit" aria-label="Buscar"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
       <div class="suggest" id="suggest" role="listbox" aria-label="Sugerencias"></div>
     </form>
     <div class="header__actions">
-      <button class="cart-btn" type="button" data-open-cart aria-label="Abrir el carrito de compras">
+      <button class="cart-btn" type="button" data-open-cart><span class="sr">Abrir el carrito de compras</span>
         <span class="cart-btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-btn__count" id="cart-count">0</span></span>
         <span class="cart-btn__txt"><small>Mi carrito</small><strong id="cart-total">$ 0</strong></span>
       </button>
@@ -1365,8 +1366,8 @@ const TIENDA = {
     { t: 'Tomas y acabados', c: 'Tomas e interruptores', s: 'Variedad de referencias', x: 'Tomas e interruptores de calidad.' }
   ];
   $('#icards').innerHTML = ICARDS.map(k => { const x = CATS.find(y => y.c === k.c) || {}; return `<a class="icard" href="#catalogo" data-cat="${esc(k.c)}"><div class="icard__pic">${x.f ? `<img src="${picSrc(x.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}<span class="icard__t">${esc(k.t)}</span><span class="icard__s">${esc(k.s)}</span></div><div class="icard__f"><b>Comprar<br>ahora</b><span>${esc(k.x)}</span></div></a>`; }).join('');
-  const B4 = [['Lumek', '#1a8a3a', 'lumek'], ['Centelsa', '#c4570a', 'centelsa'], ['Tercol', '#c4191f', 'tercol'], ['Vatio', '#1d5fb8', 'vatio']];
-  $('#b4').innerHTML = B4.map(([n, col, lg]) => { const p = D.filter(i => i.b === n && i.f && !isRef(i)).sort((u, v) => v.p - u.p)[Math.min(3, 0)] || D.find(i => i.b === n && i.f); return `<button class="b4a" type="button" data-brand="${esc(n)}" style="--c:${col}" aria-label="Ver productos ${esc(n)}"><span class="b4a__pic">${p ? `<img src="${picSrc(p.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}</span><span class="b4a__pan"><strong>Productos certificados</strong><i><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" height="26"></i><u>COMPRAR AHORA</u></span></button>`; }).join('');
+  const B4 = [['Lumek', '#157f33', 'lumek'], ['Centelsa', '#b24c07', 'centelsa'], ['Tercol', '#c4191f', 'tercol'], ['Vatio', '#1d5fb8', 'vatio']];
+  $('#b4').innerHTML = B4.map(([n, col, lg]) => { const p = D.filter(i => i.b === n && i.f && !isRef(i)).sort((u, v) => v.p - u.p)[Math.min(3, 0)] || D.find(i => i.b === n && i.f); return `<button class="b4a" type="button" data-brand="${esc(n)}" style="--c:${col}"><span class="b4a__pic">${p ? `<img src="${picSrc(p.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}</span><span class="b4a__pan"><strong>Productos certificados</strong><i><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" height="26"></i><u>COMPRAR AHORA</u></span></button>`; }).join('');
 
   /* ---------- estantes de productos por categoría (como el inicio de una tienda) ---------- */
   const DEST = ['Iluminación', 'Protección y tableros', 'Tomas e interruptores', 'Cables y conductores', 'Canalización', 'Control y arranque'].filter(c => CAT[c]);
