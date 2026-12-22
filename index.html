@@ -98,6 +98,12 @@ a.tb__slot:hover { background: rgba(255,255,255,.07); }
 
 
 /* ---------- cabecera ---------- */
+@media (pointer: coarse) { html { overscroll-behavior-y: contain; } }
+.ptr { position: fixed; left: 50%; top: 0; z-index: 70; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgba(11,18,32,.28); display: grid; place-items: center; transform: translateY(-60px); opacity: 0; pointer-events: none; color: #0b1220; }
+.ptr svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ptr.go svg { animation: ptr-spin .7s linear infinite; }
+.ptr.snap { transition: transform .22s ease, opacity .22s; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
 .header { background: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 0 var(--line); transition: transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s; }
 .hdr-off .header { transform: translateY(-110%); box-shadow: none; transition-duration: .7s, .7s; }
 @media (max-width: 767px) { .hdr-off .ptabs { top: 0 !important; } }
@@ -1195,7 +1201,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 
 <script>
 // Versión del sitio: se pide sin caché en cada carga para que data.js y fichas.js nunca queden viejos tras una actualización.
-(function(){var v=String(Date.now());try{var x=new XMLHttpRequest();x.open('GET','version.json?t='+Date.now(),false);x.setRequestHeader('Cache-Control','no-cache');x.send();if(x.status===200)v=String(JSON.parse(x.responseText).v)}catch(e){}window.__V=v;document.write('<script src="data.js?v='+v+'"><\/script>')})();
+window.__V='1797822236254';document.write('<script src="data.js?v=1797822236254"><\/script>');
 </script>
 <script>
 /* ===== Datos de contacto de la tienda: llenar cuando el cliente los entregue =====
@@ -2067,6 +2073,29 @@ const TIENDA = {
       if (dy > 6) { set(true); last = y; } else if (dy < -2) { set(false); last = y; }
     }, { passive: true });
     mq.addEventListener('change', () => set(false));
+  })();
+  // Jalar hacia abajo estando arriba del todo recarga la página (umbral corto: 70 px de indicador)
+  (function jalarParaRecargar() {
+    if (!('ontouchstart' in window)) return;
+    const el = document.createElement('div'); el.className = 'ptr'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>'; document.body.appendChild(el);
+    const LIM = 70; let y0 = 0, on = false, d = 0, busy = false;
+    const pos = (v) => { el.style.opacity = Math.min(1, v / 30); el.style.transform = 'translateY(' + (v - 52) + 'px) rotate(' + (v * 4) + 'deg)'; };
+    addEventListener('touchstart', (e) => {
+      on = !busy && e.touches.length === 1 && scrollY <= 0 && !document.querySelector('#cart.open, #filters.open, #qv.open') && !e.target.closest('input,select,textarea,.filters');
+      y0 = on ? e.touches[0].clientY : 0; d = 0; el.classList.remove('snap');
+    }, { passive: true });
+    addEventListener('touchmove', (e) => {
+      if (!on) return; const dy = e.touches[0].clientY - y0;
+      if (dy <= 0) { d = 0; pos(0); return; }
+      d = Math.min(LIM + 24, dy * 0.6); pos(d);
+    }, { passive: true });
+    const end = () => {
+      if (!on) return; on = false; el.classList.add('snap');
+      if (d >= LIM - 6) { busy = true; el.classList.add('go'); el.style.opacity = 1; el.style.transform = 'translateY(' + (LIM - 40) + 'px)'; setTimeout(() => location.reload(), 250); }
+      else { pos(0); }
+    };
+    addEventListener('touchend', end, { passive: true }); addEventListener('touchcancel', end, { passive: true });
   })();
   (function swipeNav() {
     if (!('ontouchstart' in window)) return;
