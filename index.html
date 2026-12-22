@@ -778,15 +778,20 @@ section.sec.cats-first { padding: 18px 0 0; }
   .tb__txt small { display: none; }
   .tb__txt b { font-size: 11.5px; }
   /* en celular el logo sube con la página y el buscador queda fijo arriba */
-  .header { position: sticky; top: var(--hdr-top, 0px); }
+  .header { position: sticky; top: 0; }
   .ptabs { top: var(--hdr-vis, 0px) !important; }
-  .header__main { min-height: 68px; gap: 12px; }
-  .logo img { height: 40px; }
+  /* celular: logo grande y centrado arriba; debajo, el buscador con el carrito al lado. Todo el encabezado se oculta y reaparece junto */
+  .header__main { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; gap: 4px 10px; padding-top: 8px; }
+  .logo { grid-column: 1 / -1; justify-self: center; }
+  .logo img { height: 58px; }
+  .search { grid-column: 1; grid-row: 2; }
+  .header__actions { grid-column: 2; grid-row: 2; margin-bottom: 12px; }
+  .cart-btn { height: 48px; }
   .logo__word { font-size: 21px; }
   .logo__mark { width: 36px; height: 36px; }
   .logo__sub { display: none; }
   .cart-btn__txt { display: none; }
-  .cart-btn__ic { width: 42px; height: 42px; }
+  .cart-btn__ic { width: 48px; height: 48px; }
   .search { height: 48px; margin-bottom: 12px; }
   .search button { height: 48px; width: 54px; }
   .search button.search__cam { height: 38px; width: 38px; padding: 0; margin-right: 6px; }
@@ -1508,7 +1513,7 @@ const TIENDA = {
   /* altura del encabezado que queda visible al bajar (en celular solo el buscador y el menú) */
   const hdrSet = () => {
     const h = $('.header'), sf = $('#search'), root = document.documentElement.style;
-    if (matchMedia('(max-width: 767px)').matches) { const t = Math.max(0, sf.offsetTop - 8); root.setProperty('--hdr-top', -t + 'px'); root.setProperty('--hdr-vis', (h.offsetHeight - t) + 'px'); }
+    if (matchMedia('(max-width: 767px)').matches) { root.setProperty('--hdr-top', '0px'); root.setProperty('--hdr-vis', h.offsetHeight + 'px'); }
     else { root.removeProperty('--hdr-top'); root.removeProperty('--hdr-vis'); }
   };
   hdrSet(); addEventListener('resize', hdrSet); addEventListener('load', hdrSet);
