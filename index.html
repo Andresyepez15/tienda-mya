@@ -106,7 +106,6 @@ a.tb__slot:hover { background: rgba(255,255,255,.07); }
   .hdr-off .gal { top: 20px; }
   .hdr-off .ptabs { top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .header, .filters, .gal, .ptabs { transition: none; } }
 .header__main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 32px; min-height: 84px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--txt); }
 .logo img { height: 52px; width: auto; display: block; }
@@ -837,6 +836,16 @@ section.sec.cats-first { padding: 18px 0 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
+/* Excepción pedida por el cliente: la barra superior y el encabezado conservan su animación suave aunque el sistema pida menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html .topbar .tb__item { transition-duration: .65s, .5s !important; }
+  html .topbar .tb__item.is-reset { transition-duration: .01ms !important; }
+  html .topbar .tb__item.is-on .tb__txt b { animation: tb-rise .5s .1s ease-out both !important; }
+  html .topbar .tb__item.is-on .tb__txt small { animation: tb-rise .5s .22s ease-out both !important; }
+  html .topbar .tb__item.is-on .tb__ic { animation: tb-pop .75s .15s cubic-bezier(.2,.9,.3,1.3) both !important; }
+  html .header { transition-duration: .7s, .7s !important; }
+  html .filters, html .gal, html .ptabs { transition-duration: .7s !important; }
+}
 @media (max-width: 900px) {
   .top__tiles { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
   .tile { padding: 14px 12px 14px 14px; }
@@ -906,21 +915,21 @@ section.sec.cats-first { padding: 18px 0 0; }
 
 <div class="topbar" role="region" aria-label="Ventajas de la tienda">
   <div class="tb">
-    <div class="tb__slot tb__roller" data-ms="5700">
+    <div class="tb__slot tb__roller" data-ms="4700">
       <div class="tb__item is-on" style="--c:#3bd3e8"><svg class="tb__ic tb__ic--pin" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 29s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15z"/><path class="f" d="M17.2 7.5l-4.4 7h3.2l-1.2 5.5 5-7.5h-3.3z"/></svg><span class="tb__txt"><b>Todo para energizar tu proyecto</b><small>Materiales eléctricos para obra, hogar e industria</small></span></div>
       <div class="tb__item" style="--c:#36e592"><svg class="tb__ic tb__ic--sello" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 2.5l11 6.2v12.6L16 27.5 5 21.3V8.7z"/><path d="M11 15.2l3.6 3.6L21.5 12" fill="none"/><path d="M12 30h8" fill="none"/></svg><span class="tb__txt"><b>Marcas con respaldo</b><small>Centelsa, Lumek, Tercol, Vatio y más</small></span></div>
       <div class="tb__item" style="--c:#6db8ff"><svg class="tb__ic tb__ic--tablero" viewBox="0 0 32 32" aria-hidden="true"><rect class="d" x="5" y="4" width="22" height="24" rx="3"/><path d="M11 9v6M16 9v6M21 9v6" fill="none"/><path class="f" d="M9.5 15h3v4h-3zM14.5 15h3v4h-3zM19.5 15h3v4h-3z"/><path d="M10 24h12" fill="none"/></svg><span class="tb__txt"><b>Todo el circuito en un solo lugar</b><small>Cables, breakers, tomas y canalización</small></span></div>
       <div class="tb__item" style="--c:#8fe3c8"><svg class="tb__ic tb__ic--foco" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 3a8.5 8.5 0 0 0-4.5 15.7V22h9v-3.3A8.5 8.5 0 0 0 16 3z"/><path d="M12.5 25h7M14 28.2h4" fill="none"/><path d="M13.3 12.2l2.7 3.2 2.7-3.2" fill="none"/></svg><span class="tb__txt"><b>Luz para cada espacio</b><small>Paneles, reflectores y bombillos LED</small></span></div>
     </div>
     <span class="tb__sep" aria-hidden="true"></span>
-    <div class="tb__slot tb__roller" data-ms="6400" data-delay="1500">
+    <div class="tb__slot tb__roller" data-ms="5400" data-delay="1500">
       <div class="tb__item is-on" style="--c:#ecd23a"><svg class="tb__ic tb__ic--recibo" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M7 3h18v26l-3-2.2-3 2.2-3-2.2-3 2.2-3-2.2L7 29z"/><path d="M11.5 10h9M11.5 14.5h9" fill="none"/><path class="f" d="M11.5 19h5v2.2h-5z"/></svg><span class="tb__txt"><b>Precio claro desde el primer clic</b><small>Más de 1.500 referencias con valor de lista</small></span></div>
       <div class="tb__item" style="--c:#b8e04a"><svg class="tb__ic tb__ic--bobina" viewBox="0 0 32 32" aria-hidden="true"><circle class="d" cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7.5" fill="none"/><circle class="f" cx="16" cy="16" r="2.6"/><path d="M26.5 22.5c2.6.6 3.5 2.5 2.5 5" fill="none"/></svg><span class="tb__txt"><b>Cada metro cuenta</b><small>Cable cortado a la medida de tu obra</small></span></div>
       <div class="tb__item" style="--c:#f5b83a"><svg class="tb__ic tb__ic--cubo" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M16 3l11 6v14l-11 6-11-6V9z"/><path d="M5 9l11 6 11-6M16 15v14" fill="none"/><path class="f" d="M16 15l5.5-3v3.2L16 18.2z"/></svg><span class="tb__txt"><b>Por unidad o por metro</b><small>Lleva solo lo que tu obra necesita</small></span></div>
       <div class="tb__item" style="--c:#e6e36a"><svg class="tb__ic tb__ic--lista" viewBox="0 0 32 32" aria-hidden="true"><rect class="d" x="7" y="6" width="18" height="23" rx="2.5"/><path class="f" d="M12 3.5h8v5h-8z"/><path d="M11.5 15l1.8 1.8L17 13M11.5 22.5l1.8 1.8L17 20.5M19.5 15.5h2.5M19.5 23h2.5" fill="none"/></svg><span class="tb__txt"><b>Tu lista, a tu ritmo</b><small>Arma tu carrito y envíalo por WhatsApp</small></span></div>
     </div>
     <span class="tb__sep" aria-hidden="true"></span>
-    <a class="tb__slot tb__roller tb__wa" href="#" data-wa data-ms="7100" data-delay="3000">
+    <a class="tb__slot tb__roller tb__wa" href="#" data-wa data-ms="6100" data-delay="3000">
       <div class="tb__item is-on" style="--c:#ef8f3d"><svg class="tb__ic tb__ic--casco" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M4 22a12 12 0 0 1 24 0z"/><path d="M2.5 22h27M16 8.2V22M10.5 12.5L12 22M21.5 12.5L20 22" fill="none"/><path class="f" d="M12 25.5h8v2.5h-8z"/></svg><span class="tb__txt"><b>Hablemos de tu obra</b><small>Un asesor te acompaña por WhatsApp</small></span></div>
       <div class="tb__item" style="--c:#f2736a"><svg class="tb__ic tb__ic--duda" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M4 6a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H14l-6 6v-6H6a2 2 0 0 1-2-2z"/><path d="M12.8 11.2a3.2 3.2 0 1 1 4.7 2.8c-1 .6-1.5 1.2-1.5 2.3" fill="none"/><circle class="f" cx="16" cy="19.4" r="1.2"/></svg><span class="tb__txt"><b>¿Dudas con una referencia?</b><small>Escríbenos y la resolvemos juntos</small></span></div>
       <div class="tb__item" style="--c:#e879b9"><svg class="tb__ic tb__ic--escuadra" viewBox="0 0 32 32" aria-hidden="true"><path class="d" d="M5 5v22h22z"/><path d="M5 12h3M5 17h4.5M5 22h3M12 27v-3M17 27v-4.5M22 27v-3" fill="none"/><path class="f" d="M9.5 21.5v-5l5 5z"/></svg><span class="tb__txt"><b>Ingeniería de la mano</b><small>Asesoría técnica para tu proyecto</small></span></div>
