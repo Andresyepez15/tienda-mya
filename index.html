@@ -312,6 +312,10 @@ section.sec.cats-first { padding: 18px 0 0; }
 .add.pop { animation: add-pop .4s cubic-bezier(.2,.9,.3,1.4); }
 @keyframes add-pop { 0% { transform: scale(1); } 40% { transform: scale(1.14); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .add.pop { animation: none; transition: none; } }
+/* tamaño proporcional a la tarjeta, como el botón de Temu (64x42 sobre una tarjeta de 346) */
+.results:not(.list) .card, #shelves .card { container-type: inline-size; }
+.results:not(.list) .card .add, #shelves .card .add { width: clamp(40px, 18.5cqw, 64px); height: clamp(27px, 12.1cqw, 42px); border-radius: 999px; }
+.results:not(.list) .card .add .add__g, #shelves .card .add .add__g { width: clamp(19px, 8.7cqw, 30px); height: clamp(16.4px, 7.5cqw, 26px); }
 
 /* promociones */
 .promos { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
