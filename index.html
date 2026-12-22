@@ -2056,6 +2056,17 @@ const TIENDA = {
       if (true) { ir(); } else setTimeout(goCatalog, 50); // al recargar siempre arriba; el filtro se conserva
     } else render();
   }
+  /* varias pestañas con el mismo enlace: solo la usada más recientemente conserva el enlace limpio; las demás llevan una marca _v,
+     así el navegador, al abrir el enlace, encuentra esa pestaña y no la más vieja */
+  try {
+    const bc = new BroadcastChannel('mya-pestanas'), yo = Math.random().toString(36).slice(2);
+    const cambiar = (poner) => { const u = new URL(location.href), tiene = u.searchParams.has('_v'); if (poner === tiene) return; if (poner) u.searchParams.set('_v', yo); else u.searchParams.delete('_v'); try { history.replaceState(history.state, '', u); } catch (e) {} };
+    const activa = () => { cambiar(false); bc.postMessage(yo); };
+    bc.onmessage = (e) => { if (e.data !== yo) cambiar(true); };
+    addEventListener('pageshow', () => { if (!document.hidden) activa(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) activa(); });
+    if (!document.hidden) activa();
+  } catch (e) {}
   // «Inicio» (y el logo) llevan siempre arriba de la página.
   document.addEventListener('click', (e) => {
     const l = e.target.closest && e.target.closest('a[href="#arriba"]'); if (!l) return;
