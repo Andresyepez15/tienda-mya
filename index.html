@@ -243,6 +243,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 .top__track { display: grid; will-change: transform; }
 .top__car .top__banner { grid-area: 1 / 1; min-width: 0; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .top__car img { -webkit-user-drag: none; }
+@media (min-width: 768px) { .top__car .top__banner[data-solo="movil"] { display: none; } }
 .top__car .top__banner + .top__banner { transform: translateX(100%); visibility: hidden; }
 .sec--shelf { padding-top: 34px; }
 .sec--shelf .sec__head { margin-bottom: 16px; }
@@ -1025,6 +1026,9 @@ section.sec.cats-first { padding: 18px 0 0; }
     </a>
     <a class="top__banner" href="#catalogo" data-brand="Procables" aria-label="Procables: ver productos Procables">
       <picture><source media="(max-width: 767px)" srcset="assets/banner-procables-movil-1000.webp 1000w, assets/banner-procables-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-procables.webp" srcset="assets/banner-procables-1000.webp 1000w, assets/banner-procables.webp 2000w" sizes="100vw" alt="Procables, una marca de Prysmian Group: rollos y carretes de cable" width="2000" height="302" fetchpriority="low"></picture>
+    </a>
+    <a class="top__banner" href="#catalogo" data-brand="Lexmana" data-solo="movil" aria-label="Lexmana: ver productos Lexmana">
+      <picture><source media="(max-width: 767px)" srcset="assets/banner-lexmana-movil-1000.webp 1000w, assets/banner-lexmana-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Lexmana, iluminación renovable y soluciones eléctricas" width="2000" height="619" fetchpriority="low"></picture>
     </a>
     </div>
     <button class="top__arr top__arr--prev" type="button" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
@@ -2099,7 +2103,9 @@ const TIENDA = {
   // Carrusel de banners: avanza cada 3,8 s, se puede arrastrar con el dedo o el ratón y al tocar lleva a la marca.
   (() => {
     const car = $('#top-car'); if (!car) return;
-    const track = car.querySelector('.top__track'), sl = [...track.children], n = sl.length;
+    const track = car.querySelector('.top__track'), todas = [...track.children];
+    // en computador no entran las diapositivas que son solo para celular
+    let sl = [], n = 0;
     let cur = 0, timer = 0, busy = false, x0 = null, y0 = 0, dx = 0, drag = false, moved = false, hover = false;
     // cada diapositiva tiene un puesto fijo (-1 izquierda, 0 a la vista, 1 derecha); solo se mueve la tira completa
     const place = (i, side) => { sl[i].style.transform = 'translateX(' + side * 100 + '%)'; sl[i].style.visibility = 'visible'; };
@@ -2152,6 +2158,9 @@ const TIENDA = {
     car.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopPropagation(); } }, true);
     car.addEventListener('dragstart', e => e.preventDefault());
     // las dos imágenes quedan decodificadas antes de la primera pasada, para que la nueva no aparezca a medias
+    const contar = () => { sl = todas.filter(s => getComputedStyle(s).display !== 'none'); n = sl.length; if (cur >= n) cur = 0; };
+    matchMedia('(max-width: 767px)').addEventListener('change', () => { contar(); rest(); });
+    contar();
     sl.forEach(s => { const im = s.querySelector('img'); if (im && im.decode) im.decode().catch(() => {}); });
     rest(); play();
   })();
