@@ -31,7 +31,7 @@
     [/^cable .*(hal[oó]geno|lszh)/, 'Cable de cobre con un forro que en un incendio produce poco humo y no suelta gases tóxicos.', 'Se usa en sitios donde se reúne mucha gente, como clínicas, colegios, hoteles y centros comerciales.'],
     [/^cable .*soldador/, 'Cable grueso y muy flexible, con forro resistente.', 'Conecta el equipo de soldar con el portaelectrodo y la pinza de tierra; también se usa para unir baterías.'],
     [/^cable .*(veh[ií]culo|automotriz|awm)/, 'Cable delgado y flexible, resistente al calor.', 'Se usa en la instalación eléctrica de carros y motos, y en el cableado interno de equipos.'],
-    [/^cable .*encauchetado/, 'Cable con varios conductores dentro de una funda gruesa y flexible.', 'Ideal para extensiones, motobombas, herramientas y máquinas que se mueven o están expuestas a golpes y humedad.'],
+    [/^cable .*encauchetado/, 'Cable con varios conductores dentro de una funda gruesa y flexible.', 'Se usa donde el cable se mueve o está expuesto al trato duro del trabajo diario.'],
     [/^cable .*d[uú]plex/, 'Dos cables delgados unidos uno al lado del otro.', 'Sirve para extensiones livianas y para conectar lámparas y aparatos de poco consumo.'],
     [/^cable .*(acometida)/, 'Cable para la entrada de energía.', 'Lleva la electricidad desde la red de la calle hasta el contador o el tablero del inmueble.'],
     [/^cable .*(acsr|aaac|alumin)/, 'Cable de aluminio, liviano y resistente.', 'Se usa en redes eléctricas aéreas y en alimentadores para transportar energía a distancias largas.'],
@@ -58,7 +58,7 @@
     [/^bombillo|^vintage /, 'Bombillo que se enrosca en la lámpara.', 'Da luz en casas, negocios y decoraciones; si es LED, gasta mucha menos energía que los antiguos.'],
     [/^panel solar/, 'Panel que convierte la luz del sol en electricidad.', 'Sirve para generar energía propia en casas, fincas y negocios, sola o junto con la red.'],
     [/^panel .*emergencia/, 'Panel LED con respaldo de batería.', 'Alumbra normalmente y sigue encendido cuando se va la energía.'],
-    [/^panel/, 'Lámpara LED plana y delgada.', 'Se instala en el techo, empotrada o por encima, y da una luz pareja en salas, cocinas, oficinas y locales.'],
+    [/^panel/, 'Lámpara LED plana y delgada.', 'Se instala en el techo, empotrada o por encima, y reemplaza las lámparas tradicionales.'],
     [/^chasis-base/, 'Marco para montar un panel LED.', 'Permite instalar el panel por encima del techo cuando no se puede empotrar.'],
     [/^reflector/, 'Foco potente que resiste la intemperie.', 'Ilumina patios, canchas, fachadas, avisos y bodegas.'],
     [/^(mini )?bala /, 'Luz LED pequeña y redonda.', 'Se usa para resaltar pisos, escaleras, vitrinas, techos y muebles.'],
@@ -114,7 +114,7 @@
     /* ---- tomas e interruptores ---- */
     [/^interruptor ?\+ ?toma/, 'Interruptor y toma en una sola pieza.', 'Permite prender la luz y conectar un aparato en el mismo punto de la pared.'],
     [/^interruptor/, 'Interruptor de pared.', 'Sirve para prender y apagar las luces.'],
-    [/^toma .*(coaxial|tel)/, 'Toma de pared para televisión o teléfono.', 'Deja el punto de señal ordenado y con buena presentación.'],
+    [/^toma .*(coaxial|tel)/, 'Toma de pared para televisión o teléfono.', 'Es el punto de la pared donde se conecta el televisor o el teléfono.'],
     [/^toma|^tomacorriente/, 'Toma eléctrica.', 'Es el punto donde se conectan los aparatos a la energía.'],
     [/^clavija/, 'Enchufe para armar en la punta de un cable.', 'Sirve para hacer extensiones o reemplazar un enchufe dañado.'],
     [/^extensi[oó]n/, 'Cable de extensión.', 'Lleva la energía a donde no alcanza el cable del aparato.'],
@@ -208,10 +208,109 @@
     return d.slice(0, 2);
   }
 
+  // segunda parte del texto, según la subcategoría: [características y consejo, ideal para]
+  const L = {
+    'Alambre THHN/THWN': ['El conductor es de cobre y el forro de PVC lleva una capa de nailon que ayuda a que resbale por la tubería y aguante el roce, el calor y la humedad. Se escoge por calibre según la corriente del circuito, y conviene usar un color distinto para fase, neutro y tierra.', 'Ideal para instalaciones nuevas, remodelaciones y reparaciones en casas, apartamentos, locales y bodegas.'],
+    'Cable THHN/THWN': ['Al estar formado por varios hilos se dobla con más facilidad que el alambre, y su forro resiste el calor, la humedad y el roce al pasarlo por la tubería. El calibre se escoge según la carga que va a alimentar.', 'Ideal para acometidas internas, tableros, circuitos de mayor consumo y equipos como estufas, duchas y aires acondicionados.'],
+    'Antifraude, concéntrico y aluminio': ['Está pensado para trabajar a la intemperie y soportar sol, lluvia y el propio peso entre apoyos. El calibre y el número de conductores se definen según la carga del inmueble y lo que exija el operador de energía.', 'Ideal para acometidas, redes de distribución y alimentadores en obras y urbanizaciones.'],
+    'Automotriz y de soldador': ['Su cobre está formado por muchos hilos finos, por eso es muy flexible y aguanta el movimiento sin partirse. El forro resiste el calor, el aceite y el roce del uso diario.', 'Ideal para talleres, electricistas automotrices, soldadores y montajes de baterías.'],
+    'Cobre desnudo': ['Es cobre puro a la vista, sin forro, para que haga buen contacto con la tierra y con las partes metálicas que protege. Se conecta a la varilla de puesta a tierra con conectores o soldadura.', 'Ideal para sistemas de puesta a tierra en viviendas, edificios, industrias y subestaciones.'],
+    'Datos y telefonía': ['Los hilos van organizados por pares para que la señal viaje limpia y con menos interferencia. Se recomienda tenderlo separado de los cables de energía.', 'Ideal para redes de internet, cámaras de seguridad, telefonía y citofonía en casas y oficinas.'],
+    'Dúplex y trenzado': ['Los conductores vienen unidos, lo que ahorra tiempo al instalar y mantiene el cableado ordenado. El calibre se elige según el consumo y la distancia.', 'Ideal para extensiones, lámparas, conexiones provisionales de obra y entradas de energía aéreas.'],
+    'Encauchetado': ['La funda exterior gruesa protege los conductores contra golpes, roce y humedad, y aun así el cable sigue siendo manejable. Revise cuántos conductores necesita y el calibre según la potencia del equipo.', 'Ideal para motobombas, máquinas, herramientas, equipos de obra y extensiones de uso pesado.'],
+    'Libre de halógenos': ['En caso de incendio libera muy poco humo y no produce gases corrosivos, lo que ayuda a evacuar con seguridad y protege los equipos electrónicos. Se instala igual que un cable convencional.', 'Ideal para hospitales, colegios, centros comerciales, hoteles, teatros y oficinas con mucha gente.'],
+    'Cajas, tapas y conduletas': ['Da un espacio seguro para hacer empalmes y montar aparatos, evitando que queden cables a la vista o expuestos. Escoja la medida según la cantidad de cables y el tipo de tubería.', 'Ideal para obra nueva, remodelaciones y ampliación de puntos eléctricos.'],
+    'Canaletas y accesorios': ['Permite ampliar la instalación por encima de la pared, sin regatas ni resanes, y deja acceso para agregar cables después. La medida debe coincidir con la de la canaleta que está usando.', 'Ideal para oficinas, locales, consultorios y casas donde no se quiere romper.'],
+    'Coraza y tubo flexible': ['Se acomoda a los giros y aguanta la vibración donde un tubo rígido no sirve. Verifique el diámetro para que ajuste bien con la tubería o el equipo.', 'Ideal para la llegada a motores, bombas, aires acondicionados y maquinaria.'],
+    'Curvas': ['Hace el cambio de dirección de forma suave, para halar los cables sin dañar el forro. Escoja el mismo material y diámetro del tubo.', 'Ideal para recorridos con esquinas, subidas a tableros y entradas a cajas.'],
+    'Grapas, amarres y soportes': ['Mantiene tubos y cables firmes y ordenados, lo que mejora la presentación y evita que se suelten con el tiempo. La medida se escoge según el diámetro que va a sujetar.', 'Ideal para instalaciones a la vista, tableros, bodegas y montajes industriales.'],
+    'Tubería EMT': ['Es un accesorio metálico resistente que asegura la tubería EMT a muros, techos o perfiles. Se fija con tornillo o chazo según la superficie.', 'Ideal para instalaciones a la vista en locales, parqueaderos, bodegas e industrias.'],
+    'Tubería IMC y galvanizada': ['Es tubería metálica de pared gruesa con recubrimiento galvanizado, que soporta golpes y resiste la corrosión. Se une con accesorios roscados.', 'Ideal para acometidas, exteriores e industrias donde los cables necesitan máxima protección.'],
+    'Tubería PVC y manguera': ['El material no se oxida y es liviano, fácil de cortar y de instalar, tanto empotrado como enterrado según el tipo. Escoja el diámetro de acuerdo con la cantidad de cables.', 'Ideal para obra de vivienda, redes enterradas y remodelaciones.'],
+    'Uniones, conectores y capacetes': ['Hace que la tubería quede bien unida y rematada, sin filos que maltraten los cables ni aberturas por donde entre el agua. Debe coincidir el tipo de tubo y el diámetro.', 'Ideal para terminar recorridos en cajas, tableros y acometidas.'],
+    'Capacitores de arranque': ['Entrega un empujón de energía en el momento del arranque y luego sale del circuito. Al cambiarlo, respete los microfaradios y el voltaje del original.', 'Ideal para reparar motobombas, compresores y motores monofásicos.'],
+    'Capacitores de marcha': ['Permanece conectado mientras el motor trabaja y ayuda a que rinda sin recalentarse. Reemplácelo por uno del mismo valor y voltaje igual o superior.', 'Ideal para aires acondicionados, bombas, ventiladores y compresores.'],
+    'Condensadores': ['Es una pieza pequeña pero clave para que el motor arranque y gire con fuerza. Si el ventilador o la bomba zumban y no se mueven, suele ser la causa; respete el valor del original.', 'Ideal para técnicos de mantenimiento y reparaciones en casa.'],
+    'Aisladores': ['Está fabricado en material que no conduce la electricidad y soporta sol, lluvia y la tensión del cable. Se escoge según el voltaje de la línea y el tipo de montaje.', 'Ideal para redes aéreas, cercas y barrajes de tableros.'],
+    'Cintas aislantes y termoencogibles': ['Se adapta a la forma del empalme y lo deja protegido contra el contacto y la suciedad. Los colores ayudan a identificar fases, neutro y tierra.', 'Ideal para electricistas, talleres y arreglos del hogar.'],
+    'Conectores, borneras y empalmes': ['Permite hacer uniones firmes que no se calientan ni se aflojan cuando están bien instaladas. Escoja el modelo según el calibre y el material de los cables.', 'Ideal para tableros, redes, acometidas y derivaciones.'],
+    'Puesta a tierra': ['Hace parte del sistema que desvía a la tierra las fugas y descargas, para que no pasen por las personas ni por los equipos. Es un requisito de seguridad del reglamento eléctrico.', 'Ideal para instalaciones nuevas, mejoras de tierra en edificios, industrias y redes.'],
+    'Terminales': ['Se coloca con ponchadora o a presión y deja una conexión pareja, segura y fácil de desmontar. El color o la medida indican el calibre de cable que recibe.', 'Ideal para tableros, maquinaria, vehículos y equipos de control.'],
+    'Arrancadores y guardamotores': ['Reúne en un solo equipo el mando y la protección del motor, para que no se queme por sobrecarga o falta de fase. Se selecciona según la corriente que indica la placa del motor.', 'Ideal para bombas de agua, compresores, bandas y máquinas de taller.'],
+    'Contactores y bobinas': ['Permite manejar cargas grandes a distancia y de forma repetida sin desgastar los interruptores. Verifique la corriente y el voltaje de la bobina antes de instalarlo.', 'Ideal para tableros de control de motores, iluminación y sistemas automáticos.'],
+    'Relés, temporizadores y pilotos': ['Ayuda a automatizar el tablero y a saber qué está pasando en él. Confirme el voltaje de trabajo y la cantidad de contactos o pines.', 'Ideal para tableros de control, automatizaciones y mantenimiento industrial.'],
+    'Sensores y fotoceldas': ['Actúa solo, sin que nadie tenga que estar pendiente, y con eso se ahorra energía y se gana comodidad. Revise el voltaje y la potencia máxima que puede manejar.', 'Ideal para entradas, pasillos, fachadas, parqueaderos, tanques y zonas comunes.'],
+    'Baterías y fuentes': ['No requiere que le agreguen agua y entrega energía de forma estable. Al reemplazarla, respete el voltaje y la capacidad del equipo.', 'Ideal para UPS, alarmas, cercas eléctricas, control de acceso y sistemas solares.'],
+    'Paneles y cable solar': ['Aprovecha la energía del sol, con lo que se reduce el consumo de la red y se tiene respaldo cuando falta la luz. Ubíquelo donde le dé sol la mayor parte del día.', 'Ideal para fincas, zonas rurales, negocios, camping y emergencias.'],
+    'UPS y estabilizadores': ['Protege los equipos de las variaciones de energía que pueden dañar tarjetas y motores. Escoja la capacidad sumando el consumo de lo que va a conectar y dejando un margen.', 'Ideal para oficinas, tiendas, consultorios y casas con computadores, neveras o equipos delicados.'],
+    'Chazos y anclajes': ['Se abre o se ajusta dentro del hueco y sostiene el peso mucho mejor que un tornillo solo. Use la broca de la misma medida.', 'Ideal para colgar tableros, tuberías, lámparas, muebles y soportes.'],
+    'Herramientas, brocas y discos': ['Es un apoyo para hacer el trabajo más rápido y con mejor acabado. Use siempre gafas y guantes, y la medida correcta para el material.', 'Ideal para electricistas, ornamentadores, maestros de obra y arreglos del hogar.'],
+    'Pernos, tornillos y tuercas': ['El acabado metálico ayuda a resistir la corrosión y a que la fijación dure. Escoja el diámetro y el largo según las piezas que va a unir.', 'Ideal para montajes, muebles, estructuras, cielo raso y mantenimiento.'],
+    'Soldadura, construcción y químicos': ['Es un insumo de obra que complementa el montaje y el mantenimiento. Siga las indicaciones del empaque y trabaje en un lugar ventilado.', 'Ideal para obras, talleres y reparaciones.'],
+    'Varios': ['Es un complemento práctico para trabajos de instalación, montaje o reparación. Revise la medida y el uso antes de instalarlo.', 'Ideal para mantenimiento en casas, locales y talleres.'],
+    'Crucetas, soportes y abrazaderas': ['Fabricado para aguantar peso y trabajar a la intemperie sin deformarse. Escoja la medida según el poste, el tubo o el equipo.', 'Ideal para redes eléctricas, acometidas y montajes exteriores.'],
+    'Pernería para postes y herrajes': ['Es una pieza de acero galvanizado que resiste la corrosión y mantiene firmes los herrajes. Verifique el diámetro y el largo que pide el montaje.', 'Ideal para cuadrillas de redes, contratistas y montajes en poste.'],
+    'Red aérea y retenidas': ['Soporta tensión y clima, para que la línea y el poste se mantengan firmes durante años. Debe instalarse con personal capacitado.', 'Ideal para construcción y mantenimiento de redes de energía y telecomunicaciones.'],
+    'Bombillos': ['Se instala enroscándolo, sin herramientas, después de apagar el interruptor. Revise el tipo de rosca y el voltaje; los LED duran más y se calientan menos.', 'Ideal para salas, habitaciones, locales, avisos y decoraciones.'],
+    'Cintas, mangueras y neón LED': ['Es flexible y se adapta a curvas y esquinas, con un consumo bajo. Antes de comprar, confirme el voltaje y si necesita adaptador o fuente.', 'Ideal para cielo raso, muebles, vitrinas, fachadas y decoración de Navidad.'],
+    'Emergencia y avisos': ['La batería se carga sola mientras hay energía, así que está lista cuando se necesita. Conviene probarla cada cierto tiempo.', 'Ideal para edificios, locales, clínicas, colegios y rutas de evacuación.'],
+    'Lámparas colgantes y apliques': ['Además de alumbrar, le da un toque decorativo al espacio. Revise si trae el bombillo y la altura a la que la va a instalar.', 'Ideal para comedores, salas, terrazas, restaurantes, tiendas y fachadas.'],
+    'Lámparas herméticas e industriales': ['Tiene una carcasa resistente que protege la luz del agua, el polvo y los golpes. Alumbra áreas grandes con pocas unidades.', 'Ideal para bodegas, talleres, parqueaderos, lavaderos, vías y patios.'],
+    'Lámparas LED': ['La tecnología LED enciende al instante, gasta poco y dura mucho más que los tubos y bombillos antiguos. Se instala fácil en pared o techo.', 'Ideal para cocinas, muebles, vitrinas, oficinas y talleres.'],
+    'Paneles LED': ['Da una luz pareja y sin parpadeo que no cansa la vista, con bajo consumo y un diseño delgado. Antes de abrir el hueco, mida el tamaño del panel.', 'Ideal para salas, cocinas, baños, oficinas, consultorios y locales comerciales.'],
+    'Portalámparas y extensiones': ['Permite poner luz justo donde se necesita, con una instalación sencilla. Verifique el tipo de rosca y la potencia máxima antes de conectar.', 'Ideal para casas, negocios, obras, terrazas y celebraciones.'],
+    'Reflectores': ['Tiene carcasa resistente y un soporte que permite orientar la luz hacia donde haga falta. Entre más vatios, mayor alcance.', 'Ideal para fachadas, canchas, parqueaderos, bodegas, fincas y vallas.'],
+    'Spots, ojos de buey y balas': ['Es compacta y discreta, y sirve para crear ambientes o resaltar detalles. Revise la medida del hueco y si lleva bombillo aparte.', 'Ideal para salas, pasillos, baños, escaleras, jardines y vitrinas.'],
+    'Tubos y balastos': ['Sirve para renovar o reparar lámparas lineales sin cambiar toda la instalación. Confirme el largo del tubo y la potencia compatible.', 'Ideal para oficinas, colegios, supermercados, bodegas y cocinas.'],
+    'Breakers enchufables': ['Se encaja a presión en el tablero y se acciona con una palanca; cuando se dispara, se revisa la causa y se vuelve a subir. El amperaje debe corresponder al calibre del cable que protege.', 'Ideal para tableros de casas, apartamentos y locales.'],
+    'Breakers industriales y diferenciales': ['Ofrece una protección confiable para circuitos de mayor exigencia y permite cortar la energía de forma segura para hacer mantenimiento. Selecciónelo según la corriente, los polos y la capacidad de corte.', 'Ideal para tableros de comercios, edificios, industrias y sistemas solares.'],
+    'Fusibles, cortacircuitos y DPS': ['Actúa en el momento de la falla para que el daño no llegue a los equipos ni a la red. Reemplace siempre por uno del mismo valor.', 'Ideal para transformadores, redes de media tensión y tableros generales.'],
+    'Tableros y accesorios': ['Mantiene los breakers organizados, cubiertos y fáciles de identificar. Calcule los circuitos que necesita y deje espacios libres para ampliaciones.', 'Ideal para viviendas, locales, oficinas y bodegas.'],
+    'Clavijas': ['Se arma con destornillador en la punta del cable y queda firme para el uso diario. Verifique el amperaje y si necesita polo a tierra.', 'Ideal para extensiones, equipos de cocina, herramientas, obra y taller.'],
+    'Datos, TV y teléfono': ['Deja los puntos de red, televisión o teléfono terminados de forma limpia y segura. Revise que sea compatible con su cable y su tapa.', 'Ideal para casas, oficinas, cámaras de seguridad y redes de internet.'],
+    'Interruptores y conmutadores': ['Tiene un accionamiento suave y un acabado que se integra con la pared. Revise cuántos puestos necesita y si la luz se maneja desde uno o dos lugares.', 'Ideal para obra nueva, remodelaciones y reemplazo de interruptores dañados.'],
+    'Pulsadores, timbres y sirenas': ['Es resistente al uso repetido y de fácil montaje. Confirme el voltaje y el diámetro de la perforación antes de instalarlo.', 'Ideal para porterías, colegios, fábricas y tableros de mando.'],
+    'Tapas y suplementos': ['Permite rematar la instalación y proteger las conexiones del polvo y del contacto accidental. La medida debe coincidir con la de la caja.', 'Ideal para terminar obra, remodelar y corregir puntos que quedaron expuestos.'],
+    'Tomas y multitomas': ['Los contactos sujetan bien la clavija para evitar chispas y calentamiento. Revise el amperaje y si el aparato pide polo a tierra o un voltaje especial.', 'Ideal para casas, oficinas, locales y talleres.'],
+    'Medidores': ['Lleva el registro del consumo de forma precisa y permite controlar el gasto. Su instalación ante la red la define el operador de energía.', 'Ideal para edificios, locales arrendados, fincas e industrias.'],
+    'Transformadores': ['Trabaja de forma continua y silenciosa adaptando la energía a lo que pide cada carga. Se escoge según la potencia total y los voltajes de entrada y salida.', 'Ideal para urbanizaciones, industrias, tableros de control y equipos especiales.'],
+    'Extractores': ['Renueva el aire del espacio y ayuda a evitar hongos y malos olores. Elija el tamaño según el área del lugar.', 'Ideal para baños, cocinas, locales de comida, bodegas y cuartos de máquinas.'],
+    'Ventiladores y abanicos': ['Mueve buen volumen de aire con un consumo mucho menor que un aire acondicionado. Instálelo sobre una base firme.', 'Ideal para habitaciones, salas, tiendas y oficinas en clima cálido.']
+  };
+
+  // los datos que trae el propio nombre, dichos en una frase
+  function ficha(i, n) {
+    const d = [];
+    if (i.b) d.push('marca ' + i.b);
+    const col = n.match(/(?<![a-záéíóúñ])(amarillo|azul|rojo|roja|verde|blanco|blanca|negro|negra|rosado|naranja|morado|morada|gris|beige|café|plateado|bronce)(?![a-záéíóúñ])/i);
+    if (col) d.push('color ' + col[1].toLowerCase().replace(/^(blanc|negr|roj|morad)a$/, '$1o'));
+    const cal = n.match(/#\s*(\d+(?:\/0)?)/);
+    if (cal && /cable|alambre/i.test(n)) d.push('calibre ' + cal[1] + ' AWG');
+    const con = n.match(/(?<![\d/.])([2-4])\s?X\s?(\d{1,2})(?![\d/.])/i);
+    if (con && /^cable/i.test(n)) d.push(con[1] + ' conductores calibre ' + con[2]);
+    const bk = n.match(/(?<!\d)([123])\s?X\s?(\d{2,3})(?!\d)/i);
+    if (bk && /^breaker/i.test(n)) d.push(bk[1] + (bk[1] === '1' ? ' polo' : ' polos'), bk[2] + ' amperios');
+    const w = n.match(/(\d+(?:\.\d+)?)\s?W(?![a-z])/i);
+    if (w) d.push(w[1] + ' vatios de potencia');
+    const a = n.match(/(\d+(?:\.\d+)?)\s?(?:AMP|A)(?![a-z0-9])/i);
+    if (a && !bk) d.push(a[1] + ' amperios');
+    const v = n.match(/(\d{2,3}(?:\s?[-\/]\s?\d{2,3})?)\s?V(?:AC|DC)?(?![a-z])/i);
+    if (v) d.push(v[1].replace(/\s/g, '') + ' voltios');
+    const k = n.match(/(\d{4})\s?K(?![a-z])/i);
+    if (k) d.push('luz de ' + k[1] + ' K');
+    const pulg = n.match(/(\d+(?:[ -]\d\/\d)?|\d\/\d)\s?"/);
+    if (pulg) d.push('medida de ' + pulg[1] + ' pulgada' + (/^(1|\d\/\d)$/.test(pulg[1]) ? '' : 's'));
+    const m = n.match(/(?:x\s?)?(\d+(?:\.\d+)?)\s?(?:MTS|MT)(?![a-z])/i);
+    if (m) d.push(m[1] + ' metros de largo');
+    return d.length ? 'Esta referencia: ' + d.join(', ') + '.' : '';
+  }
+
   window.textoDe = function (i) {
     const n = String(i.n || '').toLowerCase().trim();
     const r = R.find((x) => x[0].test(n));
     const base = r ? [r[1], r[2]] : ['Material eléctrico' + (i.sc ? ' de la línea ' + i.sc.toLowerCase() : '') + '.', 'Complementa instalaciones eléctricas en hogares, comercios e industrias.'];
-    return base.concat(detalles(i.n || '')).join(' ');
+    const largo = /^protector/.test(n) ? ['Trabaja solo, sin que usted tenga que estar pendiente, y muestra con sus luces cuando está protegiendo. Escoja el voltaje y el amperaje según el aparato que va a conectar.', 'Ideal para neveras, congeladores, aires acondicionados, lavadoras y equipos de oficina.'] : L[i.sc] || L['Varios'];
+    const luz = detalles(i.n || '');
+    return base.concat(luz, largo, ficha(i, i.n || '')).filter(Boolean).join(' ');
   };
 })();
