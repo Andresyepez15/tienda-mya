@@ -1346,7 +1346,7 @@ strong, b, th { font-weight: 600; }
 <script src="variantes.js?v=2"></script>
 <script>
 // Versión del sitio: se pide sin caché en cada carga para que data.js y fichas.js nunca queden viejos tras una actualización.
-window.__V='1797976374954';document.write('<script src="data.js?v=1797976374954"><\/script>');
+window.__V='1797976529319';document.write('<script src="data.js?v=1797976529319"><\/script>');
 </script>
 <script>
 /* ===== Datos de contacto de la tienda: llenar cuando el cliente los entregue =====
@@ -1810,7 +1810,7 @@ const TIENDA = {
   qv.addEventListener('click', (e) => { if (e.target === qv) closeQv(); });
 
   /* ---------- página de producto (se abre en la misma pestaña: ?p=<referencia>) ---------- */
-  const PID = new URLSearchParams(location.search).get('p');
+  let PID = new URLSearchParams(location.search).get('p');
   const PDP = !!(PID && byId.has(PID));
   const productUrl = (id) => location.pathname + '?p=' + encodeURIComponent(id);
   /* posición y filtros de cada página, para volver exactamente donde estaba */
@@ -2016,6 +2016,20 @@ const TIENDA = {
       <ul class="rev__list">${revList.map(r => `<li><div class="rev__who"><span class="rev__av" aria-hidden="true">${esc(String(r.n || '?').trim().charAt(0).toUpperCase())}</span><div><strong>${esc(String(r.n || 'Cliente').slice(0, 60))}</strong><small>${r.ts ? new Date(+r.ts).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</small></div>${stars(+r.r || 0)}</div><p>${esc(String(r.t || '').slice(0, 1200))}</p></li>`).join('')}</ul>`;
   }
 
+  // otra opción (color, calibre…): se cambia el producto en la misma pantalla, sin recargar
+  let cambiando = false;
+  async function cambiarVariante(id) {
+    const x = byId.get(id); if (!x || id === PID || cambiando) return;
+    cambiando = true;
+    try {
+      if (x.f) { const im = new Image(); im.src = picSrc(x.f, 600); if (im.decode) await im.decode().catch(() => {}); }
+      const y = scrollY, caja = $('#pdp');
+      caja.style.minHeight = caja.offsetHeight + 'px'; // que la página no se encoja mientras se arma
+      PID = id; history.replaceState(history.state, '', productUrl(id));
+      await renderPdp();
+      jump(y); caja.style.minHeight = '';
+    } finally { cambiando = false; }
+  }
   async function renderPdp() {
     const i = byId.get(PID);
     document.body.classList.add('is-pdp');
@@ -2146,7 +2160,7 @@ const TIENDA = {
     </div>`;
     $$('[data-add]', box).forEach(markAdd);
     reviewsStart(i.id);
-    box.addEventListener('submit', async (e) => {
+    box.onsubmit = async (e) => {
       if (e.target.id !== 'rev-form') return;
       e.preventDefault();
       const f = e.target, fd = new FormData(f), msg = $('#rev-msg');
@@ -2154,11 +2168,11 @@ const TIENDA = {
       if (!o.n || o.t.length < 3) { msg.textContent = 'Escriba su nombre y su opinión.'; return; }
       f.querySelector('[type=submit]').disabled = true; msg.textContent = 'Publicando…';
       try { await reviewSave(i.id, o); f.reset(); f.hidden = true; } catch (err) { msg.textContent = 'No se pudo publicar la opinión. Intente de nuevo.'; f.querySelector('[type=submit]').disabled = false; }
-    });
-    box.addEventListener('click', (e) => {
+    };
+    box.onclick = (e) => {
       if (e.target.closest('[data-rev-open]')) { const f = $('#rev-form'); f.hidden = false; f.querySelector('textarea').focus(); }
       if (e.target.closest('[data-rev-close]')) $('#rev-form').hidden = true;
-    });
+    };
     const gm = $('#gal-main'), lens = gm && $('.gal__lens', gm);
     if (lens && gm.dataset.zoom && matchMedia('(hover: hover)').matches) {
       lens.style.backgroundImage = `url("${gm.dataset.zoom}")`; lens.style.backgroundSize = '220%';
@@ -2176,10 +2190,7 @@ const TIENDA = {
     let el;
     if (!on('#search')) sugClose();
     if (!on('.menu')) megaOpen(false);
-    if ((el = on('[data-var]'))) { // otra variante: se abre su artículo (con su precio) sin mover la pantalla
-      if (el.dataset.var !== PID) { try { sessionStorage.setItem('ma-var-y', String(scrollY)); } catch (x) {} location.replace(productUrl(el.dataset.var)); }
-      return;
-    }
+    if ((el = on('[data-var]'))) { e.preventDefault(); cambiarVariante(el.dataset.var); return; }
     if ((el = on('[data-add]'))) { e.preventDefault(); if (el.classList.contains('add')) compra(el.dataset.add); else add(el.dataset.add); return; }
     if ((el = on('[data-view]'))) { e.preventDefault(); sugClose(); openProduct(el.dataset.view); return; }
     if ((el = on('[data-ficha]'))) { e.preventDefault(); downloadFicha(el.dataset.ficha); return; }
@@ -2233,8 +2244,7 @@ const TIENDA = {
   if (PDP) {
     // La página del producto se abre siempre arriba (en celular el navegador conservaba el desplazamiento).
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    let vy = null; try { vy = sessionStorage.getItem('ma-var-y'); sessionStorage.removeItem('ma-var-y'); } catch (x) {}
-    const back = vy !== null ? { y: +vy } : navType === 'back_forward' ? readPos() : null;
+    const back = navType === 'back_forward' ? readPos() : null;
     const place = () => { if (back) jump(back.y); else if (!location.hash) jump(0); };
     place();
     renderPdp().then(() => { place(); requestAnimationFrame(() => { place(); document.documentElement.classList.remove('pdp-wait'); }); });
