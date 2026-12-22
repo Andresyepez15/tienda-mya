@@ -303,7 +303,9 @@ section.sec.cats-first { padding: 18px 0 0; }
 .add:hover { background: #0b1220; color: #fff; }
 .add:active { transform: scale(.94); }
 .add:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-.add .ic { width: 24px; height: 24px; stroke-width: 1.6; }
+.add__g { display: inline-block; flex: none; background: currentColor; -webkit-mask: url(assets/add-cart.png) center / contain no-repeat; mask: url(assets/add-cart.png) center / contain no-repeat; }
+.add .add__g { width: 28px; height: 24px; }
+.btn .add__g { width: 22px; height: 19px; margin-right: 2px; }
 .add__n { position: absolute; top: -7px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #0b1220; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #fff; }
 .add.done { background: #0b1220; color: #fff; }
 .add.done .add__n { background: #fff; color: #0b1220; box-shadow: 0 0 0 1.5px #0b1220; }
@@ -1245,7 +1247,7 @@ const TIENDA = {
   function markAdd(b) {
     const id = b.dataset.add, n = cart[id];
     b.classList.toggle('done', !!n);
-    if (b.classList.contains('add')) { const was = b.dataset.n | 0; b.dataset.n = n || 0; b.setAttribute('aria-label', n ? `En el carrito (${n}). Agregar una más` : 'Agregar al carrito'); b.title = 'Agregar al carrito'; b.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-addcart"/></svg>${n ? `<span class="add__n">${n}</span>` : ''}`; if (n > was) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
+    if (b.classList.contains('add')) { const was = b.dataset.n | 0; b.dataset.n = n || 0; b.setAttribute('aria-label', n ? `En el carrito (${n}). Agregar una más` : 'Agregar al carrito'); b.title = 'Agregar al carrito'; b.innerHTML = `<span class="add__g" aria-hidden="true"></span>${n ? `<span class="add__n">${n}</span>` : ''}`; if (n > was) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
     else b.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${n ? 'i-check' : 'i-plus'}"/></svg>`;
   }
   function renderCart(bump) {
@@ -1557,7 +1559,7 @@ const TIENDA = {
         <div class="qv__price">${money(i.p)} <small>por ${esc(unitOf(i.u))}</small></div>
         <div class="qv__buy">
           <span class="qty"><button type="button" data-qv-dec aria-label="Menos">−</button><input type="number" min="1" value="1" id="qv-q" aria-label="Cantidad"><button type="button" data-qv-inc aria-label="Más">+</button></span>
-          <button class="btn btn--orange" type="button" data-qv-add="${esc(i.id)}"><svg class="ic ic--s" aria-hidden="true"><use href="#i-addcart"/></svg>Agregar al carrito</button>
+          <button class="btn btn--orange" type="button" data-qv-add="${esc(i.id)}"><span class="add__g" aria-hidden="true"></span>Agregar al carrito</button>
         </div>
         <p class="qv__more">${related > 1 ? `Vea los ${related} productos de <a href="#catalogo" data-cat="${esc(i.c)}" data-sub="${esc(i.sc)}">${esc(i.sc)}</a>.` : `Más en <a href="#catalogo" data-cat="${esc(i.c)}">${esc(i.c)}</a>.`}</p>
       </div>`;
@@ -1821,7 +1823,7 @@ const TIENDA = {
           ${keys.length ? `<dl class="keys">${keys.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
           <div class="pbuy">
             <span class="qty"><button type="button" data-pq-dec aria-label="Menos">−</button><input type="number" min="1" value="1" id="pq" aria-label="Cantidad"><button type="button" data-pq-inc aria-label="Más">+</button></span>
-            <button class="btn btn--orange" type="button" data-pq-add="${esc(i.id)}"><svg class="ic ic--s" aria-hidden="true"><use href="#i-addcart"/></svg>Agregar al carrito</button>
+            <button class="btn btn--orange" type="button" data-pq-add="${esc(i.id)}"><span class="add__g" aria-hidden="true"></span>Agregar al carrito</button>
             ${wa ? `<a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener"><svg class="ic ic--s" aria-hidden="true"><use href="#i-chat"/></svg>Cotizar por WhatsApp</a>` : ''}
           </div>
           <div class="pdocs">
