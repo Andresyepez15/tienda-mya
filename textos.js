@@ -21,7 +21,7 @@
     [/^arrancador sodio/, 'Pieza de arranque para lámparas de sodio.', 'Ayuda a que las lámparas grandes de alumbrado enciendan.'],
     [/^riel (din|omega)/, 'Riel metálico para tableros.', 'Sobre él se enganchan los breakers y demás equipos de control.'],
     [/^riel (para )?spot|^riel spot/, 'Riel con corriente para lámparas dirigibles.', 'Permite colocar y mover los spots a lo largo del techo.'],
-    [/^soporte (bipin|gu10|colgante de caucho)|sockets?$/, 'Base donde se conecta el bombillo o el tubo.', 'Sirve para instalarlo y darle energía.'],
+    [/^soporte (bipin|gu10|colgante de caucho)|^base (circular|rectangular)/, 'Base donde se conecta el bombillo o el tubo.', 'Sirve para instalarlo y darle energía.'],
     [/^base (de )?(ojo de buey|de sobreponer)|^base de/, 'Base decorativa para bombillo.', 'Sostiene el bombillo en el techo, empotrado o por encima.'],
     [/^bombona/, 'Vidrio protector para lámpara.', 'Cubre el bombillo y lo resguarda de golpes, polvo y agua.'],
     [/^rodamiento/, 'Balinera.', 'Permite que un eje gire suave; se cambia en motores y máquinas cuando suena o se traba.'],
@@ -47,7 +47,7 @@
     /* ---- iluminación ---- */
     [/l[aá]mpara .*emergencia|^aviso /, 'Luz con batería propia.', 'Se enciende sola cuando se va la energía, para que las personas puedan ver la salida y moverse con seguridad.'],
     [/(alumbrado p[uú]blico|l[aá]mpara p[uú]blica)/, 'Luminaria grande para exteriores.', 'Ilumina calles, parqueaderos, parques y patios durante la noche.'],
-    [/^l[aá]mpara .*herm[eé]tic/, 'Lámpara sellada contra el agua y el polvo.', 'Ideal para parqueaderos, bodegas, talleres, lavaderos y otros sitios húmedos o con suciedad.'],
+    [/^l[aá]mpara .*herm[eé]tic/, 'Lámpara sellada contra el agua y el polvo.', 'Está hecha para sitios húmedos o con suciedad.'],
     [/^l[aá]mpara .*(colgante|colmena)/, 'Lámpara decorativa para techo.', 'Da luz y buena presentación a locales, talleres, oficinas y espacios del hogar.'],
     [/^l[aá]mpara .*(recargable)/, 'Lámpara con batería que se carga y se puede llevar a donde haga falta.', 'Útil en apagones, ventas al aire libre, camping y trabajos sin toma cercana.'],
     [/^l[aá]mpara/, 'Lámpara lista para instalar.', 'Ilumina habitaciones, cocinas, locales, oficinas y zonas de trabajo.'],
@@ -112,9 +112,9 @@
     [/^sirena/, 'Sirena de alarma.', 'Emite un sonido fuerte para avisar emergencias o cambios de turno.'],
 
     /* ---- tomas e interruptores ---- */
-    [/^interruptor ?\+ ?toma/, 'Interruptor y toma en una sola pieza.', 'Permite prender la luz y conectar un aparato en el mismo punto de la pared.'],
+    [/^interruptor.*\+ ?toma/, 'Interruptor y toma en una sola pieza.', 'Permite prender la luz y conectar un aparato en el mismo punto de la pared.'],
     [/^interruptor/, 'Interruptor de pared.', 'Sirve para prender y apagar las luces.'],
-    [/^toma .*(coaxial|tel)/, 'Toma de pared para televisión o teléfono.', 'Es el punto de la pared donde se conecta el televisor o el teléfono.'],
+    [/^toma .*(coaxial|tel[eé]f)/, 'Toma de pared para televisión o teléfono.', 'Es el punto de la pared donde se conecta el televisor o el teléfono.'],
     [/^toma|^tomacorriente/, 'Toma eléctrica.', 'Es el punto donde se conectan los aparatos a la energía.'],
     [/^clavija/, 'Enchufe para armar en la punta de un cable.', 'Sirve para hacer extensiones o reemplazar un enchufe dañado.'],
     [/^extensi[oó]n/, 'Cable de extensión.', 'Lleva la energía a donde no alcanza el cable del aparato.'],
@@ -305,8 +305,47 @@
     return d.length ? 'Esta referencia: ' + d.join(', ') + '.' : '';
   }
 
+  // casos con texto propio completo (revisados artículo por artículo): [patrón, qué es, para qué sirve, ideal para]
+  const O = [
+    [/^cable aluminio .*desnudo/, 'Cables de aluminio entorchados, con el neutro sin forro.', 'Llevan la energía por el aire desde el poste hasta el inmueble.', 'Ideal para acometidas y redes aéreas.'],
+    [/^cable d[uú]plex/, 'Dos cables delgados unidos uno al lado del otro.', 'Sirve para conectar lámparas y aparatos de poco consumo.', 'Ideal para extensiones livianas y arreglos en casa.'],
+    [/^cable retenida/, 'Cable de acero trenzado; no conduce electricidad a los equipos.', 'Sirve de tensor o viento para mantener firmes los postes.', 'Ideal para cuadrillas de redes y montajes en poste.'],
+    [/^caja .*contador/, 'Caja para instalar el contador de energía.', 'Lo protege del agua y los golpes y deja ver la lectura.', 'Ideal para acometidas de casas, apartamentos y locales.'],
+    [/^caja primaria/, 'Portafusible para redes de media tensión.', 'Protege el transformador del poste y permite desconectarlo.', 'Ideal para montajes en poste y redes de distribución.'],
+    [/^tapa final/, 'Remate para la punta de la canaleta.', 'Cierra el extremo para que los cables no queden a la vista.', 'Ideal para terminar recorridos en oficinas, locales y casas.'],
+    [/^conector varilla/, 'Conector para la varilla de tierra.', 'Sujeta el cable de tierra a la varilla con firmeza.', 'Ideal para sistemas de puesta a tierra.'],
+    [/^molde /, 'Molde para soldadura exotérmica.', 'Da forma a la soldadura que une cables de tierra de manera permanente.', 'Ideal para sistemas de puesta a tierra.'],
+    [/^platina/, 'Barra plana de cobre.', 'Se usa dentro de tableros para repartir grandes cantidades de corriente.', 'Ideal para tableros generales y montajes industriales.'],
+    [/^presostato/, 'Control por presión.', 'Enciende y apaga la motobomba o el compresor según la presión que haya.', 'Ideal para equipos de presión de agua y compresores.'],
+    [/^control nivel/, 'Control automático de nivel de agua.', 'Prende y apaga la motobomba según el tanque esté vacío o lleno.', 'Ideal para tanques elevados y cisternas.'],
+    [/^vigueta ancla/, 'Pieza de concreto para anclar tensores.', 'Se entierra y sostiene el cable que mantiene firme el poste.', 'Ideal para montajes de redes en poste.'],
+    [/^varilla roscada/, 'Barra metálica con rosca en toda su longitud.', 'Sirve para colgar tuberías, bandejas y equipos o para unir piezas con tuercas.', 'Ideal para montajes en techos y estructuras.'],
+    [/^varilla anclaje/, 'Varilla de anclaje con ojo para redes.', 'Une el muerto enterrado con el tensor que sostiene el poste.', 'Ideal para cuadrillas de redes y montajes en poste.'],
+    [/^rubatex/, 'Tubo de espuma aislante.', 'Forra las tuberías de cobre del aire acondicionado para evitar que suden y pierdan frío.', 'Ideal para instaladores de aire acondicionado y refrigeración.'],
+    [/^pomos /, 'Perillas de repuesto para llaves de agua.', 'Reemplazan las manijas dañadas o gastadas de la grifería.', 'Ideal para arreglos de baño y cocina.'],
+    [/^base para aire/, 'Soporte metálico para aire acondicionado.', 'Sostiene en la pared la unidad que va por fuera.', 'Ideal para instaladores de aire acondicionado.'],
+    [/^grapa beam/, 'Grapa para viga metálica.', 'Permite colgar tuberías y soportes de una viga sin perforarla.', 'Ideal para bodegas y montajes industriales.'],
+    [/^grapa (de retenci|tipo pistola|tres perno)/, 'Grapa para redes aéreas.', 'Sujeta con fuerza el cable o el tensor en el poste.', 'Ideal para construcción y mantenimiento de redes.'],
+    [/^soporte tensor/, 'Herraje para sujetar el cable de entrada.', 'Mantiene tensa la acometida contra el poste o la pared.', 'Ideal para acometidas y redes aéreas.'],
+    [/^conector para cinta/, 'Pieza para conectar la cinta LED de neón.', 'Une la cinta con el cable de alimentación sin soldar.', 'Ideal para avisos y decoración con luz.'],
+    [/^l[aá]mpara maya/, 'Lámpara decorativa con un puesto para bombillo.', 'Da luz y estilo al lugar donde se cuelga o instala.', 'Ideal para salas, comedores y locales.'],
+    [/^l[aá]mpara sodio/, 'Luminaria de sodio para exteriores.', 'Da una luz amarilla potente en vías y patios.', 'Ideal para calles, parqueaderos y fincas.'],
+    [/^l[aá]mpara tortuga/, 'Lámpara compacta y resistente para pared o techo.', 'Alumbra zonas de paso y exteriores.', 'Ideal para entradas, pasillos y escaleras.'],
+    [/^l[aá]mpara probador/, 'Lámpara de luz ultravioleta para revisar billetes.', 'Deja ver las marcas de seguridad y ayuda a detectar billetes falsos.', 'Ideal para tiendas, droguerías y puntos de pago.'],
+    [/^luminaria led canopi/, 'Luminaria plana para techos de gran altura.', 'Da luz potente y pareja hacia abajo.', 'Ideal para estaciones de servicio, parqueaderos y bodegas.'],
+    [/^tubo fluorescente/, 'Tubo fluorescente.', 'Es el repuesto de las lámparas lineales tradicionales; necesita balasto para encender.', 'Ideal para oficinas, cocinas, locales y bodegas.'],
+    [/^conector rj/, 'Conector que se pone en la punta del cable de red.', 'Permite enchufar el cable al computador, el router o la cámara.', 'Ideal para instaladores de internet y cámaras.'],
+    [/^pulsador (de )?timbre/, 'Botón de timbre.', 'Al presionarlo hace sonar el timbre de la casa o el local.', 'Ideal para entradas de casas, apartamentos y oficinas.'],
+    [/^pulsador .*emergencia/, 'Botón de parada de emergencia.', 'Detiene de inmediato la máquina al golpearlo.', 'Ideal para máquinas, bandas y tableros de control.'],
+    [/^soldadura gruesa|^soldadura .*60(11|13)/, 'Electrodo para soldadura eléctrica.', 'Se usa con el equipo de soldar para unir piezas de hierro.', 'Ideal para talleres, ornamentación y obra.'],
+    [/^bombillo sodio/, 'Bombillo de sodio de luz amarilla.', 'Se usa en luminarias de calle y necesita su equipo de arranque.', 'Ideal para alumbrado exterior, parqueaderos y patios.'],
+    [/^bombillo .*recargable/, 'Bombillo con batería recargable.', 'Sigue encendido cuando se va la energía.', 'Ideal para casas, negocios y ventas al aire libre.']
+  ];
+
   window.textoDe = function (i) {
     const n = String(i.n || '').toLowerCase().trim();
+    const propio = O.find((x) => x[0].test(n));
+    if (propio) return [propio[1], propio[2], propio[3], ficha(i, i.n || '')].filter(Boolean).join(' ');
     const r = R.find((x) => x[0].test(n));
     const base = r ? [r[1], r[2]] : ['Material eléctrico' + (i.sc ? ' de la línea ' + i.sc.toLowerCase() : '') + '.', 'Complementa instalaciones eléctricas en hogares, comercios e industrias.'];
     const largo = /^protector/.test(n) ? ['Trabaja solo, sin que usted tenga que estar pendiente, y muestra con sus luces cuando está protegiendo. Escoja el voltaje y el amperaje según el aparato que va a conectar.', 'Ideal para neveras, congeladores, aires acondicionados, lavadoras y equipos de oficina.'] : L[i.sc] || L['Varios'];
