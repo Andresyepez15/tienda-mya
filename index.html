@@ -1005,9 +1005,11 @@ html.is-tienda #main > #marcas { display: block; order: 3; border-top: 1px solid
   html.is-tienda #main > .top { display: block; order: 0; }
   html.is-tienda .top__banner img { aspect-ratio: 2000 / 250; }
 }
-.verfiltros { display: none; }
+.verfiltros, .ocultar-col { display: none; }
+html.is-tienda .btn.verfiltros, html.is-tienda .btn.ocultar-col { background: var(--navy-d); color: #fff; box-shadow: none; font-weight: 700; }
 @media (min-width: 768px) {
-  html.is-tienda .verfiltros { display: inline-flex; }
+  html.is-tienda.sin-filtros .verfiltros { display: inline-flex; }
+  html.is-tienda .ocultar-col { display: flex; justify-content: center; gap: 8px; width: calc(100% - 24px); margin: 12px 12px 4px; min-height: 44px; }
   html.is-tienda.sin-filtros #catalogo .shop { grid-template-columns: minmax(0, 1fr); }
   html.is-tienda.sin-filtros #filters { display: none; }
   html.is-tienda.sin-filtros .results.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1292,6 +1294,7 @@ html.is-tienda #catalogo .sec__head { display: none; }
       </div>
       <div class="shop">
         <aside class="filters" id="filters" aria-label="Filtros">
+          <button class="btn ocultar-col" type="button" id="ocultar-col" aria-controls="filters"><svg class="ic ic--s" aria-hidden="true"><use href="#i-filter"/></svg>Ocultar filtros</button>
           <div class="filters__head"><strong>Filtrar por</strong><button class="linkbtn" type="button" id="clear">Limpiar</button><button class="iconbtn filters__close" type="button" data-close-cart aria-label="Cerrar filtros"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
           <div class="fgroup"><h3>Categoría</h3><div id="f-cats"></div></div>
           <div class="fgroup"><h3>Marca</h3><div id="f-brands"></div></div>
@@ -1758,6 +1761,7 @@ const TIENDA = {
     const rotulo = () => { const oculto = raiz.classList.contains('sin-filtros'); btn.lastElementChild.textContent = oculto ? 'Mostrar filtros' : 'Ocultar filtros'; btn.setAttribute('aria-expanded', String(!oculto)); };
     try { if (localStorage.getItem('mya-sin-filtros') === '1') raiz.classList.add('sin-filtros'); } catch (e) {}
     rotulo();
+    $('#ocultar-col').addEventListener('click', () => { btn.click(); btn.focus({ preventScroll: true }); goCatalog(); });
     btn.addEventListener('click', () => {
       const primero = (S.page - 1) * PER(), oculto = raiz.classList.toggle('sin-filtros');
       try { localStorage.setItem('mya-sin-filtros', oculto ? '1' : '0'); } catch (e) {}
