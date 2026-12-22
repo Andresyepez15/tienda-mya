@@ -228,6 +228,16 @@ section.sec.cats-first { padding: 18px 0 0; }
 .top__grid { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 28fr); column-gap: 2%; align-items: stretch; }
 .top__banner { display: block; line-height: 0; background: #157f33; }
 .top__banner img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 302; }
+/* carrusel de banners: las diapositivas comparten la misma celda y el script las desplaza */
+.top__car { position: relative; display: grid; overflow: hidden; background: #0d1b4c; touch-action: pan-y; }
+.top__car .top__banner { grid-area: 1 / 1; min-width: 0; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+.top__car img { -webkit-user-drag: none; }
+.top__car .top__banner + .top__banner { transform: translateX(100%); visibility: hidden; }
+.top__car .anim { transition: transform .7s cubic-bezier(.22,.61,.36,1), visibility .7s; }
+.top__dots { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; z-index: 2; }
+.top__dot { width: 24px; height: 14px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.top__dot::after { content: ''; width: 7px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.6); transition: width .3s, background-color .3s; }
+.top__dot[aria-current="true"]::after { width: 18px; background: #fff; }
 .sec--shelf { padding-top: 34px; }
 .sec--shelf .sec__head { margin-bottom: 16px; }
 .sec--shelf .sec__head h2 { font-size: clamp(20px, 1.8vw, 26px); }
@@ -863,6 +873,7 @@ section.sec.cats-first { padding: 18px 0 0; }
   html .header { transition-duration: .25s, .25s !important; }
   html.hdr-off .header { transition-duration: .7s, .7s !important; }
   html .filters, html .gal, html .ptabs { transition-duration: .7s !important; }
+  html .top__car .anim { transition-duration: .7s !important; }
 }
 @media (max-width: 767px) { html:not(.hdr-off) .header { transition-duration: .1s, .1s !important; transition-timing-function: ease-out !important; } } /* celular: al subir reaparece mucho más rápido, sin dejar de deslizarse */
 @media (max-width: 900px) {
@@ -999,9 +1010,15 @@ section.sec.cats-first { padding: 18px 0 0; }
 <main id="main">
   <section class="top" aria-label="Inicio">
     <h1 class="sr">Materiales eléctricos para obra, hogar e industria en Barranquilla</h1>
+    <div class="top__car" id="top-car" role="group" aria-roledescription="carrusel" aria-label="Marcas destacadas">
     <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
       <picture><source media="(max-width: 767px)" srcset="assets/banner-lumek-movil-1000.webp 1000w, assets/banner-lumek-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="(max-width: 767px) 800px, 100vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="302" fetchpriority="high"></picture>
     </a>
+    <a class="top__banner" href="#catalogo" data-brand="Vatio" aria-label="Vatio: ver productos Vatio">
+      <picture><source media="(max-width: 767px)" srcset="assets/banner-vatio-movil-1000.webp 1000w, assets/banner-vatio-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-vatio.webp" srcset="assets/banner-vatio-1000.webp 1000w, assets/banner-vatio.webp 2000w" sizes="100vw" alt="Vatio: iluminación residencial y comercial, cintas LED, tecnología solar e iluminación industrial y de emergencia" width="2000" height="302" decoding="async" fetchpriority="low"></picture>
+    </a>
+    <div class="top__dots"><button class="top__dot" type="button" aria-label="Ver banner de Lumek" aria-current="true"></button><button class="top__dot" type="button" aria-label="Ver banner de Vatio"></button></div>
+    </div>
   </section>
   <section class="sec cats-first" aria-labelledby="cat-h">
     <div class="wrap">
@@ -2068,6 +2085,53 @@ const TIENDA = {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) activa(); });
     if (!document.hidden) activa();
   } catch (e) {}
+  // Carrusel de banners: avanza solo cada 5 s, se puede arrastrar con el dedo o el ratón y al tocar lleva a la marca.
+  (() => {
+    const car = $('#top-car'); if (!car) return;
+    const sl = [...car.querySelectorAll('.top__banner')], dots = [...car.querySelectorAll('.top__dot')], n = sl.length;
+    let cur = 0, timer = 0, x0 = null, y0 = 0, dx = 0, drag = false, moved = false, hover = false;
+    const put = (el, pct, px, anim, vis) => { el.classList.toggle('anim', anim); el.style.transform = 'translateX(calc(' + pct + '% + ' + px + 'px))'; el.style.visibility = vis ? 'visible' : 'hidden'; };
+    const marks = () => { sl.forEach((s, i) => { s.tabIndex = i === cur ? 0 : -1; s.setAttribute('aria-hidden', i !== cur); }); dots.forEach((d, i) => d.setAttribute('aria-current', i === cur)); };
+    const go = (to, dir) => {
+      to = (to + n) % n; if (to === cur) return;
+      const old = cur; cur = to;
+      put(sl[to], dir * 100, dx, false, true); void sl[to].offsetWidth;
+      put(sl[to], 0, 0, true, true); put(sl[old], -dir * 100, 0, true, false);
+      sl.forEach((s, i) => { if (i !== to && i !== old) put(s, 100, 0, false, false); });
+      marks();
+    };
+    const stop = () => clearTimeout(timer);
+    const play = () => { stop(); timer = setTimeout(() => { if (!document.hidden && !hover && x0 === null) go(cur + 1, 1); play(); }, 5000); };
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(i, i > cur ? 1 : -1); play(); }));
+    car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    car.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
+    car.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.top__dots')) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = moved = false; stop(); });
+    car.addEventListener('pointermove', e => {
+      if (x0 === null) return;
+      const mx = e.clientX - x0;
+      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(e.clientY - y0)) return; drag = moved = true; car.setPointerCapture(e.pointerId); }
+      dx = mx;
+      const side = dx < 0 ? 1 : -1;
+      put(sl[cur], 0, dx, false, true); put(sl[(cur + side + n) % n], side * 100, dx, false, true);
+    });
+    const end = e => {
+      if (x0 === null) return;
+      x0 = null;
+      if (drag) {
+        const side = dx < 0 ? 1 : -1, other = (cur + side + n) % n;
+        if (e.type === 'pointerup' && Math.abs(dx) > Math.min(60, car.offsetWidth * .15)) go(other, side);
+        else { put(sl[cur], 0, 0, true, true); put(sl[other], side * 100, 0, true, false); }
+        drag = false; dx = 0;
+        setTimeout(() => { moved = false; }, 60);
+      }
+      play();
+    };
+    car.addEventListener('pointerup', end); car.addEventListener('pointercancel', end);
+    car.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    car.addEventListener('dragstart', e => e.preventDefault());
+    marks(); play();
+  })();
+
   // «Inicio» (y el logo) llevan siempre arriba de la página.
   document.addEventListener('click', (e) => {
     const l = e.target.closest && e.target.closest('a[href="#arriba"]'); if (!l) return;
