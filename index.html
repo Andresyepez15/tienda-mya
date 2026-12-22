@@ -299,11 +299,22 @@ section.sec.cats-first { padding: 18px 0 0; }
 .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
 .card__price { font-size: 19px; font-weight: 800; color: var(--txt); letter-spacing: -0.01em; font-stretch: 92%; }
 .card__price small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; letter-spacing: 0; font-stretch: 100%; }
-.add { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--orange); color: var(--navy-d); font-weight: 800; font-size: 13.5px; transition: background .2s, transform .15s var(--ease); flex: none; }
-.add:hover { background: #ffa431; }
-.add:active { transform: scale(.96); }
-.add .ic { width: 17px; height: 17px; stroke-width: 2.4; }
-.add.done { background: #e8f5ee; color: var(--ok); }
+.add { position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: radial-gradient(120% 120% at 30% 20%, #ff8a2b 0%, #e5560a 55%, #c2410c 100%); box-shadow: 0 6px 14px rgba(194,65,12,.38), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .18s var(--ease), box-shadow .2s, background .25s; flex: none; cursor: pointer; }
+.add:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 10px 20px rgba(194,65,12,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+.add:hover .ic { animation: add-roll .7s ease; }
+.add:active { transform: scale(.9); }
+.add:focus-visible { outline: 3px solid #0b1220; outline-offset: 2px; }
+.add .ic { width: 25px; height: 25px; stroke-width: 1.9; }
+.add__n { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #0b1220; color: #fff; font-size: 11.5px; font-weight: 800; line-height: 20px; text-align: center; box-shadow: 0 0 0 2px #fff; }
+.add.done { background: radial-gradient(120% 120% at 30% 20%, #22a55a 0%, #15803d 60%, #0b5d2a 100%); box-shadow: 0 6px 14px rgba(21,128,61,.35), inset 0 1px 0 rgba(255,255,255,.3); }
+.add.pop { animation: add-pop .45s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes add-roll { 0% { transform: translateX(0); } 35% { transform: translateX(-3px) rotate(-8deg); } 70% { transform: translateX(3px) rotate(6deg); } 100% { transform: none; } }
+@keyframes add-pop { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .add, .add:hover .ic, .add.pop { animation: none; transition: none; } }
+/* en la tarjeta en cuadrícula, el botón flota sobre la esquina inferior derecha de la foto, como en Temu */
+.results:not(.list) .card, #shelves .card { container-type: inline-size; }
+.results:not(.list) .card .add, #shelves .card .add { position: absolute; right: 10px; top: calc(100cqw - 56px); z-index: 2; }
+.results:not(.list) .card__foot, #shelves .card__foot { padding-right: 0; }
 
 /* promociones */
 .promos { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
@@ -860,6 +871,7 @@ section.sec.cats-first { padding: 18px 0 0; }
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 10.6a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.4-1.1L20.5 8H6.3"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-addcart" viewBox="0 0 24 24"><path d="M2.5 3.8h2.6l2.1 10.4a1.7 1.7 0 0 0 1.7 1.4h8.2a1.7 1.7 0 0 0 1.6-1.2L20.6 7.6H6"/><circle cx="9.6" cy="19.6" r="1.3"/><circle cx="17" cy="19.6" r="1.3"/><path fill="currentColor" stroke="none" d="M13.6 8.4l-3.3 4.1h2.3l-.9 3.3 3.5-4.4h-2.3z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -1238,7 +1250,7 @@ const TIENDA = {
   function markAdd(b) {
     const id = b.dataset.add, n = cart[id];
     b.classList.toggle('done', !!n);
-    if (b.classList.contains('add')) b.innerHTML = n ? `<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>En lista (${n})` : `<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Agregar`;
+    if (b.classList.contains('add')) { const was = b.dataset.n | 0; b.dataset.n = n || 0; b.setAttribute('aria-label', n ? `En el carrito (${n}). Agregar una más` : 'Agregar al carrito'); b.title = 'Agregar al carrito'; b.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-addcart"/></svg>${n ? `<span class="add__n">${n}</span>` : ''}`; if (n > was) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
     else b.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${n ? 'i-check' : 'i-plus'}"/></svg>`;
   }
   function renderCart(bump) {
@@ -1550,7 +1562,7 @@ const TIENDA = {
         <div class="qv__price">${money(i.p)} <small>por ${esc(unitOf(i.u))}</small></div>
         <div class="qv__buy">
           <span class="qty"><button type="button" data-qv-dec aria-label="Menos">−</button><input type="number" min="1" value="1" id="qv-q" aria-label="Cantidad"><button type="button" data-qv-inc aria-label="Más">+</button></span>
-          <button class="btn btn--orange" type="button" data-qv-add="${esc(i.id)}"><svg class="ic ic--s" aria-hidden="true"><use href="#i-plus"/></svg>Agregar al carrito</button>
+          <button class="btn btn--orange" type="button" data-qv-add="${esc(i.id)}"><svg class="ic ic--s" aria-hidden="true"><use href="#i-addcart"/></svg>Agregar al carrito</button>
         </div>
         <p class="qv__more">${related > 1 ? `Vea los ${related} productos de <a href="#catalogo" data-cat="${esc(i.c)}" data-sub="${esc(i.sc)}">${esc(i.sc)}</a>.` : `Más en <a href="#catalogo" data-cat="${esc(i.c)}">${esc(i.c)}</a>.`}</p>
       </div>`;
@@ -1814,7 +1826,7 @@ const TIENDA = {
           ${keys.length ? `<dl class="keys">${keys.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
           <div class="pbuy">
             <span class="qty"><button type="button" data-pq-dec aria-label="Menos">−</button><input type="number" min="1" value="1" id="pq" aria-label="Cantidad"><button type="button" data-pq-inc aria-label="Más">+</button></span>
-            <button class="btn btn--orange" type="button" data-pq-add="${esc(i.id)}"><svg class="ic ic--s" aria-hidden="true"><use href="#i-cart"/></svg>Agregar al carrito</button>
+            <button class="btn btn--orange" type="button" data-pq-add="${esc(i.id)}"><svg class="ic ic--s" aria-hidden="true"><use href="#i-addcart"/></svg>Agregar al carrito</button>
             ${wa ? `<a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener"><svg class="ic ic--s" aria-hidden="true"><use href="#i-chat"/></svg>Cotizar por WhatsApp</a>` : ''}
           </div>
           <div class="pdocs">
