@@ -938,6 +938,8 @@ strong, b, th { font-weight: 600; }
 .vc__desc { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; }
 .pinfo__desc { margin: 8px 0 12px; font-size: 15px; line-height: 1.6; }
 @media (max-width: 767px) { .vc__scroll { display: flex; flex-direction: column; } .vc__scroll > * { flex-shrink: 0; } .vc__desc { order: 1; margin-top: 12px; } .vc__op, #vc-datos, .vc__qty { order: 2; } .vc__tags, .vc__tag { align-self: flex-start; } }
+.vc__sinfoto { display: grid; place-items: center; aspect-ratio: 1; color: #c3cad9; }
+.vc__sinfoto .ic { width: 60%; height: 60%; }
 .vc__val, .vc__pre, .vc__mar { display: block; line-height: 1.25; }
 .vc__pre { font-size: 11.5px; font-weight: 350; color: var(--muted); text-transform: none; }
 .vc__mar { font-size: 10.5px; color: var(--muted); text-transform: none; }
@@ -1341,10 +1343,10 @@ strong, b, th { font-weight: 600; }
 <div class="toast" id="toast" role="status"><span id="toast-t"></span><button type="button" data-open-cart>Ver carrito</button></div>
 
 <script src="textos.js?v=4"></script>
-<script src="variantes.js?v=1"></script>
+<script src="variantes.js?v=2"></script>
 <script>
 // Versión del sitio: se pide sin caché en cada carga para que data.js y fichas.js nunca queden viejos tras una actualización.
-window.__V='1797964979143';document.write('<script src="data.js?v=1797964979143"><\/script>');
+window.__V='1797976374954';document.write('<script src="data.js?v=1797976374954"><\/script>');
 </script>
 <script>
 /* ===== Datos de contacto de la tienda: llenar cuando el cliente los entregue =====
@@ -1730,9 +1732,9 @@ const TIENDA = {
   const vc = $('#vc');
   // selectores de color, calibre, medida…: cada opción es un artículo con su referencia, foto y precio propios
   const opcionesHtml = (i, attr) => (window.variantesDe ? variantesDe(i, D) : []).map((v) => {
-    const fotos = v.k === 'color' && v.opciones.every((o) => o.i.f);
+    const fotos = true;
     const marcas = new Set(v.opciones.map((o) => o.i.b).filter(Boolean)).size > 1;
-    return `<div class="vc__op"><p>${esc(v.titulo)}: <b>${esc(v.valor)}</b></p><div class="${fotos ? 'vc__colors' : 'vc__sizes'}">${v.opciones.map((o) => `<button class="${fotos ? 'vc__color' : 'vc__size'}" type="button" ${attr}="${esc(o.i.id)}" aria-pressed="${o.i.id === i.id}" title="${esc(o.i.n)} · Ref. ${esc(o.i.id)}">${fotos ? `<img src="${picSrc(o.i.f, 200)}" alt="" loading="lazy">` : ''}<span class="vc__val">${esc(o.valor)}</span><span class="vc__pre">${money(o.i.p)}${o.i.u === 'm' ? ' /m' : ''}</span>${marcas && o.i.b ? `<span class="vc__mar">${esc(o.i.b)}</span>` : ''}</button>`).join('')}</div></div>`;
+    return `<div class="vc__op"><p>${esc(v.titulo)}: <b>${esc(v.valor)}</b></p><div class="${fotos ? 'vc__colors' : 'vc__sizes'}">${v.opciones.map((o) => `<button class="${fotos ? 'vc__color' : 'vc__size'}" type="button" ${attr}="${esc(o.i.id)}" aria-pressed="${o.i.id === i.id}" title="${esc(o.i.n)} · Ref. ${esc(o.i.id)}">${o.i.f ? `<img src="${picSrc(o.i.f, 200)}" alt="${esc(o.i.n)}" loading="lazy">` : `<span class="vc__sinfoto">${icon(o.i)}</span>`}<span class="vc__val">${esc(o.valor)}</span><span class="vc__pre">${money(o.i.p)}${o.i.u === 'm' ? ' /m' : ''}</span>${marcas && o.i.b ? `<span class="vc__mar">${esc(o.i.b)}</span>` : ''}</button>`).join('')}</div></div>`;
   }).join('');
   let vcId = null, okT;
   const enCarro = (i) => { const n = cart[i.id] || 0, elegido = (window.variantesDe ? variantesDe(i, D) : []).slice(0, 3).map((v) => v.valor).join(' / ');
