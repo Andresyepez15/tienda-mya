@@ -311,6 +311,6 @@
     const base = r ? [r[1], r[2]] : ['Material eléctrico' + (i.sc ? ' de la línea ' + i.sc.toLowerCase() : '') + '.', 'Complementa instalaciones eléctricas en hogares, comercios e industrias.'];
     const largo = /^protector/.test(n) ? ['Trabaja solo, sin que usted tenga que estar pendiente, y muestra con sus luces cuando está protegiendo. Escoja el voltaje y el amperaje según el aparato que va a conectar.', 'Ideal para neveras, congeladores, aires acondicionados, lavadoras y equipos de oficina.'] : L[i.sc] || L['Varios'];
     const luz = detalles(i.n || '');
-    return base.concat(luz, largo, ficha(i, i.n || '')).filter(Boolean).join(' ');
+    return base.concat(luz.slice(0, 1), largo[1], ficha(i, i.n || '')).filter(Boolean).join(' ');
   };
 })();
