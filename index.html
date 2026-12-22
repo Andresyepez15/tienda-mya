@@ -770,7 +770,7 @@ section.sec.cats-first { padding: 18px 0 0; }
   .top__banner { overflow: hidden; }
   .top__banner img { width: 100%; height: auto; aspect-ratio: 2000 / 619; object-fit: fill; animation: none; }
   .topbar { display: none; } /* en celular no se muestra la barra superior */
-  .menu { display: none; } /* ni la fila del menú: el logo ya lleva al inicio */
+  .menu > .wrap { min-height: 44px; } /* celular: la fila con «Inicio» vuelve, dentro del encabezado que se oculta junto */
   .tb { grid-template-columns: 1fr 1.2px 1fr; }
   .tb__wa, .tb > .tb__sep:last-of-type { display: none; }
   .tb__item { gap: 8px; padding: 0 8px; }
