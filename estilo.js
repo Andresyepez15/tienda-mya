@@ -11,6 +11,8 @@
 .card { box-shadow: none !important; }
 .card:hover { box-shadow: var(--shadow) !important; }
 .card__pic, .results.list .card__pic { border: 0 !important; }
+/* proveedores sin flechas, como el carrusel de categorías: avanza solo y en celular se desliza */
+#marcas .logos__nav { display: none !important; }
 /* sin los botones bajo el precio (el PDF sigue en Documentos) ni el fondo del precio */
 #pdp .pdocs { display: none !important; }
 .pprice { background: none !important; padding: 0 !important; }

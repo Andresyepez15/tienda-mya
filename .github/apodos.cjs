@@ -21,7 +21,8 @@ if (fs.existsSync('ventana.js')) poner('src="ventana.js', /<script src="sinonimo
 
 // estilo de botones e iconos (estilo.js)
 if (fs.existsSync('estilo.js')) poner('src="estilo.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script src="estilo.js?v=3"></script>', 'la carga de scripts');
+  (m) => m + nl + '<script src="estilo.js?v=4"></script>', 'la carga de scripts');
+h = h.replace(/src="estilo\.js\?v=[123]"/, 'src="estilo.js?v=4"');
 
 // cambio de idioma (idiomas.js e idiomas/xx.js): justo después del buscador, para que amplíe también las búsquedas
 if (fs.existsSync('idiomas.js')) poner('src="idiomas.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
