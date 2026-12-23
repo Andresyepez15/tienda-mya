@@ -11,6 +11,9 @@
 .card { box-shadow: none !important; }
 .card:hover { box-shadow: var(--shadow) !important; }
 .card__pic, .results.list .card__pic { border: 0 !important; }
+/* sin los botones bajo el precio (el PDF sigue en Documentos) ni el fondo del precio */
+#pdp .pdocs { display: none !important; }
+.pprice { background: none !important; padding: 0 !important; }
 .btn, .btn--sm, .add, .vc__add, .iconbtn, .iconbtn.logos__arrow, .cart-btn__ic, .cart-btn__count, .add__n, .chip,
 .search, .search__cam, .promo .go, .toolbar select, .toolbar .btn, .viewsw button, .pager button, .fopt, .price-in input, .drawer__foot input,
 .vc__qty input, .vc__color, .vc__data, .mega__cats button, .toast button, .skip, .vc__op [data-vc-ver], .pvar button, .qty, .qty button, .qty input { border-radius: 2px !important; }
