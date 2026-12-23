@@ -1,0 +1,34 @@
+name: Conservar apodos del buscador
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: apodos
+
+jobs:
+  reparar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node .github/apodos.cjs
+      - name: Guardar y volver a publicar si hubo que reparar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- index.html && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Buscador: se reconectan los apodos que una subida habia quitado" index.html
+          git pull --rebase
+          git push
+          # los cambios hechos por Actions no publican solos en Pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

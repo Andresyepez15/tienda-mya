@@ -1,0 +1,30 @@
+// Vuelve a conectar el buscador con sinonimos.js si una subida desde otro computador lo quitó.
+// Se puede ejecutar las veces que sea: si ya está conectado, no cambia nada.
+const fs = require('fs');
+let h = fs.readFileSync('index.html', 'utf8');
+const nl = h.includes('\r\n') ? '\r\n' : '\n';
+const falla = (que) => { console.error('No pude reconectar los apodos: cambió ' + que + ' en index.html'); process.exit(1); };
+const poner = (ya, donde, nuevo, que) => {
+  if (h.includes(ya)) return;
+  if (!donde.test(h)) falla(que);
+  h = h.replace(donde, nuevo);
+};
+
+if (!fs.existsSync('sinonimos.js')) falla('sinonimos.js (ya no existe) y por eso no toco nada');
+
+poner('src="sinonimos.js', /<script src="variantes\.js[^"]*"><\/script>/,
+  (m) => m + nl + '<script src="sinonimos.js?v=1"></script>', 'la carga de scripts');
+
+poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/\)\.filter\(Boolean\);/,
+  () => "// t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno" + nl +
+    "  const tokens = (q) => { const t = norm(q).split(/\\s+/).filter(Boolean); t.ap = window.apodos ? window.apodos.plan(q) : null; return t; };",
+  'la función tokens');
+
+poner('ap.va(i)', /for \(const t of toks\) \{ if \(!i\._s\.includes\(t\)\) return -1; (s \+= [^\r\n]*?;) \}/,
+  (m, suma) => "for (const t of toks) { if (!i._s.includes(t)) { s = -1; break; } " + suma + " }" + nl +
+    "    const ap = toks.ap;" + nl +
+    "    if (ap && ap.va(i) && ap.resto.every((t) => i._s.includes(t))) s = Math.max(s, 2 * ap.frases + ap.resto.length);" + nl +
+    "    if (s < 0) return -1;",
+  'la función score');
+
+fs.writeFileSync('index.html', h);

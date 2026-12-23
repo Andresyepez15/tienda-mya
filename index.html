@@ -1408,6 +1408,7 @@ html.is-tienda #catalogo .sec__head { display: none; }
 
 <script src="textos.js?v=4"></script>
 <script src="variantes.js?v=3"></script>
+<script src="sinonimos.js?v=1"></script>
 <script>
 // Versión del sitio: se pide sin caché en cada carga para que data.js y fichas.js nunca queden viejos tras una actualización.
 window.__V='1797976842898';document.write('<script src="data.js?v=1797976842898"><\/script>');
@@ -1654,10 +1655,14 @@ const TIENDA = {
   const S = { q: '', cat: '', sub: '', brands: new Set(), min: '', max: '', sort: 'rel', page: 1, view: 'grid' };
   // sin la columna de filtros caben más productos: la página trae filas completas de 5 (o de 4 en pantallas medianas)
   const PER = () => (mobile() ? 12 : !document.documentElement.matches('.is-tienda.sin-filtros') ? 24 : matchMedia('(min-width: 1200px)').matches ? 30 : 32);
-  const tokens = (q) => norm(q).split(/\s+/).filter(Boolean);
+  // t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno
+  const tokens = (q) => { const t = norm(q).split(/\s+/).filter(Boolean); t.ap = window.apodos ? window.apodos.plan(q) : null; return t; };
   function score(i, toks) {
     let s = 0;
-    for (const t of toks) { if (!i._s.includes(t)) return -1; s += i._n.startsWith(t) ? 3 : i._n.includes(' ' + t) ? 2 : 1; }
+    for (const t of toks) { if (!i._s.includes(t)) { s = -1; break; } s += i._n.startsWith(t) ? 3 : i._n.includes(' ' + t) ? 2 : 1; }
+    const ap = toks.ap;
+    if (ap && ap.va(i) && ap.resto.every((t) => i._s.includes(t))) s = Math.max(s, 2 * ap.frases + ap.resto.length);
+    if (s < 0) return -1;
     return s + (i.f && !isRef(i) ? 0.5 : 0);
   }
   function filtered(ignore = '') {
