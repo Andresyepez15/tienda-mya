@@ -125,12 +125,17 @@ if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
 h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);");
 // aviso de cookies (cookies.js y cookies/): va en la cabecera, antes de que algo guarde datos
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
-  (m) => m + nl + '<script src="cookies.js?v=3"></script>', 'la cabecera');
+  (m) => m + nl + '<script src="cookies.js?v=4"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[1234]"/, 'src="idiomas.js?v=5"').replace(/src="cookies\.js\?v=[12]"/, 'src="cookies.js?v=3"');
+h = h.replace(/src="idiomas\.js\?v=[1234]"/, 'src="idiomas.js?v=5"').replace(/src="cookies\.js\?v=[123]"/, 'src="cookies.js?v=4"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
 h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
   .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
   .replace("const posKey = () => 'pos:' +", "const posKey = () => 'M&A-pos:' +");
+
+// la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
+if (fs.existsSync('assets/fuentes/letra.html')) h = h
+  .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\r?\n/g, '')
+  .replace(/<link\b[^>]*href="https:\/\/fonts\.googleapis\.com\/css2\?family=Plus\+Jakarta[^>]*>/, () => fs.readFileSync('assets/fuentes/letra.html', 'utf8').trim());
 
 fs.writeFileSync('index.html', h);
