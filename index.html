@@ -1406,7 +1406,7 @@ html.is-tienda #catalogo .sec__head { display: none; }
 
 <div class="toast" id="toast" role="status"><span id="toast-t"></span><button type="button" data-open-cart>Ver carrito</button></div>
 
-<script src="textos.js?v=4"></script>
+<script src="textos.js?v=5"></script>
 <script src="variantes.js?v=3"></script>
 <script src="sinonimos.js?v=5"></script>
 <script defer src="legal.js?v=1"></script>
@@ -1487,7 +1487,7 @@ const TIENDA = {
   const quoteText = () => {
     const name = ($('#q-name').value || '').trim();
     const lines = cartLines().map(({ i, q }) => `• ${q} ${i.u === 'm' ? 'm' : 'und'} — ${i.n} (Ref. ${i.id}) — ${money(i.p * q)}`);
-    return `Hola M&A Eléctricos, quiero cotizar estos materiales${name ? ' (' + name + ')' : ''}:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(cartSum())}`;
+    return `Hola M&A Eléctricos, quiero cotizar estos materiales${name ? ' (' + name + ')' : ''}:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(cartSum())}${$('#legal-ok')?.checked ? '\n\nAutorizo el tratamiento de mis datos según la política de datos publicada en la tienda.' : ''}`;
   };
   function markAdd(b) {
     const id = b.dataset.add, n = cart[id];

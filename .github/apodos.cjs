@@ -32,6 +32,16 @@ h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
 if (fs.existsSync('legal.js')) poner('src="legal.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
   (m) => m + nl + '<script defer src="legal.js?v=1"></script>', 'la carga de scripts');
 
+// los breakers no se anuncian para sistemas solares (muchos son solo para corriente alterna)
+if (fs.existsSync('textos.js')) {
+  const t = fs.readFileSync('textos.js', 'utf8');
+  const n = t.replace('comercios, edificios, industrias y sistemas solares.', 'comercios, edificios e industrias.');
+  if (n !== t) { fs.writeFileSync('textos.js', n); h = h.replace('textos.js?v=4"', 'textos.js?v=5"'); }
+}
+// la autorización de datos viaja en el mensaje de la cotización
+if (!h.includes('Autorizo el tratamiento de mis datos según la política')) h = h.replace('\\nTotal estimado: ${money(cartSum())}`;',
+  "\\nTotal estimado: ${money(cartSum())}${$('#legal-ok')?.checked ? '\\n\\nAutorizo el tratamiento de mis datos según la política de datos publicada en la tienda.' : ''}`;");
+
 poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/\)\.filter\(Boolean\);/,
   () => "// t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno" + nl +
     "  const tokens = (q) => { const t = norm(q).split(/\\s+/).filter(Boolean); t.ap = window.apodos ? window.apodos.plan(q) : null; return t; };",
