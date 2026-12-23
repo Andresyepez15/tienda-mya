@@ -1,5 +1,5 @@
 /* Estilo «A · Técnico»: botones de esquinas rectas, icono a la derecha e iconos de Tabler (licencia MIT).
-   Para volver al estilo anterior basta con quitar la línea que carga este archivo (y su paso en .github/apodos.cjs). */
+   Para volver al estilo anterior basta con quitar la línea que carga este archivo. */
 (function () {
   'use strict';
   const T = 'https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.0/icons/outline/';

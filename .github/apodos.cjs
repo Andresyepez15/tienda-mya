@@ -125,9 +125,9 @@ if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
 h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);");
 // aviso de cookies (cookies.js y cookies/): va en la cabecera, antes de que algo guarde datos
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
-  (m) => m + nl + '<script src="cookies.js?v=5"></script>', 'la cabecera');
+  (m) => m + nl + '<script src="cookies.js?v=6"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[12345]"/, 'src="idiomas.js?v=6"').replace(/src="cookies\.js\?v=[1234]"/, 'src="cookies.js?v=5"');
+h = h.replace(/src="idiomas\.js\?v=[12345]"/, 'src="idiomas.js?v=6"').replace(/src="cookies\.js\?v=[12345]"/, 'src="cookies.js?v=6"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
 h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
   .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
@@ -155,6 +155,14 @@ if (fs.existsSync('assets/fichas-fabricante/anexos.json') && fs.existsSync('fich
     h = h.replace(/window\.__V='\d+'/, `window.__V='${v}'`).replace(/data\.js\?v=\d+/, `data.js?v=${v}`);
     if (fs.existsSync('version.json')) fs.writeFileSync('version.json', `{"v":${v}}`);
   }
+}
+
+// la página no nombra al proveedor de alojamiento: si una subida trae de vuelta esas frases, se cambian
+for (const f of ['cookies.js', 'legal.html']) {
+  if (!fs.existsSync(f)) continue;
+  const antes = fs.readFileSync(f, 'utf8');
+  const despues = [["la página está alojada en GitHub Pages","la página está alojada en un proveedor de alojamiento web"],["la página está alojada en GitHub","la página está alojada en un proveedor de alojamiento web"],["<li>GitHub (alojamiento de la página) y jsDelivr","<li>El proveedor de alojamiento web y jsDelivr"],["the page is hosted on GitHub","the page is hosted by a web hosting provider"],["a página está hospedada no GitHub","a página está hospedada em um provedor de hospedagem web"],["la page est hébergée sur GitHub","la page est hébergée chez un hébergeur web"],["la pagina è ospitata su GitHub","la pagina è ospitata da un fornitore di hosting web"],["die Seite liegt bei GitHub","die Seite liegt bei einem Webhosting-Anbieter"],["网页托管在 GitHub","网页托管在网络托管服务商"]].reduce((s, [a, b]) => s.split(a).join(b), antes);
+  if (despues !== antes) fs.writeFileSync(f, despues);
 }
 
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
