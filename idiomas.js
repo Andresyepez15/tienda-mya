@@ -1,9 +1,10 @@
 /* Cambio de idioma de la tienda. El español es el original; los demás salen de idiomas/xx.js.
    Va en un archivo aparte para que siga funcionando si se sube otra versión de index.html.
-   Los nombres de productos, las marcas y las referencias no se traducen. El mensaje a la tienda sale en español. */
+   Los nombres de productos se traducen por términos (idiomas/motor.js); las marcas y las referencias no.
+   El mensaje a la tienda sale en español. */
 (function () {
   'use strict';
-  const VERSION_DATOS = 1;
+  const VERSION_DATOS = 2;
   // código: [nombre propio, nombre en español, etiqueta lang]
   const IDIOMAS = { es: ['Español', 'español', 'es'], en: ['English', 'inglés', 'en'], pt: ['Português', 'portugués', 'pt'], fr: ['Français', 'francés', 'fr'],
     it: ['Italiano', 'italiano', 'it'], de: ['Deutsch', 'alemán', 'de'], zh: ['中文', 'chino', 'zh-Hans'] };
@@ -29,7 +30,8 @@
     if (!esLegal) raiz.lang = IDIOMAS[L][2];
     raiz.classList.add('i18n-wait');
     setTimeout(() => raiz.classList.remove('i18n-wait'), 3000);
-    document.write('<style>html.i18n-wait body{visibility:hidden}</style><script src="idiomas/' + L + '.js?v=' + VERSION_DATOS + '"><\/script>');
+    document.write('<style>html.i18n-wait body{visibility:hidden}</style>' + [L, 'motor', 'nombres-' + L]
+      .map((n) => '<script src="idiomas/' + n + '.js?v=' + VERSION_DATOS + '"><\/script>').join(''));
   }
 
   /* ---------- buscador: palabras de otros idiomas → las del catálogo ---------- */
@@ -97,7 +99,19 @@
       }).join('');
       return { re: new RegExp('^' + re + '$'), marcas, tr, fijo };
     }).sort((a, b) => b.fijo - a.fijo);
+    traducirNombres();
     return true;
+  };
+  // nombres de productos: se muestran traducidos y el buscador los encuentra en los dos idiomas
+  const traducirNombres = () => {
+    const G = window.IDIOMA_NOMBRES, productos = (window.CATALOGO || []).filter(Boolean);
+    if (!G || !window.MotorNombres) return;
+    const nombre = window.MotorNombres(L, G, [...new Set(productos.map((i) => i.b).filter(Boolean))]);
+    productos.forEach((i) => {
+      const t = nombre(i.n);
+      dic.set(i.n.replace(/\s+/g, ' ').trim(), t);
+      if (i._s) i._s += ' ' + norm(t);
+    });
   };
   const traducir = (x) => {
     if (dic.has(x)) return dic.get(x);
@@ -126,6 +140,10 @@
     if (frases.length > 1) {
       const t = frases.map(traducir);
       if (t.every(Boolean)) return t.join(L === 'zh' ? '' : ' ');
+    }
+    if (x.includes(' | ')) {
+      const [primera, ...resto] = x.split(' | '), p = traducir(primera);
+      if (p) return [p, ...resto].join(' | ');
     }
     if (x.includes(' · ')) {
       const partes = x.split(' · '), t = partes.map(traducir);
