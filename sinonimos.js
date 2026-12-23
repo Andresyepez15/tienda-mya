@@ -210,9 +210,9 @@
   /* Devuelve null si la búsqueda está bien escrita y no trae apodos; si no, { frases, resto, va(articulo) } */
   function plan(q) {
     if (!lexico) armarLexico();
-    // apodo a medio escribir («rabo», «rabo de ra»): solo si ningún artículo contiene eso
+    // apodo a medio escribir («rabo», «rabo de ra»): solo si ninguna palabra del catálogo empieza así
     const dicho = palabras(q).join(' ');
-    if (dicho.length > 2 && !mapa.has(dicho) && !lexico.todo.includes(limpio(q).trim())) {
+    if (dicho.length > 2 && !mapa.has(dicho) && /^[a-z ]+$/.test(dicho) && !new RegExp('(^|[^a-z])' + dicho).test(lexico.todo)) {
       const reglas = [...mapa].filter(([clave]) => clave.startsWith(dicho)).flatMap(([, rs]) => rs);
       if (reglas.length) return { frases: 1, resto: [], va: (i) => { const s = reglasDe(i); return reglas.some((k) => s.has(k)); } };
     }
