@@ -1,0 +1,2 @@
+CookieConsent 3.3.1 (vanilla-cookieconsent), de Orest Bida. Licencia MIT (LICENSE.txt).
+Origen: https://registry.npmjs.org/vanilla-cookieconsent/-/vanilla-cookieconsent-3.3.1.tgz (integridad sha512 verificada).

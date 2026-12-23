@@ -2,6 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
+<script src="cookies.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centro legal | Eléctricos e Ingeniería M&amp;A S.A.S.</title>
 <meta name="description" content="Condiciones de compra, garantía, retracto, reversión del pago, PQR y política de datos de Eléctricos e Ingeniería M&amp;A S.A.S.">
@@ -75,6 +76,8 @@ footer a{color:#fff}
 .top img{width:140px}
 }
 @media print{.top,.idx,.acts,.up,form,#radicado,.res{display:none!important}.grid{display:block}.parte{background:none;color:#000;border-bottom:2px solid #000;padding-left:0}a{color:#000;text-decoration:none}}
+.cookies-boton{margin-top:8px;padding:10px 16px;border:1.5px solid var(--navy);border-radius:2px;background:#fff;color:var(--navy);font:600 14px inherit;cursor:pointer}
+.cookies-boton:hover{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -83,7 +86,7 @@ footer a{color:#fff}
 <section class="hero" id="inicio"><div class="wrap">
   <h1>Centro legal</h1>
   <p>Las reglas de compra, sus derechos como consumidor, la seguridad de los productos y el manejo de sus datos, en un solo lugar.</p>
-  <p class="ver"><b>Eléctricos e Ingeniería M&amp;A S.A.S.</b> · <span style="white-space:nowrap">NIT 901751650-8</span> · Versión 2.0, vigente desde el 23 de diciembre de 2026</p>
+  <p class="ver"><b>Eléctricos e Ingeniería M&amp;A S.A.S.</b> · <span style="white-space:nowrap">NIT 901751650-8</span> · Versión 2.1, vigente desde el 23 de diciembre de 2026</p>
   <div class="acts">
     <a class="bt" href="#pqr">Radicar una PQR, garantía o retracto</a>
     <button class="bt alt" type="button" onclick="print()">Imprimir o guardar en PDF</button>
@@ -123,7 +126,7 @@ footer a{color:#fff}
     <a href="#datos">15. Política de datos</a>
     <a href="#derechos-datos">16. Derechos sobre sus datos</a>
     <a href="#privacidad">17. Aviso de privacidad</a>
-    <a href="#almacenamiento">18. Navegador y cámara</a>
+    <a href="#almacenamiento">18. Cookies y navegador</a>
     <a href="#comunicaciones">19. Mensajes comerciales</a>
     <p>VI. Disposiciones finales</p>
     <a href="#finales">20. Responsabilidad y ley</a>
@@ -463,14 +466,32 @@ footer a{color:#fff}
 </section>
 
 <section class="sec" id="almacenamiento">
-<h2>18. Navegador, cámara y enlaces</h2>
+<span id="cookies"></span>
+<h2>18. Cookies, navegador, cámara y enlaces</h2>
+<p>Una cookie es un dato pequeño que una página guarda en su navegador; el «almacenamiento local» cumple la misma función. Esto es todo lo que guarda la tienda:</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Nombre</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th><th scope="col">¿Pide permiso?</th></tr></thead>
+<tbody>
+<tr><td>mya_cookies (cookie)</td><td>Guardar su elección sobre cookies, con la fecha y un identificador al azar</td><td>6 meses</td><td>No, es necesaria</td></tr>
+<tr><td>ilumelec-cotizacion</td><td>Su carrito</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
+<tr><td>mya-idioma</td><td>El idioma que usted eligió</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
+<tr><td>mya-opiniones</td><td>Las opiniones que usted escriba; se quedan en su equipo</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
+<tr><td>mya-azar, pos:…, ma-from-product</td><td>El orden de la Tienda y el punto donde iba</td><td>Hasta cerrar la pestaña</td><td>No, es necesaria</td></tr>
+<tr><td>mya-sin-filtros</td><td>Recordar si ocultó los filtros de la Tienda</td><td>Hasta que lo borre</td><td><b>Sí</b></td></tr>
+<tr><td>mya-banner</td><td>Recordar el último anuncio que vio, para mostrarle otro</td><td>Hasta que lo borre</td><td><b>Sí</b></td></tr>
+</tbody>
+</table></div>
 <ul>
-<li>La tienda <b>no usa cookies de publicidad ni de seguimiento</b>.</li>
-<li>Guarda en su navegador la lista del carrito, preferencias de pantalla y del buscador, y el punto donde iba navegando. Puede borrarlo desde la configuración del navegador.</li>
-<li>Si cambia el idioma de la tienda, su navegador guarda esa preferencia. La traducción está incluida en la tienda: no se envía lo que usted ve a un servicio de traducción.</li>
+<li>La tienda <b>no usa cookies de publicidad ni de seguimiento</b>, ni mide sus visitas. Si algún día se agregan esas herramientas, se le pedirá permiso antes de activarlas.</li>
+<li><b>Usted decide.</b> Al entrar puede aceptar todas, rechazar las opcionales o configurarlas. Rechazar no le impide comprar, y seguir navegando no cuenta como aceptación.</li>
+<li><b>Cambiar o retirar su permiso.</b> Use este botón o borre los datos desde la configuración de su navegador.<br><button type="button" class="cookies-boton" data-cookies>Preferencias de cookies</button></li>
+<li><b>Su elección se guarda solo en su equipo.</b> La tienda no la envía a un servidor.</li>
+<li><b>Servicios de otras empresas.</b> Para mostrar la tienda, su navegador pide la letra a Google Fonts y los iconos a jsDelivr, y la página está alojada en GitHub Pages. Esas empresas reciben su dirección IP y datos técnicos del navegador, y pueden tratarlos fuera de Colombia según sus propias políticas.</li>
+<li>Si cambia el idioma de la tienda, la traducción está incluida en la página: no se envía lo que usted ve a un servicio de traducción.</li>
 <li><b>Buscador por imagen:</b> la foto que tome o suba se analiza en su propio dispositivo; no la recibimos ni la guardamos. El permiso de cámara se puede retirar en el navegador.</li>
 <li>Los enlaces a fabricantes, WhatsApp u otros sitios se rigen por las políticas de cada uno.</li>
 </ul>
+<p class="base">Base: Ley 1581 de 2012, artículos 9 y 12; Decreto 1074 de 2015, artículo 2.2.2.25.2.4 (el silencio no cuenta como autorización).</p>
 <a class="up" href="#indice">↑ Volver al índice</a>
 </section>
 
@@ -498,7 +519,7 @@ footer a{color:#fff}
 <li>Rigen las leyes de la República de Colombia. No se imponen arbitrajes ni renuncias a acudir a las autoridades.</li>
 </ul>
 <p class="base">Base: Ley 1480 de 2011, artículos 4, 34, 42, 43 y 44.</p>
-<p style="font-size:13px;color:var(--muted)">Versiones: 2.0 (23 de diciembre de 2026), centro legal completo.</p>
+<p style="font-size:13px;color:var(--muted)">Versiones: 2.1 (23 de diciembre de 2026), aviso y política de cookies. 2.0 (23 de diciembre de 2026), centro legal completo.</p>
 <a class="up" href="#indice">↑ Volver al índice</a>
 </section>
 
@@ -557,5 +578,12 @@ footer a{color:#fff}
 })();
 </script>
 <script src="idiomas.js?v=3"></script>
+<script>
+// al llegar con un enlace a una sección, volver a ubicarla cuando la página ya creció (traducción, letra)
+addEventListener('load', () => {
+  const d = location.hash && document.getElementById(location.hash.slice(1));
+  if (d) setTimeout(() => d.scrollIntoView({ behavior: 'instant' }), 300);
+});
+</script>
 </body>
 </html>

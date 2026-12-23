@@ -35,8 +35,8 @@ h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
   .split('IVA según aplique').join('IVA incluido');
 if (fs.existsSync('legal.js')) {
   poner('src="legal.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
-    (m) => m + nl + '<script defer src="legal.js?v=2"></script>', 'la carga de scripts');
-  h = h.replace('src="legal.js?v=1"', 'src="legal.js?v=2"');
+    (m) => m + nl + '<script defer src="legal.js?v=3"></script>', 'la carga de scripts');
+  h = h.replace(/src="legal\.js\?v=[12]"/, 'src="legal.js?v=3"');
 }
 
 // sube el número que va detrás de "archivo?v=" para que el navegador no use la copia guardada
@@ -122,4 +122,8 @@ if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
 
 // la Tienda muestra más productos por página (60 en computador, 30 en celular)
 h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);");
+// aviso de cookies (cookies.js y cookies/): va en la cabecera, antes de que algo guarde datos
+if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
+  (m) => m + nl + '<script src="cookies.js?v=1"></script>', 'la cabecera');
+
 fs.writeFileSync('index.html', h);

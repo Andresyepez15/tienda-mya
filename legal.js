@@ -2,7 +2,7 @@
    de precios e imágenes. Va en un archivo aparte para que siga funcionando si se sube otra versión de index.html. */
 (function () {
   'use strict';
-  const VERSION = '2.0 del 23/12/2026';
+  const VERSION = '2.1 del 23/12/2026';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
   const a = (ancla, texto, nueva) => `<a href="legal.html#${ancla}"${nueva ? ' target="_blank" rel="noopener"' : ''}>${texto}</a>`;
