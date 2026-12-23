@@ -144,11 +144,32 @@
   };
 
   /* Devuelve null si la búsqueda no trae apodos; si no, { frases, resto, va(articulo) } */
+  // Errores de una letra en los apodos («rabo de rato»): solo se perdonan en palabras que no existen en el catálogo.
+  let conocidas = null;
+  const unaLetra = (a, b) => {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let x = 0;
+    while (x < a.length && a[x] === b[x]) x++;
+    return a.slice(x + 1) === b.slice(x + 1) || a.slice(x) === b.slice(x + 1) || a.slice(x + 1) === b.slice(x) ||
+      (a[x] === b[x + 1] && a[x + 1] === b[x] && a.slice(x + 2) === b.slice(x + 2));
+  };
+  const reglasPara = (trozo) => {
+    const exacta = mapa.get(trozo.join(' '));
+    if (exacta) return exacta;
+    conocidas = conocidas || new Set((window.CATALOGO || []).flatMap((i) => palabras([i.n, i.b, i.sc, i.c].join(' '))));
+    const parecidas = [];
+    for (const [clave, reglas] of mapa) {
+      const p = clave.split(' ');
+      if (p.length === trozo.length && trozo.every((w, k) => w === p[k] || (w.length > 3 && !/\d/.test(w) && !conocidas.has(w) && unaLetra(w, p[k])))) parecidas.push(...reglas);
+    }
+    return parecidas.length ? parecidas : undefined;
+  };
+
   function plan(q) {
     const w = palabras(q), frases = [], resto = [];
     for (let x = 0; x < w.length;) {
       let n = Math.min(largo, w.length - x), reglas;
-      for (; n > 0; n--) { reglas = mapa.get(w.slice(x, x + n).join(' ')); if (reglas) break; }
+      for (; n > 0; n--) { reglas = reglasPara(w.slice(x, x + n)); if (reglas) break; }
       if (reglas) { frases.push(reglas); x += n; } else { if (!VACIAS.has(w[x])) resto.push(w[x]); x++; }
     }
     if (!frases.length) return null;
