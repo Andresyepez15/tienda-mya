@@ -23,6 +23,15 @@ if (fs.existsSync('ventana.js')) poner('src="ventana.js', /<script src="sinonimo
 if (fs.existsSync('estilo.js')) poner('src="estilo.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
   (m) => m + nl + '<script src="estilo.js?v=1"></script>', 'la carga de scripts');
 
+// datos de la empresa, IVA y textos legales (legal.js, legal.html)
+h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
+  .replace("telefono: '',", "telefono: '301 870 4924',")
+  .replace("correo: '',", "correo: 'electricoseingenierias@hotmail.com',")
+  .replace("direccion: 'Barranquilla, Atlántico',", "direccion: 'Calle 5 #10-01, Guamal, Magdalena',")
+  .split('IVA según aplique').join('IVA incluido');
+if (fs.existsSync('legal.js')) poner('src="legal.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
+  (m) => m + nl + '<script defer src="legal.js?v=1"></script>', 'la carga de scripts');
+
 poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/\)\.filter\(Boolean\);/,
   () => "// t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno" + nl +
     "  const tokens = (q) => { const t = norm(q).split(/\\s+/).filter(Boolean); t.ap = window.apodos ? window.apodos.plan(q) : null; return t; };",
