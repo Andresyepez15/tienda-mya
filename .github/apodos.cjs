@@ -19,6 +19,10 @@ poner('src="sinonimos.js', /<script src="variantes\.js[^"]*"><\/script>/,
 if (fs.existsSync('ventana.js')) poner('src="ventana.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
   (m) => m + nl + '<script src="ventana.js?v=1"></script>', 'la carga de scripts');
 
+// estilo de botones e iconos (estilo.js)
+if (fs.existsSync('estilo.js')) poner('src="estilo.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
+  (m) => m + nl + '<script src="estilo.js?v=1"></script>', 'la carga de scripts');
+
 poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/\)\.filter\(Boolean\);/,
   () => "// t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno" + nl +
     "  const tokens = (q) => { const t = norm(q).split(/\\s+/).filter(Boolean); t.ap = window.apodos ? window.apodos.plan(q) : null; return t; };",
