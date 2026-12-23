@@ -165,6 +165,9 @@ for (const f of ['cookies.js', 'legal.html']) {
   if (despues !== antes) fs.writeFileSync(f, despues);
 }
 
+// en Tienda, «Proveedores estratégicos» y «Marca propia» miden lo mismo que en el inicio
+h = h.replace(/(html\.is-tienda h3\.propia__t \{) font-size: clamp\(26px, 3vw, 38px\) !important; font-weight: 700;/, '$1');
+
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
 if (fs.existsSync('assets/fuentes/letra.html')) h = h
   .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\r?\n/g, '')
