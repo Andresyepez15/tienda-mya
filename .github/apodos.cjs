@@ -101,4 +101,23 @@ h = h.replace('family=Libre+Franklin:wght@300..900&family=Source+Serif+4:opsz,wg
   // nombres de productos sin negrilla
   .replace('.card__name { font-size: 14.5px; font-weight: 600;', '.card__name { font-size: 14.5px; font-weight: 400;');
 
+// ficha técnica en PDF en el idioma elegido (idiomas.js); en español no cambia nada
+if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
+  [
+    ["const text = (s, x, yy, size, bold, color = '#18203a') => ops.push(", "const T = (s) => window.tx ? window.tx(String(s)) : s;\n    const text = (s, x, yy, size, bold, color = '#18203a') => ops.push(window.pdfImg && /[\\u2e80-\\u9fff\\uff00-\\uffef]/.test(s) ? window.pdfImg(String(s), x, yy, size, bold, rgb(color)) : "],
+    ["text('Materiales eléctricos · ' + ", "text(T('Materiales eléctricos') + ' · ' + "],
+    ["text('FICHA TÉCNICA', W - M - measure('FICHA TÉCNICA', 12, true),", "text(T('FICHA TÉCNICA'), W - M - measure(T('FICHA TÉCNICA'), 12, true),"],
+    ["const heading = (t) => { need(40);", "const heading = (t) => { t = T(t); need(40);"],
+    ["text('Imagen de referencia', M + 8", "text(T('Imagen de referencia'), M + 8"],
+    ["wrap(i.n, 16, true, tw)", "wrap(T(i.n), 16, true, tw)"],
+    ["[['Referencia', i.id], ['Categoría', i.sc], ['Se vende por', unitOf(i.u)]]) { text(k + ':',", "[['Referencia', i.id], ['Categoría', T(i.sc)], ['Se vende por', T(unitOf(i.u))]]) { text(T(k) + ':',"],
+    ["text('por ' + unitOf(i.u) + ' · precio de lista',", "text(T('por') + ' ' + T(unitOf(i.u)) + ' · ' + T('precio de lista'),"],
+    ["text('Información oficial del fabricante, recopilada por Eléctricos e Ingeniería M&A S.A.S. · ' + new Date().toLocaleDateString('es-CO'),", "text(T('Información oficial del fabricante, recopilada por Eléctricos e Ingeniería M&A S.A.S.') + ' · ' + new Date().toLocaleDateString(window.tx ? document.documentElement.lang : 'es-CO'),"],
+    ["text(`Página ${k + 1} de ${pages.length}`, W - M - measure(`Página ${k + 1} de ${pages.length}`, 8, false),", "text(T(`Página ${k + 1} de ${pages.length}`), W - M - measure(T(`Página ${k + 1} de ${pages.length}`), 8, false),"],
+    // en chino no hay espacios: la línea puede partir en cualquier carácter
+    ["for (const word of String(s).split(/\\s+/)) {\n      const t = line ? line + ' ' + word : word;", "for (const [, sep, word] of String(s).matchAll(/(\\s*)([\\u2e80-\\u9fff\\uff00-\\uffef]|[^\\s\\u2e80-\\u9fff\\uff00-\\uffef]+)/g)) {\n      const t = line ? line + (sep ? ' ' : '') + word : word;"],
+  ].forEach(([a, b]) => { h = h.split(a.split('\n').join(nl)).join(b.split('\n').join(nl)); });
+  h = h.replace(/\/certific\/i/g, '/certific|zertifi|认证/i');
+}
+
 fs.writeFileSync('index.html', h);

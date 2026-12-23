@@ -1897,7 +1897,7 @@ const TIENDA = {
     if (!vc.open) { if (typeof vc.showModal === 'function') vc.showModal(); else vc.setAttribute('open', ''); $('#toast').classList.remove('show'); }
     // datos clave de la ficha (se cargan la primera vez que se abre una ventana)
     loadFichas().then((F) => { const f = F[id], box = $('#vc-datos'); if (vcId !== id || !f || !box) return;
-      const filas = (f.g || []).filter(g => !/certific/i.test(g[0])).flatMap(g => g[1]).filter(r => !/^(producto|color|marcaci)/i.test(r[0]) && String(r[1]).length < 28).slice(0, 4);
+      const filas = (f.g || []).filter(g => !/certific|zertifi|认证/i.test(g[0])).flatMap(g => g[1]).filter(r => !/^(producto|color|marcaci)/i.test(r[0]) && String(r[1]).length < 28).slice(0, 4);
       if (filas.length) box.innerHTML = `<a class="vc__data" href="${productUrl(id)}" data-view="${esc(id)}"><span>${filas.map(r => `<span>${esc(r[0])}:</span> <b>${esc(r[1])}</b>`).join(' ')}</span>›</a>`; });
   }
   const closeVc = () => { if (vc.open) vc.close(); };
@@ -1995,8 +1995,8 @@ const TIENDA = {
   const measure = (() => { const cx = document.createElement('canvas').getContext('2d'); return (s, size, bold) => { cx.font = `${bold ? 'bold ' : ''}${size}px Helvetica, Arial, sans-serif`; return cx.measureText(s).width; }; })();
   function wrap(s, size, bold, w) {
     const out = []; let line = '';
-    for (const word of String(s).split(/\s+/)) {
-      const t = line ? line + ' ' + word : word;
+    for (const [, sep, word] of String(s).matchAll(/(\s*)([\u2e80-\u9fff\uff00-\uffef]|[^\s\u2e80-\u9fff\uff00-\uffef]+)/g)) {
+      const t = line ? line + (sep ? ' ' : '') + word : word;
       if (measure(t, size, bold) > w && line) { out.push(line); line = word; } else line = t;
     }
     if (line) out.push(line);
@@ -2014,34 +2014,35 @@ const TIENDA = {
   async function fichaPdf(i, F) {
     const W = 595, H = 842, M = 40, pages = []; let ops, y;
     const rgb = (h) => [1, 3, 5].map(k => (parseInt(h.slice(k, k + 2), 16) / 255).toFixed(3)).join(' ');
-    const text = (s, x, yy, size, bold, color = '#18203a') => ops.push(`BT ${rgb(color)} rg /${bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${pdfTxt(s)}) Tj ET`);
+    const T = (s) => window.tx ? window.tx(String(s)) : s;
+    const text = (s, x, yy, size, bold, color = '#18203a') => ops.push(window.pdfImg && /[\u2e80-\u9fff\uff00-\uffef]/.test(s) ? window.pdfImg(String(s), x, yy, size, bold, rgb(color)) : `BT ${rgb(color)} rg /${bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${pdfTxt(s)}) Tj ET`);
     const rect = (x, yy, w, h, color) => ops.push(`${rgb(color)} rg ${x} ${yy.toFixed(1)} ${w} ${h.toFixed(1)} re f`);
     const line = (x1, y1, x2, y2, color = '#e2e6ee') => ops.push(`${rgb(color)} RG 0.8 w ${x1} ${y1.toFixed(1)} m ${x2} ${y2.toFixed(1)} l S`);
     const newPage = () => {
       ops = []; pages.push(ops);
       rect(0, H - 64, W, 64, '#1f2b4d'); rect(0, H - 68, W, 4, '#f7941d');
       text('ELÉCTRICOS E INGENIERÍA M&A S.A.S.', M, H - 38, 16, true, '#ffffff');
-      text('Materiales eléctricos · ' + (TIENDA.direccion || 'Barranquilla'), M, H - 54, 9, false, '#c9d0e2');
-      text('FICHA TÉCNICA', W - M - measure('FICHA TÉCNICA', 12, true), H - 38, 12, true, '#f7941d');
+      text(T('Materiales eléctricos') + ' · ' + (TIENDA.direccion || 'Barranquilla'), M, H - 54, 9, false, '#c9d0e2');
+      text(T('FICHA TÉCNICA'), W - M - measure(T('FICHA TÉCNICA'), 12, true), H - 38, 12, true, '#f7941d');
       text('Ref. ' + i.id, W - M - measure('Ref. ' + i.id, 9, false), H - 54, 9, false, '#c9d0e2');
       y = H - 96;
     };
     const need = (h) => { if (y - h < 96) newPage(); };
-    const heading = (t) => { need(40); y -= 8; text(t, M, y, 13, true, '#1f2b4d'); y -= 8; line(M, y, W - M, y, '#f7941d'); y -= 6; };
+    const heading = (t) => { t = T(t); need(40); y -= 8; text(t, M, y, 13, true, '#1f2b4d'); y -= 8; line(M, y, W - M, y, '#f7941d'); y -= 6; };
     const para = (t, size = 9.5, color = '#18203a', indent = 0) => { for (const l of wrap(t, size, false, W - 2 * M - indent)) { need(14); y -= 13; text(l, M + indent, y, size, false, color); } };
     newPage();
     const jpg = await jpegOf(i);
     const top = y, box = 190;
     rect(M, top - box, box, box, '#ffffff'); ops.push(`${rgb('#e2e6ee')} RG 0.8 w ${M} ${top - box} ${box} ${box} re S`);
     if (jpg) ops.push(`q ${box - 16} 0 0 ${box - 16} ${M + 8} ${top - box + 8} cm /Im1 Do Q`);
-    if (jpg && isRef(i)) text('Imagen de referencia', M + 8, top - box + 4, 7, false, '#5d667d');
+    if (jpg && isRef(i)) text(T('Imagen de referencia'), M + 8, top - box + 4, 7, false, '#5d667d');
     let x = M + box + 22; y = top - 12; const tw = W - M - x;
     if (i.b) { text(i.b.toUpperCase(), x, y, 10, true, '#9a5400'); y -= 20; }
-    for (const l of wrap(i.n, 16, true, tw).slice(0, 4)) { text(l, x, y, 16, true, '#1f2b4d'); y -= 20; }
+    for (const l of wrap(T(i.n), 16, true, tw).slice(0, 4)) { text(l, x, y, 16, true, '#1f2b4d'); y -= 20; }
     y -= 4;
-    for (const [k, v] of [['Referencia', i.id], ['Categoría', i.sc], ['Se vende por', unitOf(i.u)]]) { text(k + ':', x, y, 9.5, false, '#5d667d'); text(v, x + 78, y, 9.5, true); y -= 15; }
+    for (const [k, v] of [['Referencia', i.id], ['Categoría', T(i.sc)], ['Se vende por', T(unitOf(i.u))]]) { text(T(k) + ':', x, y, 9.5, false, '#5d667d'); text(v, x + 78, y, 9.5, true); y -= 15; }
     y -= 6; rect(x, y - 30, tw, 38, '#fff3e4');
-    text(money(i.p), x + 12, y - 16, 18, true, '#141c33'); text('por ' + unitOf(i.u) + ' · precio de lista', x + 14 + measure(money(i.p), 18, true), y - 15, 9, false, '#9a5400');
+    text(money(i.p), x + 12, y - 16, 18, true, '#141c33'); text(T('por') + ' ' + T(unitOf(i.u)) + ' · ' + T('precio de lista'), x + 14 + measure(money(i.p), 18, true), y - 15, 9, false, '#9a5400');
     y = Math.min(y - 48, top - box - 20);
     if (F.intro) { heading('Descripción'); para(F.intro); y -= 6; }
     for (const [g, rows] of F.g) {
@@ -2065,7 +2066,7 @@ const TIENDA = {
     if (F.nota) { y -= 6; para(F.nota, 8.5, '#5d667d'); }
     heading('Fuente de la información');
     for (const [n, u] of F.f) para(n + (u ? ' — ' + u : ''), 8.5, '#5d667d');
-    pages.forEach((p, k) => { ops = p; line(M, 62, W - M, 62); text('Información oficial del fabricante, recopilada por Eléctricos e Ingeniería M&A S.A.S. · ' + new Date().toLocaleDateString('es-CO'), M, 46, 8, false, '#5d667d'); text(`Página ${k + 1} de ${pages.length}`, W - M - measure(`Página ${k + 1} de ${pages.length}`, 8, false), 46, 8, false, '#5d667d'); });
+    pages.forEach((p, k) => { ops = p; line(M, 62, W - M, 62); text(T('Información oficial del fabricante, recopilada por Eléctricos e Ingeniería M&A S.A.S.') + ' · ' + new Date().toLocaleDateString(window.tx ? document.documentElement.lang : 'es-CO'), M, 46, 8, false, '#5d667d'); text(T(`Página ${k + 1} de ${pages.length}`), W - M - measure(T(`Página ${k + 1} de ${pages.length}`), 8, false), 46, 8, false, '#5d667d'); });
     const objs = ['<< /Type /Catalog /Pages 2 0 R >>', null,
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
@@ -2272,7 +2273,7 @@ const TIENDA = {
           ${i.f ? `<li><b>Foto de referencia.</b> La fotografía es ilustrativa y puede no ser idéntica al producto entregado: puede diferir en color, diseño, empaque, medida, acabado o marca${isRef(i) ? ' y corresponde al tipo de producto, no necesariamente al artículo exacto' : ', y proviene de la información publicada por el fabricante'}.</li>` : ''}
           <li><b>Contenido.</b> Solo se incluye lo indicado en el nombre y la descripción. Los accesorios, cables, empaques, herrajes o complementos que aparezcan en la foto y no estén descritos no se incluyen.</li>
           <li><b>Datos técnicos.</b> ${F && F.x ? 'Se toman de la referencia comercial del artículo y de la información publicada por el fabricante.' : 'Las características pueden variar entre lotes del fabricante.'} Valide la referencia y las características antes de comprar; si necesita un dato adicional, pregúntenos al cotizar.</li>
-          ${groups.some(([g]) => /certific/i.test(g)) ? '<li><b>Certificaciones.</b> Corresponden a la línea del fabricante y su vigencia debe confirmarse en el certificado; solicítelo al cotizar.</li>' : ''}
+          ${groups.some(([g]) => /certific|zertifi|认证/i.test(g)) ? '<li><b>Certificaciones.</b> Corresponden a la línea del fabricante y su vigencia debe confirmarse en el certificado; solicítelo al cotizar.</li>' : ''}
           ${i.b ? `<li><b>Marca.</b> ${esc(i.b)} y su logotipo son marcas de su titular. Su mención identifica el producto que se comercializa y no implica vínculo, patrocinio ni representación oficial.</li>` : ''}
           <li><b>Precio.</b> Precio de lista en pesos colombianos, sujeto a confirmación al cotizar y a disponibilidad.</li>
           <li><b>Imágenes y contenido.</b> Si es titular de una imagen o dato y desea que se retire o corrija, escríbanos por WhatsApp y lo atenderemos de inmediato.</li>

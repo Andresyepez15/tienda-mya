@@ -4,7 +4,7 @@
    El mensaje a la tienda sale en español. */
 (function () {
   'use strict';
-  const VERSION_DATOS = 2;
+  const VERSION_DATOS = 3;
   // código: [nombre propio, nombre en español, etiqueta lang]
   const IDIOMAS = { es: ['Español', 'español', 'es'], en: ['English', 'inglés', 'en'], pt: ['Português', 'portugués', 'pt'], fr: ['Français', 'francés', 'fr'],
     it: ['Italiano', 'italiano', 'it'], de: ['Deutsch', 'alemán', 'de'], zh: ['中文', 'chino', 'zh-Hans'] };
@@ -30,9 +30,44 @@
     if (!esLegal) raiz.lang = IDIOMAS[L][2];
     raiz.classList.add('i18n-wait');
     setTimeout(() => raiz.classList.remove('i18n-wait'), 3000);
-    document.write('<style>html.i18n-wait body{visibility:hidden}</style>' + [L, 'motor', 'nombres-' + L]
+    document.write('<style>html.i18n-wait body{visibility:hidden}</style>' + [L, 'motor', 'nombres-' + L, 'fichas-' + L]
       .map((n) => '<script src="idiomas/' + n + '.js?v=' + VERSION_DATOS + '"><\/script>').join(''));
   }
+
+  /* ---------- fichas técnicas: solo se carga el idioma elegido y llegan ya traducidas a la página ---------- */
+  if (L !== 'es') {
+    let fichas;
+    Object.defineProperty(window, 'FICHAS', { configurable: true, enumerable: true, get: () => fichas, set: (v) => {
+      try { fichas = traducirFichas(v); } catch (e) { fichas = v; console.error(e); }
+    } });
+  }
+  const traducirFichas = (todas) => {
+    if (!dic && !armarDiccionario()) return todas;
+    const T = window.IDIOMA_FICHAS;
+    if (!T || !window.MotorFichas) return todas;
+    const productos = new Map((window.CATALOGO || []).filter(Boolean).map((i) => [String(i.id), i]));
+    const M = window.MotorFichas([...new Set([...productos.values()].map((i) => i.b).filter(Boolean))]);
+    const hecha = {};
+    Object.keys(todas).forEach((id) => {
+      const nombre = (productos.get(id) || {}).n;
+      const traducido = nombre ? dic.get(nombre.replace(/\s+/g, ' ').trim()) || nombre : '';
+      const frase = (s) => {
+        const directa = dic.get(s);
+        if (directa) return directa;
+        const k = M.clave(s, nombre);
+        return T[k.s] ? M.llenar(T[k.s], k, traducido) : s;
+      };
+      const t = (v) => Array.isArray(v) ? v.map(t) : typeof v !== 'string' ? v : M.partir(v).map(frase).join(L === 'zh' ? '' : ' ');
+      const F = Object.assign({}, todas[id]);
+      ['intro', 'usos', 'instal', 'empaque', 'nota'].forEach((k) => { if (F[k]) F[k] = t(F[k]); });
+      // las etiquetas que la tienda usa para filtrar se dejan como están
+      const fija = /^(Referencia|Marca|Tipo de producto|Unidad de venta)$/;
+      if (F.g) F.g = F.g.map(([g, filas]) => [t(g), filas.map(([a, b]) => fija.test(a) ? [a, b] : [t(a), t(b)])]);
+      if (F.doc) F.doc = F.doc.map(([nom, url]) => [t(nom), url]);
+      hecha[id] = F;
+    });
+    return hecha;
+  };
 
   /* ---------- buscador: palabras de otros idiomas → las del catálogo ---------- */
   const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -86,6 +121,7 @@
   const memo = new Map();
   const armarDiccionario = () => {
     const D = window.IDIOMA_DATOS;
+    if (dic) return true;
     if (!D) return false;
     dic = new Map(Object.entries(D.d));
     plantillas = D.t.map(([es, tr]) => {
@@ -100,6 +136,8 @@
       return { re: new RegExp('^' + re + '$'), marcas, tr, fijo };
     }).sort((a, b) => b.fijo - a.fijo);
     traducirNombres();
+    window.tx = (s) => traducir(String(s).replace(/\s+/g, ' ').trim()) || s;
+    if (L === 'zh') window.pdfImg = pdfImagen;
     return true;
   };
   // nombres de productos: se muestran traducidos y el buscador los encuentra en los dos idiomas
@@ -150,6 +188,23 @@
       if (t.some(Boolean)) return partes.map((s, n) => t[n] || s).join(' · ');
     }
     return null;
+  };
+
+  const pdfImagen = (s, x, y, tam, negrilla, color) => {
+    const escala = 4, c = document.createElement('canvas'), g = c.getContext('2d');
+    const letra = (negrilla ? 'bold ' : '') + tam * escala + 'px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif';
+    g.font = letra;
+    const w = Math.ceil(g.measureText(s).width) || 1, h = Math.ceil(tam * escala * 1.35);
+    c.width = w; c.height = h; g.font = letra; g.textBaseline = 'alphabetic'; g.fillText(s, 0, tam * escala);
+    const a = g.getImageData(0, 0, w, h).data, ancho = Math.ceil(w / 8);
+    let hex = '';
+    for (let f = 0; f < h; f++) for (let b = 0; b < ancho; b++) {
+      let byte = 0;
+      for (let k = 0; k < 8; k++) if (b * 8 + k < w && a[(f * w + b * 8 + k) * 4 + 3] > 110) byte |= 128 >> k;
+      hex += (byte < 16 ? '0' : '') + byte.toString(16);
+    }
+    return 'q ' + color + ' rg ' + (w / escala).toFixed(2) + ' 0 0 ' + (h / escala).toFixed(2) + ' ' + x.toFixed(1) + ' ' + (y - (h / escala - tam)).toFixed(2) +
+      ' cm BI /IM true /W ' + w + ' /H ' + h + ' /BPC 1 /D [1 0] /F /AHx ID\n' + hex + '>\nEI Q';
   };
 
   const ATRIBUTOS = ['placeholder', 'aria-label', 'title', 'alt'];

@@ -64,4 +64,27 @@
       return r.charAt(0).toUpperCase() + r.slice(1);
     };
   };
+
+  /* Fichas técnicas: se traducen frase por frase. En cada frase el nombre del producto, la marca y las
+     cifras se reemplazan por huecos, así una misma traducción sirve para muchos productos.
+     Una frase que no esté (producto o ficha nueva) se queda en español. */
+  raiz.MotorFichas = (marcas) => {
+    const reMarca = new RegExp('(?<![\\p{L}\\d])(' + marcas.slice().sort((a, b) => b.length - a.length)
+      .map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\d])', 'gu');
+    const partir = (t) => String(t).split(/(?<=[.!?:;])\s+/);
+    const clave = (frase, nombre) => {
+      const marca = [], cifra = [];
+      let s = frase.replace(/#/g, '№');
+      if (nombre) s = s.split(nombre).join('{N}');
+      s = s.replace(reMarca, (m) => { marca.push(m); return '{B}'; })
+        .replace(/\d+([.,]\d+)*/g, (m) => { cifra.push(m); return '#'; }).trim();
+      return { s, marca, cifra };
+    };
+    // {N} nombre, {B} marcas y # cifras en su orden; {#2} pide la segunda cifra cuando el idioma cambia el orden
+    const llenar = (tr, k, nombreTraducido) => {
+      let m = 0, c = 0;
+      return tr.replace(/\{N\}|\{B\}|\{#(\d)\}|#/g, (h, n) => h === '{N}' ? nombreTraducido : h === '{B}' ? k.marca[m++] : n ? k.cifra[n - 1] : k.cifra[c++]).replace(/№/g, '#');
+    };
+    return { partir, clave, llenar };
+  };
 })(typeof window !== 'undefined' ? window : module.exports);
