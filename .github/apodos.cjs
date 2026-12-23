@@ -26,7 +26,7 @@ h = h.replace(/src="estilo\.js\?v=[123]"/, 'src="estilo.js?v=4"');
 
 // cambio de idioma (idiomas.js e idiomas/xx.js): justo después del buscador, para que amplíe también las búsquedas
 if (fs.existsSync('idiomas.js')) poner('src="idiomas.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script src="idiomas.js?v=5"></script>', 'la carga de scripts');
+  (m) => m + nl + '<script src="idiomas.js?v=6"></script>', 'la carga de scripts');
 
 // datos de la empresa, IVA y textos legales (legal.js, legal.html)
 h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
@@ -127,11 +127,35 @@ h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "c
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
   (m) => m + nl + '<script src="cookies.js?v=4"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[1234]"/, 'src="idiomas.js?v=5"').replace(/src="cookies\.js\?v=[123]"/, 'src="cookies.js?v=4"');
+h = h.replace(/src="idiomas\.js\?v=[12345]"/, 'src="idiomas.js?v=6"').replace(/src="cookies\.js\?v=[123]"/, 'src="cookies.js?v=4"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
 h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
   .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
   .replace("const posKey = () => 'pos:' +", "const posKey = () => 'M&A-pos:' +");
+
+// documentos del fabricante anexados (assets/fichas-fabricante/anexos.json): si una subida los quita, vuelven
+if (fs.existsSync('assets/fichas-fabricante/anexos.json') && fs.existsSync('fichas.js')) {
+  const anexos = JSON.parse(fs.readFileSync('assets/fichas-fabricante/anexos.json', 'utf8'));
+  const t = fs.readFileSync('fichas.js', 'utf8');
+  const a = t.indexOf('{', t.indexOf('window.FICHAS')), b = t.lastIndexOf('}') + 1;
+  const F = JSON.parse(t.slice(a, b));
+  let cambios = 0;
+  for (const [id, docs] of Object.entries(anexos)) {
+    const f = F[id];
+    if (!f) continue;
+    const faltan = docs.filter(([, url]) => !(f.doc || []).some((d) => d[1] === url));
+    if (!faltan.length) continue;
+    f.doc = faltan.concat(f.doc || []);
+    delete f.x;
+    cambios++;
+  }
+  if (cambios) {
+    fs.writeFileSync('fichas.js', t.slice(0, a) + JSON.stringify(F) + t.slice(b));
+    const v = String(Date.now());
+    h = h.replace(/window\.__V='\d+'/, `window.__V='${v}'`).replace(/data\.js\?v=\d+/, `data.js?v=${v}`);
+    if (fs.existsSync('version.json')) fs.writeFileSync('version.json', `{"v":${v}}`);
+  }
+}
 
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
 if (fs.existsSync('assets/fuentes/letra.html')) h = h

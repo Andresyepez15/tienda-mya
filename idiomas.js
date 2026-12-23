@@ -4,7 +4,7 @@
    El mensaje a la tienda sale en español. */
 (function () {
   'use strict';
-  const VERSION_DATOS = 7;
+  const VERSION_DATOS = 8;
   // código: [nombre propio, nombre en español, etiqueta lang]
   const IDIOMAS = { es: ['Español', 'español', 'es'], en: ['English', 'inglés', 'en'], pt: ['Português', 'portugués', 'pt'], fr: ['Français', 'francés', 'fr'],
     it: ['Italiano', 'italiano', 'it'], de: ['Deutsch', 'alemán', 'de'], zh: ['中文', 'chino', 'zh-Hans'] };
