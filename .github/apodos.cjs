@@ -13,7 +13,7 @@ const poner = (ya, donde, nuevo, que) => {
 if (!fs.existsSync('sinonimos.js')) falla('sinonimos.js (ya no existe) y por eso no toco nada');
 
 poner('src="sinonimos.js', /<script src="variantes\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script src="sinonimos.js?v=2"></script>', 'la carga de scripts');
+  (m) => m + nl + '<script src="sinonimos.js?v=3"></script>', 'la carga de scripts');
 
 poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/\)\.filter\(Boolean\);/,
   () => "// t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno" + nl +

@@ -144,36 +144,106 @@
   };
 
   /* Devuelve null si la búsqueda no trae apodos; si no, { frases, resto, va(articulo) } */
-  // Errores de una letra en los apodos («rabo de rato»): solo se perdonan en palabras que no existen en el catálogo.
-  let conocidas = null;
-  const unaLetra = (a, b) => {
-    if (Math.abs(a.length - b.length) > 1) return false;
-    let x = 0;
-    while (x < a.length && a[x] === b[x]) x++;
-    return a.slice(x + 1) === b.slice(x + 1) || a.slice(x) === b.slice(x + 1) || a.slice(x + 1) === b.slice(x) ||
-      (a[x] === b[x + 1] && a[x + 1] === b[x] && a.slice(x + 2) === b.slice(x + 2));
-  };
-  const reglasPara = (trozo) => {
-    const exacta = mapa.get(trozo.join(' '));
-    if (exacta) return exacta;
-    conocidas = conocidas || new Set((window.CATALOGO || []).flatMap((i) => palabras([i.n, i.b, i.sc, i.c].join(' '))));
-    const parecidas = [];
-    for (const [clave, reglas] of mapa) {
-      const p = clave.split(' ');
-      if (p.length === trozo.length && trozo.every((w, k) => w === p[k] || (w.length > 3 && !/\d/.test(w) && !conocidas.has(w) && unaLetra(w, p[k])))) parecidas.push(...reglas);
+  /* ---------- errores de ortografía ----------
+     Solo se corrige una palabra que no aparece en ningún artículo ni apodo, así que una búsqueda bien escrita no cambia. */
+
+  // «como suena»: iguala b/v, s/c/z, g/j, ll/y, k/q/c, la h muda y las letras repetidas
+  const sonido = (w) => w.replace(/ch/g, '#').replace(/h/g, '').replace(/ll/g, 'y').replace(/qu(?=[ei])/g, 'k').replace(/gu(?=[ei])/g, 'G')
+    .replace(/g(?=[ei])/g, 'j').replace(/c(?=[ei])/g, 's').replace(/[cq]/g, 'k').replace(/[zx]/g, 's').replace(/v/g, 'b').replace(/w/g, 'u').replace(/y$/, 'i')
+    .toLowerCase().replace(/(.)\1+/g, '$1');
+
+  // letras cambiadas, sobrantes, faltantes o invertidas entre dos palabras
+  const distancia = (a, b) => {
+    let p2 = [], p1 = Array.from({ length: b.length + 1 }, (_, k) => k);
+    for (let x = 1; x <= a.length; x++) {
+      const f = [x];
+      for (let y = 1; y <= b.length; y++) {
+        let d = Math.min(p1[y] + 1, f[y - 1] + 1, p1[y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1));
+        if (x > 1 && y > 1 && a[x - 1] === b[y - 2] && a[x - 2] === b[y - 1]) d = Math.min(d, p2[y - 2] + 1);
+        f.push(d);
+      }
+      p2 = p1; p1 = f;
     }
-    return parecidas.length ? parecidas : undefined;
+    return p1[b.length];
   };
 
-  function plan(q) {
-    const w = palabras(q), frases = [], resto = [];
-    for (let x = 0; x < w.length;) {
-      let n = Math.min(largo, w.length - x), reglas;
-      for (; n > 0; n--) { reglas = reglasPara(w.slice(x, x + n)); if (reglas) break; }
-      if (reglas) { frases.push(reglas); x += n; } else { if (!VACIAS.has(w[x])) resto.push(w[x]); x++; }
+  const texto = new WeakMap();
+  const textoDe = (i) => { let t = texto.get(i); if (t === undefined) { t = limpio([i.n, i.b, i.id, i.sc, i.c].join(' ')); texto.set(i, t); } return t; };
+  let lexico = null;   // se arma en la primera búsqueda, cuando el catálogo ya está cargado
+  const armarLexico = () => {
+    const todo = (window.CATALOGO || []).map(textoDe).join(' | ');
+    const veces = new Map();
+    const sumar = (w) => { if (w.length > 2 && !/\d/.test(w)) veces.set(w, (veces.get(w) || 0) + 1); };
+    todo.split(/[^a-z]+/).forEach(sumar);
+    [...mapa.keys()].forEach((c) => c.split(' ').forEach(sumar));
+    lexico = { todo, veces, lista: [...veces].map(([w, n]) => ({ w, n, s: sonido(w) })), memo: new Map() };
+  };
+
+  // palabras que el cliente pudo querer escribir
+  const opciones = (w) => {
+    if (w.length < 3 || /\d/.test(w) || VACIAS.has(w) || lexico.veces.has(w)) return [w];
+    const r = raiz(w);
+    if (lexico.todo.includes(w)) return r === w ? [w] : [w, r];
+    if (r !== w && (lexico.veces.has(r) || lexico.todo.includes(r))) return [r];
+    let o = lexico.memo.get(w);
+    if (o) return o;
+    const s = sonido(r), tope = s.length < 4 ? 0 : s.length < 7 ? 1 : 2;
+    let mejor = Infinity, halladas = [];
+    for (const c of lexico.lista) {
+      if (Math.abs(c.s.length - s.length) > tope) continue;
+      const d = distancia(s, c.s);
+      if (d > tope) continue;
+      // a igual distancia se prefiere la que empieza igual
+      const nota = d * 10 + (c.s[0] === s[0] ? 0 : 1);
+      if (nota < mejor) { mejor = nota; halladas = [c]; } else if (nota === mejor) halladas.push(c);
     }
-    if (!frases.length) return null;
-    return { frases: frases.length, resto, va: (i) => { const s = reglasDe(i); return frases.every((f) => f.some((k) => s.has(k))); } };
+    o = halladas.sort((a, b) => b.n - a.n).slice(0, 8).map((c) => c.w);
+    if (!o.length) {
+      // dos palabras pegadas: «cintaaislante»
+      for (let k = 3; k <= w.length - 3; k++) if (lexico.veces.has(w.slice(0, k)) && lexico.veces.has(w.slice(k))) { o = [w.slice(0, k) + ' ' + w.slice(k)]; break; }
+    }
+    if (!o.length) o = [w];
+    lexico.memo.set(w, o);
+    return o;
+  };
+
+  /* Devuelve null si la búsqueda está bien escrita y no trae apodos; si no, { frases, resto, va(articulo) } */
+  function plan(q) {
+    if (!lexico) armarLexico();
+    let w = limpio(q).split(/[^a-z0-9\/.#"-]+/).filter(Boolean);
+    // una palabra partida en dos: «porta lampara»
+    for (let x = 0; x + 1 < w.length; x++) {
+      const junta = w[x] + w[x + 1];
+      if (!VACIAS.has(w[x]) && lexico.veces.has(junta) && (!lexico.veces.has(w[x]) || !lexico.veces.has(w[x + 1]))) w.splice(x, 2, junta);
+    }
+    let cambio = false;
+    const ops = [];
+    w.forEach((p) => {
+      const o = opciones(p);
+      if (o.length === 1 && o[0].includes(' ')) { cambio = true; o[0].split(' ').forEach((t) => ops.push([t])); return; }
+      if (o.length !== 1 || o[0] !== p) cambio = true;
+      ops.push(o);
+    });
+    const unidades = [];
+    let apodo = false;
+    for (let x = 0; x < ops.length;) {
+      let n = Math.min(largo, ops.length - x), reglas = [];
+      for (; n > 0; n--) {
+        for (const [clave, rs] of mapa) {
+          const p = clave.split(' ');
+          // en apodos de varias palabras se perdona una letra aunque el error exista dentro de otra («rato» está en «aparato»)
+          const casa = (t, k) => ops[x + k].some((o) => raiz(o) === t || (n > 1 && o.length > 3 && !lexico.veces.has(o) && distancia(sonido(raiz(o)), sonido(t)) <= 1));
+          if (p.length === n && p.every(casa)) reglas.push(...rs);
+        }
+        if (reglas.length) break;
+      }
+      if (reglas.length) { apodo = true; unidades.push((i) => { const s = reglasDe(i); return reglas.some((k) => s.has(k)); }); x += n; continue; }
+      const o = ops[x++];
+      if (o.length === 1 && VACIAS.has(o[0])) continue;
+      unidades.push((i) => o.some((t) => textoDe(i).includes(t)));
+    }
+    if ((!apodo && !cambio) || !unidades.length) return null;
+    return { frases: unidades.length, resto: [], va: (i) => unidades.every((f) => f(i)) };
   }
 
   window.apodos = { plan, reglas: R };
