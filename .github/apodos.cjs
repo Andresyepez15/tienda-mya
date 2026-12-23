@@ -26,7 +26,7 @@ h = h.replace(/src="estilo\.js\?v=[123]"/, 'src="estilo.js?v=4"');
 
 // cambio de idioma (idiomas.js e idiomas/xx.js): justo después del buscador, para que amplíe también las búsquedas
 if (fs.existsSync('idiomas.js')) poner('src="idiomas.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script src="idiomas.js?v=4"></script>', 'la carga de scripts');
+  (m) => m + nl + '<script src="idiomas.js?v=5"></script>', 'la carga de scripts');
 
 // datos de la empresa, IVA y textos legales (legal.js, legal.html)
 h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
@@ -125,10 +125,12 @@ if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
 h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);");
 // aviso de cookies (cookies.js y cookies/): va en la cabecera, antes de que algo guarde datos
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
-  (m) => m + nl + '<script src="cookies.js?v=2"></script>', 'la cabecera');
+  (m) => m + nl + '<script src="cookies.js?v=3"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[123]"/, 'src="idiomas.js?v=4"').replace('src="cookies.js?v=1"', 'src="cookies.js?v=2"');
+h = h.replace(/src="idiomas\.js\?v=[1234]"/, 'src="idiomas.js?v=5"').replace(/src="cookies\.js\?v=[12]"/, 'src="cookies.js?v=3"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
-h = h.replace(/'mya-/g, "'ma-").replace(/(const KEY = )'[^']*-cotizacion'/, "$1'ma-carrito'");
+h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
+  .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
+  .replace("const posKey = () => 'pos:' +", "const posKey = () => 'M&A-pos:' +");
 
 fs.writeFileSync('index.html', h);

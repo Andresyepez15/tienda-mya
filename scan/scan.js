@@ -40,7 +40,7 @@ let mode = 'producto', view = 'cam';
 let src = null, sel = null, srcKind = 'gallery', runId = 0, timer = null, liveTimer = null, liveBusy = false, lastTop = [], lockCount = 0, lastRes = null, shown = 24, filt = 'todos', tyFilter = -2, thumb = '';
 let ocrWords = [], ocrHit = new Set();
 let autoOn = true, autoCount = 0, autoKey = null; const AUTO_N = 3;
-try { autoOn = localStorage.getItem('ms-auto') !== '0'; } catch (e) { /* sin almacenamiento */ }
+try { autoOn = localStorage.getItem('M&A-escaner-auto') !== '0'; } catch (e) { /* sin almacenamiento */ }
 
 /* ---------- estructura ---------- */
 function build() {
@@ -453,7 +453,7 @@ function onClick(e) {
     case 'phonecam': ui.filecam.click(); break;
     case 'retrycam': startCamera(); break;
     case 'torch': toggleTorch(); break;
-    case 'auto': autoOn = !autoOn; autoCount = 0; autoKey = null; try { localStorage.setItem('ms-auto', autoOn ? '1' : '0'); } catch (x) { /* nada */ } b.setAttribute('aria-pressed', String(autoOn)); b.setAttribute('aria-label', 'Escaneo automático: ' + (autoOn ? 'activado' : 'desactivado')); ui.reticle.classList.remove('autoing'); toast(autoOn ? 'Escaneo automático activado: tomo la foto cuando reconozca el producto' : 'Escaneo automático desactivado'); break;
+    case 'auto': autoOn = !autoOn; autoCount = 0; autoKey = null; try { localStorage.setItem('M&A-escaner-auto', autoOn ? '1' : '0'); } catch (x) { /* nada */ } b.setAttribute('aria-pressed', String(autoOn)); b.setAttribute('aria-label', 'Escaneo automático: ' + (autoOn ? 'activado' : 'desactivado')); ui.reticle.classList.remove('autoing'); toast(autoOn ? 'Escaneo automático activado: tomo la foto cuando reconozca el producto' : 'Escaneo automático desactivado'); break;
     case 'flip': facing = facing === 'environment' ? 'user' : 'environment'; startCamera(); break;
     case 'back': case 'again': runId++; clearTimeout(timer); setView('cam'); startCamera(); break;
     case 'full': sel = { x: 0.02, y: 0.02, w: 0.96, h: 0.96 }; placeSel(); clearTimeout(timer); timer = setTimeout(analyze, 120); break;
