@@ -34,6 +34,8 @@ poner('ap.va(i)', /for \(const t of toks\) \{ if \(!i\._s\.includes\(t\)\) retur
 // letra de la tienda: Plus Jakarta Sans (si una subida trae las letras anteriores, se cambian otra vez)
 h = h.replace('family=Libre+Franklin:wght@300..900&family=Source+Serif+4:opsz,wght@8..60,400..700', 'family=Plus+Jakarta+Sans:wght@300..800')
   .replace('--font-t: "Source Serif 4", Georgia, "Times New Roman", serif;', '--font-t: "Plus Jakarta Sans", system-ui, sans-serif;')
-  .replace('--font: "Libre Franklin", ', '--font: "Plus Jakarta Sans", ');
+  .replace('--font: "Libre Franklin", ', '--font: "Plus Jakarta Sans", ')
+  // títulos en negrilla
+  .replace('font-family: var(--font-t) !important; font-weight: 500 !important;', 'font-family: var(--font-t) !important; font-weight: 700 !important;');
 
 fs.writeFileSync('index.html', h);
