@@ -58,15 +58,15 @@
   /* ---------- textos ---------- */
   const T = {
     es: {
-      titulo: 'Cookies en M&A',
-      texto: 'Guardamos lo necesario para que funcionen el carrito y el idioma. Con su permiso, también recordamos cómo prefiere ver la tienda. No hay publicidad ni seguimiento.',
+      titulo: 'Uso de cookies en M&A',
+      texto: 'Eléctricos e Ingeniería M&A S.A.S., como responsable de este sitio, utiliza cookies y tecnologías de almacenamiento local. Las estrictamente necesarias garantizan el funcionamiento del carrito, el idioma y la navegación. Las de preferencias, que requieren su autorización, conservan la configuración de visualización. No se emplean tecnologías de publicidad, analítica ni seguimiento. Puede modificar o revocar su elección en cualquier momento (Ley 1581 de 2012).',
       aceptar: 'Aceptar', rechazar: 'Rechazar', todas: 'Aceptar todas', opcionales: 'Rechazar opcionales', configurar: 'Configurar', guardar: 'Guardar mi elección', cerrar: 'Cerrar',
       listo: 'Guardamos su elección. Puede cambiarla en «Preferencias de cookies», al final de la página.',
       politica: 'Política de cookies', datos: 'Política de datos', preferencias: 'Preferencias de cookies',
       introT: 'Qué guardamos y para qué',
-      intro: 'Una cookie es un dato pequeño que la página guarda en su navegador; el «almacenamiento local» hace lo mismo. Aquí puede ver cada uno y decidir. Puede cambiar su elección cuando quiera con el enlace «Preferencias de cookies», al final de la página.',
-      necT: 'Necesarias (siempre activas)', nec: 'Hacen funcionar lo que usted pide. No sirven para seguirlo ni para publicidad.',
-      prefT: 'Preferencias (opcionales)', pref: 'Recuerdan detalles de cómo ve la tienda. Si las rechaza, puede comprar igual.',
+      intro: 'Este sitio utiliza una cookie propia y el almacenamiento del navegador (localStorage, sessionStorage e IndexedDB). A continuación se detallan cada elemento, su finalidad y su plazo de conservación. Puede modificar o revocar su autorización mediante el enlace «Preferencias de cookies», ubicado al final de la página.',
+      necT: 'Necesarias (siempre activas)', nec: 'Indispensables para prestar las funciones que usted solicita. No requieren autorización y no se usan para seguimiento ni publicidad.',
+      prefT: 'Preferencias (opcionales)', pref: 'Conservan la configuración de visualización de la tienda. Solo se activan con su autorización; rechazarlas no afecta el proceso de compra.',
       terT: 'Servicios de otras empresas',
       ter: 'Para mostrar la tienda, su navegador pide los iconos a jsDelivr, y la página está alojada en GitHub. Esas empresas reciben su dirección IP y datos técnicos del navegador. WhatsApp y los sitios de fabricantes solo se abren si usted hace clic.',
       masT: '¿Preguntas?', mas: 'Escríbanos a electricoseingenierias@hotmail.com.',
@@ -79,15 +79,15 @@
       meses: '6 meses', borrar: 'Hasta que lo borre', pestana: 'Hasta cerrar la pestaña',
     },
     en: {
-      titulo: 'Cookies at M&A',
-      texto: 'We store what the cart and language need to work. With your permission, we also remember how you like to view the shop. No advertising, no tracking.',
+      titulo: 'Use of cookies at M&A',
+      texto: 'Eléctricos e Ingeniería M&A S.A.S., as controller of this site, uses cookies and local storage technologies. Strictly necessary ones ensure the cart, language and navigation work. Preference ones, which require your consent, keep your display settings. No advertising, analytics or tracking technologies are used. You may change or withdraw your choice at any time (Colombian Law 1581 of 2012).',
       aceptar: 'Accept', rechazar: 'Reject', todas: 'Accept all', opcionales: 'Reject optional', configurar: 'Settings', guardar: 'Save my choice', cerrar: 'Close',
       listo: 'Your choice is saved. You can change it under “Cookie settings”, at the bottom of the page.',
       politica: 'Cookie policy', datos: 'Data policy', preferencias: 'Cookie settings',
       introT: 'What we store and why',
-      intro: 'A cookie is a small piece of data a page keeps in your browser; “local storage” does the same. Here you can see each one and decide. You can change your choice at any time with the “Cookie settings” link at the bottom of the page.',
-      necT: 'Necessary (always on)', nec: 'They make what you ask for work. They are not used to track you or for advertising.',
-      prefT: 'Preferences (optional)', pref: 'They remember details of how you view the store. If you reject them, you can still buy.',
+      intro: 'This site uses one first-party cookie and browser storage (localStorage, sessionStorage and IndexedDB). Each item, its purpose and retention period are listed below. You may change or withdraw your consent through the “Cookie settings” link at the bottom of the page.',
+      necT: 'Necessary (always on)', nec: 'Essential to provide the functions you request. They do not require consent and are not used for tracking or advertising.',
+      prefT: 'Preferences (optional)', pref: 'They keep the display settings of the store. They are enabled only with your consent; rejecting them does not affect your purchase.',
       terT: 'Services from other companies',
       ter: 'To display the store, your browser requests the icons from jsDelivr, and the page is hosted on GitHub. Those companies receive your IP address and technical browser data. WhatsApp and manufacturer sites only open if you click.',
       masT: 'Questions?', mas: 'Write to us at electricoseingenierias@hotmail.com.',
@@ -100,15 +100,15 @@
       meses: '6 months', borrar: 'Until you delete it', pestana: 'Until you close the tab',
     },
     pt: {
-      titulo: 'Cookies na M&A',
-      texto: 'Guardamos o necessário para o carrinho e o idioma funcionarem. Com a sua permissão, também lembramos como prefere ver a loja. Sem publicidade nem rastreamento.',
+      titulo: 'Uso de cookies na M&A',
+      texto: 'A Eléctricos e Ingeniería M&A S.A.S., como responsável por este site, utiliza cookies e tecnologias de armazenamento local. Os estritamente necessários garantem o funcionamento do carrinho, do idioma e da navegação. Os de preferências, que exigem a sua autorização, mantêm a configuração de visualização. Não são usadas tecnologias de publicidade, análise ou rastreamento. Pode alterar ou revogar a sua escolha a qualquer momento (Lei colombiana 1581 de 2012).',
       aceptar: 'Aceitar', rechazar: 'Recusar', todas: 'Aceitar todos', opcionales: 'Recusar opcionais', configurar: 'Configurar', guardar: 'Salvar minha escolha', cerrar: 'Fechar',
       listo: 'Sua escolha foi salva. Pode mudá-la em “Preferências de cookies”, no fim da página.',
       politica: 'Política de cookies', datos: 'Política de dados', preferencias: 'Preferências de cookies',
       introT: 'O que guardamos e para quê',
-      intro: 'Um cookie é um pequeno dado que a página guarda no seu navegador; o “armazenamento local” faz o mesmo. Aqui você pode ver cada um e decidir. Pode mudar sua escolha quando quiser pelo link “Preferências de cookies”, no fim da página.',
-      necT: 'Necessários (sempre ativos)', nec: 'Fazem funcionar o que você pede. Não servem para rastrear nem para publicidade.',
-      prefT: 'Preferências (opcionais)', pref: 'Lembram detalhes de como você vê a loja. Se recusar, pode comprar do mesmo jeito.',
+      intro: 'Este site utiliza um cookie próprio e o armazenamento do navegador (localStorage, sessionStorage e IndexedDB). Abaixo se detalham cada item, a sua finalidade e o prazo de conservação. Pode alterar ou revogar a autorização pelo link “Preferências de cookies”, no fim da página.',
+      necT: 'Necessários (sempre ativos)', nec: 'Indispensáveis para as funções que você solicita. Não exigem autorização e não são usados para rastreamento nem publicidade.',
+      prefT: 'Preferências (opcionais)', pref: 'Mantêm a configuração de visualização da loja. Só são ativados com a sua autorização; recusá-los não afeta a compra.',
       terT: 'Serviços de outras empresas',
       ter: 'Para mostrar a loja, seu navegador pede os ícones ao jsDelivr, e a página está hospedada no GitHub. Essas empresas recebem seu endereço IP e dados técnicos do navegador. O WhatsApp e os sites de fabricantes só abrem se você clicar.',
       masT: 'Dúvidas?', mas: 'Escreva para electricoseingenierias@hotmail.com.',
@@ -121,15 +121,15 @@
       meses: '6 meses', borrar: 'Até você apagar', pestana: 'Até fechar a aba',
     },
     fr: {
-      titulo: 'Les cookies chez M&A',
-      texto: 'Nous enregistrons ce qu’il faut pour le panier et la langue. Avec votre accord, nous retenons aussi votre façon d’afficher la boutique. Ni publicité ni suivi.',
+      titulo: 'Utilisation des cookies chez M&A',
+      texto: 'Eléctricos e Ingeniería M&A S.A.S., responsable de ce site, utilise des cookies et des technologies de stockage local. Les éléments strictement nécessaires assurent le panier, la langue et la navigation. Ceux de préférences, soumis à votre consentement, conservent vos réglages d’affichage. Aucune technologie publicitaire, d’analyse ou de suivi n’est employée. Vous pouvez modifier ou retirer votre choix à tout moment (loi colombienne 1581 de 2012).',
       aceptar: 'Accepter', rechazar: 'Refuser', todas: 'Tout accepter', opcionales: 'Refuser les facultatifs', configurar: 'Paramétrer', guardar: 'Enregistrer mon choix', cerrar: 'Fermer',
       listo: 'Votre choix est enregistré. Vous pouvez le modifier avec « Préférences de cookies », en bas de page.',
       politica: 'Politique de cookies', datos: 'Politique de données', preferencias: 'Préférences de cookies',
       introT: 'Ce que nous enregistrons et pourquoi',
-      intro: 'Un cookie est une petite donnée que la page conserve dans votre navigateur ; le « stockage local » fait de même. Vous pouvez voir chacun et décider. Vous pouvez changer d’avis à tout moment avec le lien « Préférences de cookies », en bas de page.',
-      necT: 'Nécessaires (toujours actifs)', nec: 'Ils font fonctionner ce que vous demandez. Ils ne servent ni à vous suivre ni à la publicité.',
-      prefT: 'Préférences (facultatifs)', pref: 'Ils retiennent des détails de votre affichage. Si vous les refusez, vous pouvez acheter quand même.',
+      intro: 'Ce site utilise un cookie propre et le stockage du navigateur (localStorage, sessionStorage et IndexedDB). Chaque élément, sa finalité et sa durée de conservation sont détaillés ci-dessous. Vous pouvez modifier ou retirer votre consentement via le lien « Préférences de cookies », en bas de page.',
+      necT: 'Nécessaires (toujours actifs)', nec: 'Indispensables aux fonctions que vous demandez. Ils ne nécessitent pas de consentement et ne servent ni au suivi ni à la publicité.',
+      prefT: 'Préférences (facultatifs)', pref: 'Ils conservent les réglages d’affichage de la boutique. Ils ne sont activés qu’avec votre consentement ; les refuser n’affecte pas l’achat.',
       terT: 'Services d’autres entreprises',
       ter: 'Pour afficher la boutique, votre navigateur demande les icônes à jsDelivr, et la page est hébergée sur GitHub. Ces entreprises reçoivent votre adresse IP et des données techniques du navigateur. WhatsApp et les sites des fabricants ne s’ouvrent que si vous cliquez.',
       masT: 'Des questions ?', mas: 'Écrivez-nous à electricoseingenierias@hotmail.com.',
@@ -142,15 +142,15 @@
       meses: '6 mois', borrar: 'Jusqu’à suppression', pestana: 'Jusqu’à la fermeture de l’onglet',
     },
     it: {
-      titulo: 'Cookie su M&A',
-      texto: 'Salviamo ciò che serve a carrello e lingua. Con il tuo permesso ricordiamo anche come preferisci vedere il negozio. Niente pubblicità né tracciamento.',
+      titulo: 'Uso dei cookie su M&A',
+      texto: 'Eléctricos e Ingeniería M&A S.A.S., titolare di questo sito, utilizza cookie e tecnologie di archiviazione locale. Quelli strettamente necessari garantiscono carrello, lingua e navigazione. Quelli di preferenza, soggetti al tuo consenso, conservano le impostazioni di visualizzazione. Non si usano tecnologie pubblicitarie, di analisi o di tracciamento. Puoi modificare o revocare la scelta in qualsiasi momento (legge colombiana 1581 del 2012).',
       aceptar: 'Accetta', rechazar: 'Rifiuta', todas: 'Accetta tutti', opcionales: 'Rifiuta facoltativi', configurar: 'Personalizza', guardar: 'Salva la mia scelta', cerrar: 'Chiudi',
       listo: 'La tua scelta è salvata. Puoi cambiarla da «Preferenze cookie», in fondo alla pagina.',
       politica: 'Informativa sui cookie', datos: 'Informativa sui dati', preferencias: 'Preferenze cookie',
       introT: 'Cosa salviamo e perché',
-      intro: 'Un cookie è un piccolo dato che la pagina conserva nel browser; la «memoria locale» fa lo stesso. Qui puoi vedere ciascuno e decidere. Puoi cambiare scelta quando vuoi con il link «Preferenze cookie» in fondo alla pagina.',
-      necT: 'Necessari (sempre attivi)', nec: 'Fanno funzionare ciò che chiedi. Non servono a seguirti né alla pubblicità.',
-      prefT: 'Preferenze (facoltativi)', pref: 'Ricordano dettagli di come vedi il negozio. Se li rifiuti, puoi comprare lo stesso.',
+      intro: 'Questo sito usa un cookie proprio e la memoria del browser (localStorage, sessionStorage e IndexedDB). Di seguito sono indicati ogni elemento, la finalità e il periodo di conservazione. Puoi modificare o revocare il consenso con il link «Preferenze cookie» in fondo alla pagina.',
+      necT: 'Necessari (sempre attivi)', nec: 'Indispensabili per le funzioni che richiedi. Non richiedono consenso e non servono a tracciamento né pubblicità.',
+      prefT: 'Preferenze (facoltativi)', pref: 'Conservano le impostazioni di visualizzazione del negozio. Si attivano solo con il tuo consenso; rifiutarli non influisce sull’acquisto.',
       terT: 'Servizi di altre aziende',
       ter: 'Per mostrare il negozio, il browser richiede le icone a jsDelivr, e la pagina è ospitata su GitHub. Queste aziende ricevono il tuo indirizzo IP e dati tecnici del browser. WhatsApp e i siti dei produttori si aprono solo se clicchi.',
       masT: 'Domande?', mas: 'Scrivici a electricoseingenierias@hotmail.com.',
@@ -163,15 +163,15 @@
       meses: '6 mesi', borrar: 'Finché non lo cancelli', pestana: 'Fino alla chiusura della scheda',
     },
     de: {
-      titulo: 'Cookies bei M&A',
-      texto: 'Wir speichern, was Warenkorb und Sprache brauchen. Mit Ihrer Erlaubnis merken wir uns auch, wie Sie den Shop ansehen. Keine Werbung, kein Tracking.',
+      titulo: 'Einsatz von Cookies bei M&A',
+      texto: 'Eléctricos e Ingeniería M&A S.A.S. verwendet als Verantwortliche dieser Website Cookies und lokale Speichertechnologien. Unbedingt erforderliche sichern Warenkorb, Sprache und Navigation. Präferenz-Einträge, die Ihre Einwilligung erfordern, speichern Ihre Anzeigeeinstellungen. Werbe-, Analyse- oder Tracking-Technologien werden nicht eingesetzt. Sie können Ihre Wahl jederzeit ändern oder widerrufen (kolumbianisches Gesetz 1581 von 2012).',
       aceptar: 'Akzeptieren', rechazar: 'Ablehnen', todas: 'Alle akzeptieren', opcionales: 'Optionale ablehnen', configurar: 'Einstellen', guardar: 'Auswahl speichern', cerrar: 'Schließen',
       listo: 'Ihre Auswahl ist gespeichert. Ändern können Sie sie unter „Cookie-Einstellungen“ am Seitenende.',
       politica: 'Cookie-Richtlinie', datos: 'Datenschutzrichtlinie', preferencias: 'Cookie-Einstellungen',
       introT: 'Was wir speichern und wozu',
-      intro: 'Ein Cookie ist eine kleine Angabe, die die Seite in Ihrem Browser ablegt; der „lokale Speicher“ tut dasselbe. Hier sehen Sie jeden Eintrag und entscheiden. Sie können Ihre Wahl jederzeit über den Link „Cookie-Einstellungen“ am Seitenende ändern.',
-      necT: 'Notwendig (immer aktiv)', nec: 'Sie sorgen dafür, dass funktioniert, was Sie anfordern. Sie dienen weder der Verfolgung noch der Werbung.',
-      prefT: 'Präferenzen (optional)', pref: 'Sie merken sich Details Ihrer Ansicht. Auch wenn Sie sie ablehnen, können Sie einkaufen.',
+      intro: 'Diese Website verwendet ein eigenes Cookie und den Browserspeicher (localStorage, sessionStorage und IndexedDB). Nachfolgend sind jeder Eintrag, sein Zweck und die Speicherdauer aufgeführt. Ihre Einwilligung können Sie über den Link „Cookie-Einstellungen“ am Seitenende ändern oder widerrufen.',
+      necT: 'Notwendig (immer aktiv)', nec: 'Unverzichtbar für die von Ihnen angeforderten Funktionen. Sie erfordern keine Einwilligung und dienen weder Tracking noch Werbung.',
+      prefT: 'Präferenzen (optional)', pref: 'Sie speichern die Anzeigeeinstellungen des Shops. Sie werden nur mit Ihrer Einwilligung aktiviert; eine Ablehnung beeinträchtigt den Kauf nicht.',
       terT: 'Dienste anderer Unternehmen',
       ter: 'Zur Anzeige des Shops lädt Ihr Browser die Symbole von jsDelivr; die Seite liegt bei GitHub. Diese Unternehmen erhalten Ihre IP-Adresse und technische Browserdaten. WhatsApp und Herstellerseiten öffnen sich nur, wenn Sie klicken.',
       masT: 'Fragen?', mas: 'Schreiben Sie an electricoseingenierias@hotmail.com.',
@@ -184,15 +184,15 @@
       meses: '6 Monate', borrar: 'Bis Sie es löschen', pestana: 'Bis der Tab geschlossen wird',
     },
     zh: {
-      titulo: 'M&A 的 Cookie',
-      texto: '我们只保存购物车和语言功能所需的数据。经您同意，我们还会记住您浏览商店的偏好。没有广告，也不做追踪。',
+      titulo: 'M&A 的 Cookie 使用说明',
+      texto: 'Eléctricos e Ingeniería M&A S.A.S. 作为本网站的数据控制者，使用 Cookie 及本地存储技术。绝对必要项用于保障购物车、语言和浏览功能；偏好项须经您授权，用于保存显示设置。本网站不使用广告、分析或跟踪技术。您可随时更改或撤回您的选择（哥伦比亚 2012 年第 1581 号法律）。',
       aceptar: '接受', rechazar: '拒绝', todas: '全部接受', opcionales: '拒绝可选项', configurar: '设置', guardar: '保存我的选择', cerrar: '关闭',
       listo: '您的选择已保存。可在页面底部的“Cookie 设置”中更改。',
       politica: 'Cookie 政策', datos: '数据政策', preferencias: 'Cookie 设置',
       introT: '我们保存什么、为什么',
-      intro: 'Cookie 是网页保存在您浏览器中的一小段数据；“本地存储”作用相同。您可以在此查看每一项并作出决定，也可随时通过页面底部的“Cookie 设置”链接更改。',
-      necT: '必要项（始终启用）', nec: '用于实现您要求的功能，不用于跟踪或广告。',
-      prefT: '偏好项（可选）', pref: '记住您浏览商店的一些细节。拒绝后仍可正常购买。',
+      intro: '本网站使用一个第一方 Cookie 以及浏览器存储（localStorage、sessionStorage 和 IndexedDB）。下文列明各项内容、用途及保存期限。您可通过页面底部的“Cookie 设置”链接更改或撤回授权。',
+      necT: '必要项（始终启用）', nec: '为提供您所请求的功能所必需，无需授权，不用于跟踪或广告。',
+      prefT: '偏好项（可选）', pref: '保存商店的显示设置，仅在您授权后启用；拒绝不影响购买。',
       terT: '第三方服务',
       ter: '为显示商店，您的浏览器会向 jsDelivr 请求图标，网页托管在 GitHub。这些公司会收到您的 IP 地址和浏览器技术信息。只有您点击时才会打开 WhatsApp 和厂商网站。',
       masT: '有疑问？', mas: '请发邮件至 electricoseingenierias@hotmail.com。',
@@ -211,7 +211,7 @@
       body: filas.map(([nombre, para, dura]) => ({ nombre, para: t[para], dura: t[dura] })) });
     return {
       consentModal: {
-        title: t.titulo, description: t.texto, acceptAllBtn: t.aceptar, acceptNecessaryBtn: t.rechazar, showPreferencesBtn: t.configurar,
+        title: t.titulo, description: t.texto, acceptAllBtn: t.todas, acceptNecessaryBtn: t.opcionales, showPreferencesBtn: t.configurar,
         footer: '<a href="legal.html#cookies">' + t.politica + '</a><a href="legal.html#datos">' + t.datos + '</a>',
       },
       preferencesModal: {
@@ -242,10 +242,10 @@
 --cc-cookie-category-block-bg:#fff;--cc-cookie-category-block-border:#e6e9f0;--cc-cookie-category-block-hover-bg:#f7f8fb;--cc-cookie-category-block-hover-border:#d8ddea;
 --cc-cookie-category-expanded-block-bg:#fff;--cc-cookie-category-expanded-block-hover-bg:#f7f8fb;--cc-overlay-bg:rgba(12,17,32,.5)}
 html.show--preferences #cc-main{--cc-z-index:2147483000}
-#cc-main .cm{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;width:23rem;max-width:calc(100% - 40px);padding:20px;border:1px solid #dfe3ec;box-shadow:0 6px 24px rgba(11,18,32,.12)}
+#cc-main .cm{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;width:27rem;max-width:calc(100% - 40px);padding:20px;border:1px solid #dfe3ec;box-shadow:0 6px 24px rgba(11,18,32,.12)}
 #cc-main .cm__body,#cc-main .cm__texts,#cc-main .cm__btns,#cc-main .cm__btn-group,#cc-main .cm__footer,#cc-main .cm__links,#cc-main .cm__link-group{display:contents!important}
 #cc-main .cm__title{flex:0 0 100%;margin:0 0 6px;padding:0!important;font-size:15px;font-weight:700}
-#cc-main .cm__title+.cm__desc{flex:0 0 100%;margin:0 0 16px;padding:0!important;font-size:13px;line-height:1.55;max-height:40vh}
+#cc-main .cm__title+.cm__desc{flex:0 0 100%;margin:0 0 16px;padding:0!important;font-size:12.5px;line-height:1.55;max-height:45vh}
 #cc-main .cm__btns .cm__btn[data-role=all],#cc-main .cm__btns .cm__btn[data-role=necessary]{flex:1 1 calc(50% - 4px)!important;min-width:0;min-height:40px;margin:0!important;padding:6px 8px;font-size:13.5px}
 #cc-main .cm__btns .cm__btn[data-role=show]{flex:0 0 auto!important;min-height:0;margin:14px 8px 0 0!important;padding:0;background:none;border:0;border-radius:0;color:#1f2b4d;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #cc-main .cm__link-group a{margin:14px 8px 0 0!important;color:#5b6478;font-size:12.5px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
@@ -259,7 +259,7 @@ html.show--preferences #cc-main{--cc-z-index:2147483000}
 @media screen and (max-width:640px){
 #cc-main{--cc-modal-margin:8px}
 #cc-main .cm{left:8px;right:8px;padding:16px}
-#cc-main .cm__title+.cm__desc{margin-bottom:12px;font-size:12.5px;line-height:1.5;max-height:28vh}
+#cc-main .cm__title+.cm__desc{margin-bottom:12px;font-size:12px;line-height:1.45;max-height:34vh}
 #cc-main .cm__btns .cm__btn[data-role=show]{margin-top:12px!important}
 #cc-main .cm__link-group a{margin-top:12px!important}
 .ma-listo{left:8px;right:8px;bottom:8px;width:auto;max-width:none}

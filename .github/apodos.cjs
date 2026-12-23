@@ -125,9 +125,9 @@ if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
 h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);");
 // aviso de cookies (cookies.js y cookies/): va en la cabecera, antes de que algo guarde datos
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
-  (m) => m + nl + '<script src="cookies.js?v=4"></script>', 'la cabecera');
+  (m) => m + nl + '<script src="cookies.js?v=5"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[12345]"/, 'src="idiomas.js?v=6"').replace(/src="cookies\.js\?v=[123]"/, 'src="cookies.js?v=4"');
+h = h.replace(/src="idiomas\.js\?v=[12345]"/, 'src="idiomas.js?v=6"').replace(/src="cookies\.js\?v=[1234]"/, 'src="cookies.js?v=5"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
 h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
   .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
