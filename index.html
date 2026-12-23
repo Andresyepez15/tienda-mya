@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script src="cookies.js?v=1"></script>
+<script src="cookies.js?v=2"></script>
 <script>try{history.scrollRestoration='manual';if(/[?&]p=/.test(location.search)){document.documentElement.classList.add('pdp-wait');setTimeout(function(){document.documentElement.classList.remove('pdp-wait')},12000)}}catch(e){}</script>
 <style>html.pdp-wait #main,html.pdp-wait footer{display:none}</style>
 <script>if(/[?&]tienda(=|&|$)/.test(location.search)&&!/[?&]p=/.test(location.search))document.documentElement.classList.add('is-tienda')</script>
@@ -1182,10 +1182,10 @@ html.is-tienda #catalogo .sec__head { display: none; }
     (() => {
       const car = document.getElementById('top-car'), movil = matchMedia('(max-width: 767px)').matches;
       const todas = [...car.querySelectorAll('.top__banner')], sirven = todas.filter(a => movil || !a.dataset.solo);
-      let ultimo; try { ultimo = localStorage.getItem('mya-banner'); } catch (e) {}
+      let ultimo; try { ultimo = localStorage.getItem('ma-banner'); } catch (e) {}
       const otras = sirven.filter(a => a.dataset.brand !== ultimo);
       const elegida = otras[Math.floor(Math.random() * otras.length)] || sirven[0];
-      try { localStorage.setItem('mya-banner', elegida.dataset.brand); } catch (e) {}
+      try { localStorage.setItem('ma-banner', elegida.dataset.brand); } catch (e) {}
       // la Tienda tiene sus propios banners de computador (más bajos); el carrusel es el mismo
       if (document.documentElement.classList.contains('is-tienda')) todas.forEach(a => {
         const b = 'assets/banner-tienda-' + a.dataset.brand.toLowerCase(), s = document.createElement('source');
@@ -1410,7 +1410,7 @@ html.is-tienda #catalogo .sec__head { display: none; }
 <script src="textos.js?v=6"></script>
 <script src="variantes.js?v=3"></script>
 <script src="sinonimos.js?v=5"></script>
-<script src="idiomas.js?v=3"></script>
+<script src="idiomas.js?v=4"></script>
 <script defer src="legal.js?v=3"></script>
 <script src="estilo.js?v=4"></script>
 <script src="ventana.js?v=1"></script>
@@ -1479,7 +1479,7 @@ const TIENDA = {
   $('#year').textContent = new Date().getFullYear();
 
   /* ---------- cotización ---------- */
-  const KEY = 'ilumelec-cotizacion';
+  const KEY = 'ma-carrito';
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { cart = {}; }
   for (const id of Object.keys(cart)) if (!byId.has(id) || !(cart[id] > 0)) delete cart[id];
@@ -1686,11 +1686,11 @@ const TIENDA = {
   function ordenAzar() {
     if (azar) return azar;
     let ids = null;
-    try { const nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.type === 'back_forward') ids = JSON.parse(sessionStorage.getItem('mya-azar')); } catch (e) {}
+    try { const nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.type === 'back_forward') ids = JSON.parse(sessionStorage.getItem('ma-azar')); } catch (e) {}
     if (!ids) {
       ids = D.map((_, k) => k);
       for (let k = ids.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [ids[k], ids[j]] = [ids[j], ids[k]]; }
-      try { sessionStorage.setItem('mya-azar', JSON.stringify(ids)); } catch (e) {}
+      try { sessionStorage.setItem('ma-azar', JSON.stringify(ids)); } catch (e) {}
     }
     azar = new Map(ids.map((k, pos) => [D[k], pos]));
     return azar;
@@ -1769,12 +1769,12 @@ const TIENDA = {
   if (TIENDA_VISTA) {
     const btn = $('#ver-filtros'), raiz = document.documentElement;
     const rotulo = () => { const oculto = raiz.classList.contains('sin-filtros'); btn.lastElementChild.textContent = oculto ? 'Mostrar filtros' : 'Ocultar filtros'; btn.setAttribute('aria-expanded', String(!oculto)); };
-    try { if (localStorage.getItem('mya-sin-filtros') === '1') raiz.classList.add('sin-filtros'); } catch (e) {}
+    try { if (localStorage.getItem('ma-sin-filtros') === '1') raiz.classList.add('sin-filtros'); } catch (e) {}
     rotulo();
     $('#ocultar-col').addEventListener('click', () => { btn.click(); btn.focus({ preventScroll: true }); goCatalog(); });
     btn.addEventListener('click', () => {
       const primero = (S.page - 1) * PER(), oculto = raiz.classList.toggle('sin-filtros');
-      try { localStorage.setItem('mya-sin-filtros', oculto ? '1' : '0'); } catch (e) {}
+      try { localStorage.setItem('ma-sin-filtros', oculto ? '1' : '0'); } catch (e) {}
       S.page = Math.floor(primero / PER()) + 1; // se sigue viendo la misma zona del listado
       rotulo(); renderResults();
     });
@@ -2104,7 +2104,7 @@ const TIENDA = {
 
   /* ---------- opiniones de clientes ---------- */
   // En el visor de Claude se guardan en la base compartida del artefacto; en el sitio normal, en este navegador.
-  const REV_KEY = 'mya-opiniones';
+  const REV_KEY = 'ma-opiniones';
   const stars = (r, cls = '') => `<span class="stars ${cls}" role="img" aria-label="${r.toFixed(1)} de 5 estrellas"><span style="width:${(r / 5 * 100).toFixed(0)}%"></span></span>`;
   let revDb = null, revList = [];
   async function reviewsStart(id) {
@@ -2404,7 +2404,7 @@ const TIENDA = {
   /* varias pestañas con el mismo enlace: solo la usada más recientemente conserva el enlace limpio; las demás llevan una marca _v,
      así el navegador, al abrir el enlace, encuentra esa pestaña y no la más vieja */
   try {
-    const bc = new BroadcastChannel('mya-pestanas'), yo = Math.random().toString(36).slice(2);
+    const bc = new BroadcastChannel('ma-pestanas'), yo = Math.random().toString(36).slice(2);
     const cambiar = (poner) => { const u = new URL(location.href), tiene = u.searchParams.has('_v'); if (poner === tiene) return; if (poner) u.searchParams.set('_v', yo); else u.searchParams.delete('_v'); try { history.replaceState(history.state, '', u); } catch (e) {} };
     const activa = () => { cambiar(false); bc.postMessage(yo); };
     bc.onmessage = (e) => { if (e.data !== yo) cambiar(true); };

@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<script src="cookies.js?v=1"></script>
+<script src="cookies.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centro legal | Eléctricos e Ingeniería M&amp;A S.A.S.</title>
 <meta name="description" content="Condiciones de compra, garantía, retracto, reversión del pago, PQR y política de datos de Eléctricos e Ingeniería M&amp;A S.A.S.">
@@ -472,13 +472,13 @@ footer a{color:#fff}
 <div class="tbl"><table>
 <thead><tr><th scope="col">Nombre</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th><th scope="col">¿Pide permiso?</th></tr></thead>
 <tbody>
-<tr><td>mya_cookies (cookie)</td><td>Guardar su elección sobre cookies, con la fecha y un identificador al azar</td><td>6 meses</td><td>No, es necesaria</td></tr>
-<tr><td>ilumelec-cotizacion</td><td>Su carrito</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
-<tr><td>mya-idioma</td><td>El idioma que usted eligió</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
-<tr><td>mya-opiniones</td><td>Las opiniones que usted escriba; se quedan en su equipo</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
-<tr><td>mya-azar, pos:…, ma-from-product</td><td>El orden de la Tienda y el punto donde iba</td><td>Hasta cerrar la pestaña</td><td>No, es necesaria</td></tr>
-<tr><td>mya-sin-filtros</td><td>Recordar si ocultó los filtros de la Tienda</td><td>Hasta que lo borre</td><td><b>Sí</b></td></tr>
-<tr><td>mya-banner</td><td>Recordar el último anuncio que vio, para mostrarle otro</td><td>Hasta que lo borre</td><td><b>Sí</b></td></tr>
+<tr><td>ma_cookies (cookie)</td><td>Guardar su elección sobre cookies, con la fecha y un identificador al azar</td><td>6 meses</td><td>No, es necesaria</td></tr>
+<tr><td>ma-carrito</td><td>Su carrito</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
+<tr><td>ma-idioma</td><td>El idioma que usted eligió</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
+<tr><td>ma-opiniones</td><td>Las opiniones que usted escriba; se quedan en su equipo</td><td>Hasta que lo borre</td><td>No, es necesaria</td></tr>
+<tr><td>ma-azar, pos:…, ma-from-product</td><td>El orden de la Tienda y el punto donde iba</td><td>Hasta cerrar la pestaña</td><td>No, es necesaria</td></tr>
+<tr><td>ma-sin-filtros</td><td>Recordar si ocultó los filtros de la Tienda</td><td>Hasta que lo borre</td><td><b>Sí</b></td></tr>
+<tr><td>ma-banner</td><td>Recordar el último anuncio que vio, para mostrarle otro</td><td>Hasta que lo borre</td><td><b>Sí</b></td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -547,7 +547,7 @@ footer a{color:#fff}
     e.preventDefault();
     var ahora = new Date(), az = crypto.getRandomValues(new Uint8Array(4));
     var p = function (n) { return String(n).padStart(2, '0'); };
-    num = 'MYA-' + ahora.getFullYear() + p(ahora.getMonth() + 1) + p(ahora.getDate()) + '-' + p(ahora.getHours()) + p(ahora.getMinutes()) + '-' +
+    num = 'M&A-' + ahora.getFullYear() + p(ahora.getMonth() + 1) + p(ahora.getDate()) + '-' + p(ahora.getHours()) + p(ahora.getMinutes()) + '-' +
       Array.from(az, function (x) { return 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]; }).join('');
     var fecha = ahora.toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' });
     var campos = [['Tipo', 'tipo'], ['Nombre', 'nombre'], ['Documento', 'documento'], ['Teléfono', 'telefono'], ['Respuesta a', 'contacto'], ['Pedido o radicado', 'pedido'],
@@ -577,7 +577,7 @@ footer a{color:#fff}
   });
 })();
 </script>
-<script src="idiomas.js?v=3"></script>
+<script src="idiomas.js?v=4"></script>
 <script>
 // al llegar con un enlace a una sección, volver a ubicarla cuando la página ya creció (traducción, letra)
 addEventListener('load', () => {

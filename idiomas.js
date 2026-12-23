@@ -20,8 +20,8 @@
   const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
   const pedido = new URLSearchParams(location.search).get('lang');
-  if (IDIOMAS.hasOwnProperty(pedido)) guardar('mya-idioma', pedido);
-  const elegido = IDIOMAS.hasOwnProperty(pedido) ? pedido : leer('mya-idioma');
+  if (IDIOMAS.hasOwnProperty(pedido)) guardar('ma-idioma', pedido);
+  const elegido = IDIOMAS.hasOwnProperty(pedido) ? pedido : leer('ma-idioma');
   const L = IDIOMAS.hasOwnProperty(elegido) ? elegido : 'es';
   const esLegal = /legal\.html$/.test(location.pathname);
   const raiz = document.documentElement;
@@ -249,7 +249,7 @@
   /* ---------- botón, menú y sugerencia ---------- */
   const GLOBO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.500 18.400 12 21c-2.500-2.600-3.700-5.600-3.700-9S9.500 5.600 12 3z"/></svg>';
   const cambiar = (l) => {
-    guardar('mya-idioma', l);
+    guardar('ma-idioma', l);
     const u = new URL(location.href);
     u.searchParams.delete('lang');
     if (u.href === location.href) location.reload(); else location.replace(u.href);
@@ -283,7 +283,7 @@
     d.addEventListener('focusout', (e) => { if (e.relatedTarget && !d.contains(e.relatedTarget)) abrir(false); });
   };
   const sugerir = () => {
-    if (leer('mya-idioma') || pedido) return;
+    if (leer('ma-idioma') || pedido) return;
     const propio = (navigator.languages || [navigator.language || 'es']).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => IDIOMAS.hasOwnProperty(l));
     if (!propio || propio === 'es') return;
     const [frase, si, no] = SUGERENCIA[propio];
@@ -292,7 +292,7 @@
     d.innerHTML = '<p>' + frase + '</p><button type="button" data-si>' + si + '</button><button type="button" data-no>' + no + '</button>';
     d.addEventListener('click', (e) => {
       if (e.target.closest('[data-si]')) cambiar(propio);
-      else if (e.target.closest('[data-no]')) { guardar('mya-idioma', 'es'); d.remove(); }
+      else if (e.target.closest('[data-no]')) { guardar('ma-idioma', 'es'); d.remove(); }
     });
     document.body.prepend(d);
   };

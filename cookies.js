@@ -4,11 +4,11 @@
    Se carga en <head>, antes de cualquier script que guarde cosas en el navegador. */
 (function () {
   'use strict';
-  const COOKIE = 'mya_cookies';
+  const COOKIE = 'ma_cookies';
   // súbalo solo si cambia para qué se usan los datos: el aviso vuelve a preguntar a todos
   const REVISION = 1;
   // esto solo se guarda si el visitante acepta «Preferencias»
-  const OPCIONALES = ['mya-banner', 'mya-sin-filtros'];
+  const OPCIONALES = ['ma-banner', 'ma-sin-filtros'];
 
   const leida = () => {
     const m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE + '=([^;]*)'));
@@ -29,6 +29,16 @@
     if (OPCIONALES.includes(String(k)) && this === window.localStorage && !permitido()) return undefined;
     return escribir.call(this, k, v);
   };
+  // nombres anteriores: lo que el visitante ya tenía guardado pasa a los de M&A, para que no lo pierda
+  try {
+    Object.keys(localStorage).forEach((k) => {
+      const nuevo = /-cotizacion$/.test(k) ? 'ma-carrito' : k.startsWith('mya-') ? 'ma-' + k.slice(4) : '';
+      if (!nuevo) return;
+      if (localStorage.getItem(nuevo) === null) localStorage.setItem(nuevo, localStorage.getItem(k));
+      localStorage.removeItem(k);
+    });
+    document.cookie = 'mya_cookies=; Max-Age=0; Path=/';
+  } catch (e) { /* sin almacenamiento */ }
   limpiar();
 
   /* ---------- textos ---------- */
@@ -174,10 +184,10 @@
         sections: [
           { title: t.introT, description: t.intro },
           { title: t.necT, description: t.nec, linkedCategory: 'necessary', cookieTable: tabla([
-            [COOKIE, 'eleccion', 'meses'], ['ilumelec-cotizacion', 'carrito', 'borrar'], ['mya-idioma', 'idioma', 'borrar'],
-            ['mya-opiniones', 'opiniones', 'borrar'], ['mya-azar, pos:…, ma-from-product', 'recorrido', 'pestana']]) },
+            [COOKIE, 'eleccion', 'meses'], ['ma-carrito', 'carrito', 'borrar'], ['ma-idioma', 'idioma', 'borrar'],
+            ['ma-opiniones', 'opiniones', 'borrar'], ['ma-azar, pos:…, ma-from-product', 'recorrido', 'pestana']]) },
           { title: t.prefT, description: t.pref, linkedCategory: 'preferences', cookieTable: tabla([
-            ['mya-sin-filtros', 'filtros', 'borrar'], ['mya-banner', 'anuncio', 'borrar']]) },
+            ['ma-sin-filtros', 'filtros', 'borrar'], ['ma-banner', 'anuncio', 'borrar']]) },
           { title: t.terT, description: t.ter },
           { title: t.masT, description: t.mas },
         ],
@@ -210,7 +220,7 @@ html.show--preferences #cc-main{--cc-z-index:2147483000}
 }`;
 
   const idiomaActual = () => {
-    try { const l = localStorage.getItem('mya-idioma'); return T.hasOwnProperty(l) ? l : 'es'; } catch (e) { return 'es'; }
+    try { const l = localStorage.getItem('ma-idioma'); return T.hasOwnProperty(l) ? l : 'es'; } catch (e) { return 'es'; }
   };
 
   // enlaces al final de la página, para cambiar o retirar la elección en cualquier momento
