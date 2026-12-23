@@ -4,7 +4,7 @@
    El mensaje a la tienda sale en español. */
 (function () {
   'use strict';
-  const VERSION_DATOS = 6;
+  const VERSION_DATOS = 7;
   // código: [nombre propio, nombre en español, etiqueta lang]
   const IDIOMAS = { es: ['Español', 'español', 'es'], en: ['English', 'inglés', 'en'], pt: ['Português', 'portugués', 'pt'], fr: ['Français', 'francés', 'fr'],
     it: ['Italiano', 'italiano', 'it'], de: ['Deutsch', 'alemán', 'de'], zh: ['中文', 'chino', 'zh-Hans'] };
@@ -64,8 +64,6 @@
       const fija = /^(Referencia|Marca|Tipo de producto|Unidad de venta)$/;
       if (F.g) F.g = F.g.map(([g, filas]) => [t(g), filas.map(([a, b]) => fija.test(a) ? [a, b] : [t(a), t(b)])]);
       if (F.doc) F.doc = F.doc.map(([nom, url]) => [t(nom), url]);
-      // en la fuente queda el fabricante y el enlace (los títulos de sus archivos están en español)
-      if (F.f) F.f = F.f.map(([, url]) => [(productos.get(id) || {}).b || '', url]).filter(([b, url], k, a) => b + url && a.findIndex((x) => x[1] === url) === k);
       hecha[id] = F;
     });
     return hecha;
@@ -241,20 +239,9 @@
 
   // avisos propios del idioma y protección de nombres frente al traductor del navegador
   const NOMBRES = '.card__brand, .card__name, .sg-n, .vc__tag, #pdp h1, .logo, [data-brand]';
-  // en otro idioma, los archivos en español se cambian por la ficha en PDF generada en el idioma elegido
-  const archivosEnElIdioma = () => {
-    const s = document.querySelector('#pdp #documentos:not([data-i])'), b = document.querySelector('#pdp [data-pq-add]');
-    const F = s && b && window.FICHAS && window.FICHAS[b.dataset.pqAdd];
-    if (!F || F.x) return;
-    s.dataset.i = 1;
-    [...s.children].forEach((e) => { if (e.tagName !== 'H2') e.remove(); });
-    s.insertAdjacentHTML('beforeend', '<table class="docs"><thead><tr><th scope="col">Documento</th><th scope="col"><span class="sr">Descarga</span></th></tr></thead><tbody><tr><td>Ficha técnica (PDF)<small>Traducido al idioma de la tienda</small></td><td><button type="button" class="btn btn--sm btn--line" data-ficha="' + b.dataset.pqAdd.replace(/"/g, '') + '">Descargar</button></td></tr></tbody></table>');
-  };
-
   const extras = () => {
     document.querySelectorAll(NOMBRES).forEach((e) => { if (!e.hasAttribute('translate')) e.setAttribute('translate', 'no'); });
     if (L === 'es') return;
-    archivosEnElIdioma();
     const ok = document.getElementById('legal-ok');
     if (ok && !document.querySelector('.i18n-oficial')) ok.closest('label').insertAdjacentHTML('afterend', '<p class="i18n-oficial">La versión en español es la oficial.</p>');
   };
