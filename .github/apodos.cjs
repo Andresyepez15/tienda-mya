@@ -15,6 +15,10 @@ if (!fs.existsSync('sinonimos.js')) falla('sinonimos.js (ya no existe) y por eso
 poner('src="sinonimos.js', /<script src="variantes\.js[^"]*"><\/script>/,
   (m) => m + nl + '<script src="sinonimos.js?v=5"></script>', 'la carga de scripts');
 
+// arreglo de la ventana de compra (ventana.js)
+if (fs.existsSync('ventana.js')) poner('src="ventana.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
+  (m) => m + nl + '<script src="ventana.js?v=1"></script>', 'la carga de scripts');
+
 poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/\)\.filter\(Boolean\);/,
   () => "// t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno" + nl +
     "  const tokens = (q) => { const t = norm(q).split(/\\s+/).filter(Boolean); t.ap = window.apodos ? window.apodos.plan(q) : null; return t; };",
