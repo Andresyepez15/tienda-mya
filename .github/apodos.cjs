@@ -23,6 +23,10 @@ if (fs.existsSync('ventana.js')) poner('src="ventana.js', /<script src="sinonimo
 if (fs.existsSync('estilo.js')) poner('src="estilo.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
   (m) => m + nl + '<script src="estilo.js?v=1"></script>', 'la carga de scripts');
 
+// cambio de idioma (idiomas.js e idiomas/xx.js): justo después del buscador, para que amplíe también las búsquedas
+if (fs.existsSync('idiomas.js')) poner('src="idiomas.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
+  (m) => m + nl + '<script src="idiomas.js?v=1"></script>', 'la carga de scripts');
+
 // datos de la empresa, IVA y textos legales (legal.js, legal.html)
 h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
   .replace("telefono: '',", "telefono: '301 870 4924',")
