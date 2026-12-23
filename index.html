@@ -1406,15 +1406,15 @@ html.is-tienda #catalogo .sec__head { display: none; }
 
 <div class="toast" id="toast" role="status"><span id="toast-t"></span><button type="button" data-open-cart>Ver carrito</button></div>
 
-<script src="textos.js?v=5"></script>
+<script src="textos.js?v=6"></script>
 <script src="variantes.js?v=3"></script>
 <script src="sinonimos.js?v=5"></script>
-<script defer src="legal.js?v=1"></script>
+<script defer src="legal.js?v=2"></script>
 <script src="estilo.js?v=1"></script>
 <script src="ventana.js?v=1"></script>
 <script>
 // Versión del sitio: se pide sin caché en cada carga para que data.js y fichas.js nunca queden viejos tras una actualización.
-window.__V='1797976842898';document.write('<script src="data.js?v=1797976842898"><\/script>');
+window.__V='1798049738681';document.write('<script src="data.js?v=1798049738681"><\/script>');
 if (/[?&]p=/.test(location.search)) document.write('<link rel="preload" as="script" href="fichas.js?v=' + window.__V + '">');
 </script>
 <script>
@@ -1487,7 +1487,7 @@ const TIENDA = {
   const quoteText = () => {
     const name = ($('#q-name').value || '').trim();
     const lines = cartLines().map(({ i, q }) => `• ${q} ${i.u === 'm' ? 'm' : 'und'} — ${i.n} (Ref. ${i.id}) — ${money(i.p * q)}`);
-    return `Hola M&A Eléctricos, quiero cotizar estos materiales${name ? ' (' + name + ')' : ''}:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(cartSum())}${$('#legal-ok')?.checked ? '\n\nAutorizo el tratamiento de mis datos según la política de datos publicada en la tienda.' : ''}`;
+    return `Hola M&A Eléctricos, quiero cotizar estos materiales${name ? ' (' + name + ')' : ''}:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(cartSum())}${window.legalTexto ? window.legalTexto() : ''}`;
   };
   function markAdd(b) {
     const id = b.dataset.add, n = cart[id];

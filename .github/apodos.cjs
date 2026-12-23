@@ -29,18 +29,54 @@ h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
   .replace("correo: '',", "correo: 'electricoseingenierias@hotmail.com',")
   .replace("direccion: 'Barranquilla, Atlántico',", "direccion: 'Calle 5 #10-01, Guamal, Magdalena',")
   .split('IVA según aplique').join('IVA incluido');
-if (fs.existsSync('legal.js')) poner('src="legal.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script defer src="legal.js?v=1"></script>', 'la carga de scripts');
+if (fs.existsSync('legal.js')) {
+  poner('src="legal.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
+    (m) => m + nl + '<script defer src="legal.js?v=2"></script>', 'la carga de scripts');
+  h = h.replace('src="legal.js?v=1"', 'src="legal.js?v=2"');
+}
 
-// los breakers no se anuncian para sistemas solares (muchos son solo para corriente alterna)
+// sube el número que va detrás de "archivo?v=" para que el navegador no use la copia guardada
+const renovar = (archivo) => { h = h.replace(new RegExp(archivo.replace('.', '\\.') + '\\?v=(\\d+)"'), (m, v) => archivo + '?v=' + (+v + 1) + '"'); };
+
+// textos de producto sin promesas que no se puedan sostener (los breakers no se anuncian para sistemas solares)
 if (fs.existsSync('textos.js')) {
   const t = fs.readFileSync('textos.js', 'utf8');
-  const n = t.replace('comercios, edificios, industrias y sistemas solares.', 'comercios, edificios e industrias.');
-  if (n !== t) { fs.writeFileSync('textos.js', n); h = h.replace('textos.js?v=4"', 'textos.js?v=5"'); }
+  const n = [
+    ['comercios, edificios, industrias y sistemas solares.', 'comercios, edificios e industrias.'],
+    ['Permite hacer una unión segura y aislada, incluso bajo tierra o con humedad.', 'Permite hacer una unión aislada. Revise en la ficha si sirve para enterrar o para sitios húmedos.'],
+    ['Permite hacer una unión segura y aislada, incluso en exteriores.', 'Permite hacer una unión aislada. Revise en la ficha si sirve para exteriores.'],
+    ['criar pollos y lechones, mantener comida caliente y en algunos tratamientos.', 'criar pollos y lechones y para mantener comida caliente.'],
+    ['para que no dañen el transformador ni la red.', 'para ayudar a proteger el transformador y la red.'],
+    ['Cuida los equipos de la casa o la empresa cuando cae un rayo o hay subidas bruscas de energía.', 'Ayuda a reducir el daño por subidas bruscas de energía, como las que causa un rayo. Necesita puesta a tierra.'],
+    ['Mantiene la energía estable para que computadores, neveras y equipos no se dañen con las subidas y bajadas.', 'Ayuda a mantener estable la energía de computadores, neveras y otros equipos ante subidas y bajadas.'],
+    ['para que el daño no llegue a los equipos ni a la red.', 'para ayudar a que el daño no llegue a los equipos ni a la red.'],
+  ].reduce((s, [a, b]) => s.split(a).join(b), t);
+  if (n !== t) { fs.writeFileSync('textos.js', n); renovar('textos.js'); }
 }
-// la autorización de datos viaja en el mensaje de la cotización
-if (!h.includes('Autorizo el tratamiento de mis datos según la política')) h = h.replace('\\nTotal estimado: ${money(cartSum())}`;',
-  "\\nTotal estimado: ${money(cartSum())}${$('#legal-ok')?.checked ? '\\n\\nAutorizo el tratamiento de mis datos según la política de datos publicada en la tienda.' : ''}`;");
+
+// certificados (RETIE): junto al organismo va su código de acreditación ONAC; sin número de certificado no se afirma que lo tenga
+if (fs.existsSync('fichas.js')) {
+  const t = fs.readFileSync('fichas.js', 'utf8');
+  const n = t
+    .replace(/Producto certificado RETIE, según el catálogo técnico Ciles 2024 \(organismo de certificación QCERT\)/g, 'Pida copia del certificado de conformidad vigente antes de comprar')
+    .replace(/\(CIDET\)/g, '(CIDET, acreditación ONAC 09-CPR-004)')
+    .replace(/CIDET N° /g, 'CIDET (acreditación ONAC 09-CPR-004) N° ')
+    .replace(/Certificado CIDET según RETIE/g, 'Certificado CIDET (ONAC 09-CPR-004) según RETIE')
+    .replace(/Certificados CIDET(?! \()/g, 'Certificados CIDET (ONAC 09-CPR-004)')
+    .replace(/QCERT N° /g, 'QCERT (acreditación ONAC 11-CPR-003) N° ');
+  if (n !== t) {
+    fs.writeFileSync('fichas.js', n);
+    // fichas.js y data.js se piden con la versión del sitio
+    const v = String(Date.now());
+    h = h.replace(/window\.__V='\d+'/, `window.__V='${v}'`).replace(/data\.js\?v=\d+/, `data.js?v=${v}`);
+    if (fs.existsSync('version.json')) fs.writeFileSync('version.json', `{"v":${v}}`);
+  }
+}
+
+// la aceptación de las condiciones y la autorización de datos viajan en el mensaje de la cotización (legal.js)
+if (!h.includes('window.legalTexto')) h = h
+  .replace(/\$\{\$\('#legal-ok'\)\?\.checked \? '[^']*' : ''\}/, '')
+  .replace('\\nTotal estimado: ${money(cartSum())}`;', '\\nTotal estimado: ${money(cartSum())}${window.legalTexto ? window.legalTexto() : \'\'}`;');
 
 poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/\)\.filter\(Boolean\);/,
   () => "// t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno" + nl +

@@ -24,10 +24,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet -- index.html textos.js && exit 0
+          git diff --quiet -- index.html textos.js fichas.js version.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Buscador: se reconectan los apodos que una subida habia quitado" index.html textos.js
+          git commit -m "Ajustes de la tienda que una subida habia quitado" index.html textos.js fichas.js version.json
           git pull --rebase
           git push
           # los cambios hechos por Actions no publican solos en Pages

@@ -3,63 +3,556 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Información legal | Eléctricos e Ingeniería M&amp;A S.A.S.</title>
+<title>Centro legal | Eléctricos e Ingeniería M&amp;A S.A.S.</title>
+<meta name="description" content="Condiciones de compra, garantía, retracto, reversión del pago, PQR y política de datos de Eléctricos e Ingeniería M&amp;A S.A.S.">
 <link rel="icon" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff;color:#14213d;font:400 16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:28px;margin:8px 0 4px}h2{font-size:21px;margin:36px 0 8px;border-top:1px solid #e3e7ef;padding-top:24px}
-a{color:#14213d;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin:16px 0}li{margin:6px 0}
-.volver{display:inline-block;border:1.5px solid #14213d;border-radius:2px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:14px}
-@media print{nav,.volver{display:none}}
+:root{--navy:#1f2b4d;--navy-d:#141c33;--orange:#f7941d;--ink-o:#9a5400;--line:#e2e6ee;--bg:#f4f6fa;--txt:#14181f;--muted:#4a5266}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--txt);font:400 15.5px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+a{color:#163a8a}
+h1,h2,h3{line-height:1.2;letter-spacing:-.015em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy-d);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.top img{display:block;width:180px;height:auto}
+.top a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.hero{background:var(--bg);border-bottom:1px solid var(--line);padding:30px 0 26px}
+.hero h1{font-size:34px;font-weight:800}
+.hero p{margin:8px 0 0;color:var(--muted);max-width:720px}
+.hero .ver{font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bt{font:600 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:12px 16px;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block}
+.bt.alt{background:#fff;color:var(--navy)}
+.bt.wa{background:#13803d;border-color:#13803d}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.res a{display:block;background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);padding:14px;text-decoration:none;color:var(--txt);border-radius:2px}
+.res b{display:block;font-size:20px;font-weight:800;color:var(--navy)}
+.res span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;align-items:start;padding-top:28px;padding-bottom:70px}
+.idx{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-right:1px solid var(--line);padding-right:14px;font-size:13.5px}
+.idx summary{display:none}
+.idx h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-o);margin:16px 0 4px}
+.idx a{display:block;padding:3px 0;color:var(--txt);text-decoration:none}
+.idx a:hover{text-decoration:underline}
+.parte{margin:52px 0 0;padding:14px 16px;background:var(--navy);color:#fff;font-size:15px;text-transform:uppercase;letter-spacing:.06em;border-radius:2px}
+.doc>.parte:first-child{margin-top:0}
+.sec{padding:26px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+.sec h2{font-size:21px;font-weight:700;margin-bottom:10px}
+.sec h3{font-size:16px;font-weight:700;margin:18px 0 4px}
+.sec p{margin:8px 0}
+.sec ul,.sec ol{margin:8px 0;padding-left:22px}
+.sec li{margin:5px 0}
+.base{font-size:12.5px;color:var(--muted);background:var(--bg);border-left:3px solid var(--line);padding:6px 10px;margin:12px 0}
+.up{display:inline-block;font-size:12.5px;margin:4px 0 10px;text-decoration:none}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+form{background:var(--bg);border:1px solid var(--line);padding:18px;margin-top:14px;border-radius:2px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.c{display:block;font-size:13px;font-weight:600;margin:10px 0 0}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:400 15px "Plus Jakarta Sans",system-ui,sans-serif;padding:10px;border:1px solid #bcc4d6;border-radius:2px;background:#fff;color:var(--txt)}
+textarea{min-height:110px;resize:vertical}
+.ok{display:flex;gap:9px;align-items:flex-start;margin:14px 0;font-size:13.5px}
+.ok input{width:18px;height:18px;flex:none;margin:2px 0 0}
+#radicado{border:2px solid #13803d;background:#eefaf2;padding:14px;margin-top:14px}
+#radicado b{font-size:19px}
+[hidden]{display:none!important}
+footer{background:var(--navy-d);color:#c4ccdf;font-size:13px;padding:22px 0}
+footer a{color:#fff}
+@media(max-width:900px){
+.grid{display:block;padding-top:16px}
+.idx{position:static;max-height:none;border:1px solid var(--line);padding:0 14px;margin-bottom:22px;border-radius:2px}
+.idx summary{display:list-item;cursor:pointer;font-weight:700;padding:12px 0}
+.idx a{padding:6px 0}
+.hero h1{font-size:27px}
+.fila{grid-template-columns:1fr}
+#empresa table,#empresa tbody,#empresa tr,#empresa th,#empresa td{display:block;width:auto}#empresa th{border-bottom:0}#empresa td{overflow-wrap:anywhere;margin-bottom:8px}
+.res a{padding:10px 12px}.res b{font-size:17px}.res span{display:block;line-height:1.4}
+.top img{width:140px}
+}
+@media print{.top,.idx,.acts,.up,form,#radicado,.res{display:none!important}.grid{display:block}.parte{background:none;color:#000;border-bottom:2px solid #000;padding-left:0}a{color:#000;text-decoration:none}}
 </style>
 </head>
 <body>
-<main>
-<a class="volver" href="./">← Volver a la tienda</a>
-<h1>Información legal</h1>
-<p><b>Eléctricos e Ingeniería M&amp;A S.A.S.</b> · NIT 901751650-8<br>
-Dirección de notificación judicial: Calle 5 #10-01, Guamal, Magdalena<br>
-WhatsApp y teléfono: <a href="https://wa.me/573018704924">301 870 4924</a><br>
-Correo: <a href="mailto:electricoseingenierias@hotmail.com">electricoseingenierias@hotmail.com</a><br>
-Facturación: <a href="mailto:facturacion.electricoseingenierias@hotmail.com">facturacion.electricoseingenierias@hotmail.com</a></p>
-<nav><a href="#condiciones">Condiciones generales</a><a href="#garantia">Garantía y devoluciones</a><a href="#datos">Datos personales</a><a href="#pqr">Peticiones, quejas y reclamos</a></nav>
+<header class="top"><div class="wrap"><a href="./" aria-label="Volver a la tienda"><img src="assets/logo-blanco.png" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="1014" height="264"></a><a href="./">← Volver a la tienda</a></div></header>
 
-<h2 id="condiciones">Condiciones generales</h2>
-<ol>
-<li><b>Qué es este sitio.</b> Un catálogo para cotizar materiales eléctricos. Enviar una lista no es una compra: la venta se perfecciona cuando confirmamos precio, disponibilidad y entrega, y usted acepta.</li>
-<li><b>Precios.</b> En pesos colombianos, con IVA incluido. El valor del envío se informa aparte, antes de que usted acepte el pedido. Los precios de lista pueden cambiar y están sujetos a existencias; el precio, su vigencia y la disponibilidad se confirman en cada cotización.</li>
-<li><b>Edad.</b> Para comprar debe ser mayor de 18 años. Los menores solo pueden hacerlo con autorización de sus padres o representante.</li>
-<li><b>Entrega.</b> Los envíos se hacen por empresa transportadora. El plazo estimado depende del destino y se le informa al confirmar el pedido; en ningún caso supera los 30 días calendario.</li>
-<li><b>Resumen del pedido.</b> Antes de pagar recibirá los productos, cantidades, precio total, valor del envío, plazo de entrega y forma de pago.</li>
-<li><b>Imágenes.</b> Son de referencia. Si lo que necesita depende de un color, medida, marca o diseño exacto, confírmelo antes de comprar.</li>
-<li><b>Instalación.</b> Los materiales eléctricos deben ser instalados por personal calificado, según el Reglamento Técnico de Instalaciones Eléctricas (RETIE).</li>
-<li><b>Ley aplicable.</b> Las leyes de la República de Colombia, incluida la Ley 1480 de 2011 (Estatuto del Consumidor).</li>
-</ol>
+<section class="hero" id="inicio"><div class="wrap">
+  <h1>Centro legal</h1>
+  <p>Las reglas de compra, sus derechos como consumidor, la seguridad de los productos y el manejo de sus datos, en un solo lugar.</p>
+  <p class="ver"><b>Eléctricos e Ingeniería M&amp;A S.A.S.</b> · <span style="white-space:nowrap">NIT 901751650-8</span> · Versión 2.0, vigente desde el 23 de diciembre de 2026</p>
+  <div class="acts">
+    <a class="bt" href="#pqr">Radicar una PQR, garantía o retracto</a>
+    <button class="bt alt" type="button" onclick="print()">Imprimir o guardar en PDF</button>
+  </div>
+  <div class="res">
+    <a href="#garantia"><b>1 año</b><span>Garantía legal si el producto no anuncia un plazo distinto</span></a>
+    <a href="#retracto"><b>5 días hábiles</b><span>Para retractarse, contados desde la entrega</span></a>
+    <a href="#entregas"><b>30 días</b><span>Plazo máximo de entrega si no se acuerda otro</span></a>
+    <a href="#pqr"><b>15 días hábiles</b><span>Para responder su reclamación</span></a>
+    <a href="#datos"><b>Sus datos</b><span>Conocer, corregir y suprimir, sin costo</span></a>
+  </div>
+</div></section>
 
-<h2 id="garantia">Garantía y devoluciones</h2>
-<p><b>Garantía.</b> 1 año por defectos de fábrica, contado desde la entrega, sin perjuicio de los demás derechos que reconoce la Ley 1480 de 2011. Para reclamar, escriba a nuestro correo o WhatsApp con la factura y la descripción de la falla. Respondemos dentro de los 15 días hábiles.</p>
-<p><b>Retracto.</b> En compras a distancia puede retractarse dentro de los 5 días hábiles siguientes a la entrega, devolviendo el producto en las mismas condiciones en que lo recibió. El transporte de la devolución corre por su cuenta. Le reintegramos el dinero sin descuentos en un máximo de 15 días calendario. Aplican las excepciones del artículo 47 de la Ley 1480, como los productos hechos según sus especificaciones.</p>
-<p><b>Reversión del pago.</b> Si pagó por medio electrónico y hubo fraude, una operación no solicitada, o el producto no llegó, llegó distinto o defectuoso, puede pedir la reversión dentro de los 5 días hábiles, ante nosotros y ante el emisor de su medio de pago.</p>
+<div class="wrap grid">
+<details class="idx" id="indice" open>
+  <summary>Índice</summary>
+  <nav aria-label="Índice del centro legal">
+    <h3>I. La empresa</h3>
+    <a href="#empresa">1. Quiénes somos</a>
+    <h3>II. Condiciones de compra</h3>
+    <a href="#condiciones">2. Alcance y aceptación</a>
+    <a href="#quien">3. Quién puede comprar</a>
+    <a href="#compra">4. Cómo se compra</a>
+    <a href="#precios">5. Precios y disponibilidad</a>
+    <a href="#pagos">6. Pagos y factura</a>
+    <a href="#entregas">7. Envíos y entregas</a>
+    <h3>III. Después de la compra</h3>
+    <a href="#garantia">8. Garantía legal</a>
+    <a href="#retracto">9. Derecho de retracto</a>
+    <a href="#reversion">10. Reversión del pago</a>
+    <a href="#pqr">11. PQR y reclamaciones</a>
+    <h3>IV. Productos eléctricos</h3>
+    <a href="#seguridad">12. Seguridad e instalación</a>
+    <a href="#certificados">13. Certificados RETIE</a>
+    <a href="#marcas">14. Imágenes y marcas</a>
+    <h3>V. Datos y privacidad</h3>
+    <a href="#datos">15. Política de datos</a>
+    <a href="#derechos-datos">16. Derechos sobre sus datos</a>
+    <a href="#privacidad">17. Aviso de privacidad</a>
+    <a href="#almacenamiento">18. Navegador y cámara</a>
+    <a href="#comunicaciones">19. Mensajes comerciales</a>
+    <h3>VI. Disposiciones finales</h3>
+    <a href="#finales">20. Responsabilidad y ley</a>
+  </nav>
+</details>
 
-<h2 id="datos">Política de tratamiento de datos personales</h2>
+<main class="doc">
+
+<h2 class="parte">Parte I · La empresa</h2>
+
+<section class="sec" id="empresa">
+<h2>1. Quiénes somos</h2>
+<div class="tbl"><table>
+<tr><th>Razón social</th><td>Eléctricos e Ingeniería M&amp;A S.A.S.</td></tr>
+<tr><th>NIT</th><td>901751650-8</td></tr>
+<tr><th>Domicilio y notificación judicial</th><td>Calle 5 #10-01, Guamal, Magdalena, Colombia</td></tr>
+<tr><th>Teléfono y WhatsApp</th><td><a href="https://wa.me/573018704924">301 870 4924</a></td></tr>
+<tr><th>Atención al cliente y PQR</th><td><a href="mailto:electricoseingenierias@hotmail.com">electricoseingenierias@hotmail.com</a></td></tr>
+<tr><th>Facturación</th><td><a href="mailto:facturacion.electricoseingenierias@hotmail.com">facturacion.electricoseingenierias@hotmail.com</a></td></tr>
+<tr><th>Autoridad de protección al consumidor</th><td><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio (www.sic.gov.co)</a></td></tr>
+</table></div>
+<p class="base">Base: Ley 1480 de 2011, artículo 50, literal a) y parágrafo.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<h2 class="parte">Parte II · Condiciones de compra</h2>
+
+<section class="sec" id="condiciones">
+<h2>2. Alcance y aceptación</h2>
+<p>Estas condiciones regulan el uso de esta tienda en línea, las solicitudes de cotización y las compras que se hagan a partir de ellas. Están publicadas en todo momento, antes y después de comprar, y usted puede imprimirlas o guardarlas en PDF.</p>
 <ul>
-<li><b>Responsable:</b> Eléctricos e Ingeniería M&amp;A S.A.S., con los datos de contacto de esta página.</li>
-<li><b>Datos que tratamos:</b> nombre o empresa, teléfono, correo, dirección de entrega y detalle del pedido.</li>
-<li><b>Finalidades:</b> cotizar, vender, facturar, entregar y atender garantías y reclamos. No enviamos publicidad sin una autorización aparte.</li>
-<li><b>Sus derechos (Ley 1581 de 2012):</b> conocer, actualizar, rectificar y suprimir sus datos, pedir prueba de la autorización, revocarla y presentar quejas ante la Superintendencia de Industria y Comercio.</li>
-<li><b>Cómo ejercerlos:</b> escriba a electricoseingenierias@hotmail.com. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles.</li>
-<li><b>Terceros:</b> usamos WhatsApp (Meta) y correo Hotmail (Microsoft), que pueden tratar datos fuera de Colombia. La transportadora recibe los datos necesarios para la entrega.</li>
-<li><b>En su dispositivo:</b> el sitio guarda en su navegador la lista del carrito y preferencias de visualización.</li>
-<li><b>Buscador por imagen:</b> la foto que tome o suba se analiza en su propio dispositivo; no la recibimos ni la guardamos.</li>
-<li><b>Servicios externos:</b> las letras y los iconos se cargan desde Google Fonts y jsDelivr, que reciben datos técnicos de la conexión, como la dirección IP.</li>
-<li><b>Vigencia:</b> desde el 23 de diciembre de 2026. Los datos se conservan mientras exista la relación comercial o una obligación legal.</li>
+<li>Navegar por la tienda no le genera ninguna obligación.</li>
+<li>Usted las acepta de forma expresa al marcar la casilla del carrito y enviar su solicitud.</li>
+<li>Su silencio nunca se entiende como aceptación.</li>
+<li>Si la tienda cambia estas condiciones, su compra sigue rigiéndose por la versión que usted aceptó.</li>
 </ul>
+<p class="base">Base: Ley 1480 de 2011, artículos 37 y 50, literal d); Decreto 1074 de 2015, artículo 2.2.2.37.9.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
 
-<h2 id="pqr">Peticiones, quejas y reclamos (PQR)</h2>
-<p>Escriba a <a href="mailto:electricoseingenierias@hotmail.com?subject=PQR">electricoseingenierias@hotmail.com</a> con el asunto «PQR» o al WhatsApp <a href="https://wa.me/573018704924">301 870 4924</a>. Conserve el mensaje enviado: registra la fecha y hora de su solicitud.</p>
-<p>Autoridad de protección al consumidor: <a href="https://www.sic.gov.co" rel="noopener">Superintendencia de Industria y Comercio (www.sic.gov.co)</a>.</p>
+<section class="sec" id="quien">
+<h2>3. Quién puede comprar</h2>
+<ul>
+<li><b>Personas naturales</b> mayores de 18 años con capacidad para contratar.</li>
+<li><b>Menores de edad:</b> la solicitud debe hacerla su padre, madre o representante.</li>
+<li><b>Personas jurídicas,</b> por medio de su representante o de una persona autorizada.</li>
+</ul>
+<h3>Consumidores y compras para una actividad económica</h3>
+<p>La protección al consumidor aplica cuando usted compra como destinatario final, para una necesidad propia, privada, familiar, doméstica o empresarial que no esté ligada intrínsecamente a su actividad económica. Si compra para revender, para instalar en obras de terceros o como insumo de su negocio, la relación es comercial y se rige por el Código de Comercio y por lo que se pacte, sin perjuicio de las garantías que ofrezca el fabricante. En caso de duda se le tratará como consumidor.</p>
+<p class="base">Base: Ley 1480 de 2011, artículos 4, 5 (numeral 3) y 52.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="compra">
+<h2>4. Cómo se compra</h2>
+<ol>
+<li><b>Arme su lista.</b> El carrito muestra cada producto, la cantidad, el precio unitario y el total. Puede corregirla o vaciarla.</li>
+<li><b>Envíe la solicitud</b> por WhatsApp o correo. Todavía no es una compra y esta página no cobra nada.</li>
+<li><b>Reciba el resumen del pedido.</b> Le respondemos con la descripción de los productos, precios unitarios y total con IVA, valor del envío por separado, total a pagar, medios de pago, plazo y lugar de entrega y vigencia de la oferta.</li>
+<li><b>Acepte de forma expresa</b> por escrito. Solo en ese momento se forma la venta. Antes puede desistir sin costo.</li>
+<li><b>Acuse de recibo.</b> A más tardar el día calendario siguiente al pedido le confirmamos el plazo de entrega, el precio exacto con impuestos, el envío y la forma de pago.</li>
+</ol>
+<p>Conservamos la prueba de la relación comercial. Si pide copia de las condiciones y de su transacción, se la entregamos dentro de los 3 días siguientes.</p>
+<p class="base">Base: Ley 527 de 1999, artículos 5 y 14; Ley 1480 de 2011, artículos 39, 46 y 50, literales d) y e); Decreto 1074 de 2015, artículos 2.2.2.37.8 a 2.2.2.37.10.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="precios">
+<h2>5. Precios y disponibilidad</h2>
+<ul>
+<li>Los precios están en <b>pesos colombianos e incluyen IVA</b>.</li>
+<li>El <b>envío no está incluido</b>: se le informa por separado, con su valor, antes de que acepte. Los costos que no se le informen no se le cobran.</li>
+<li>Si de un mismo producto aparecen dos precios, usted paga el menor.</li>
+<li>El precio publicado rige mientras esté publicado. La cotización indica hasta cuándo se mantiene la oferta.</li>
+<li>Si detectamos un error de publicación antes de su aceptación, se lo informamos de inmediato y usted decide sin costo si continúa. Esto no limita sus derechos como consumidor.</li>
+<li>La <b>disponibilidad</b> se confirma en la cotización. Si un producto pedido resulta no disponible, se lo informamos de inmediato; usted puede aceptar una nueva fecha o terminar el contrato y recibir todo lo pagado, sin descuentos, en máximo 15 días calendario.</li>
+</ul>
+<p class="base">Base: Ley 1480 de 2011, artículos 26, 29, 30, 46 y 50, literales b), c) y h) (modificado por la Ley 2439 de 2024).</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="pagos">
+<h2>6. Pagos y factura</h2>
+<ul>
+<li>Los medios de pago disponibles se le informan en la cotización, antes de que acepte.</li>
+<li><b>Nunca le pediremos</b> claves, códigos de verificación ni el número completo de su tarjeta, ni en esta página ni por chat.</li>
+<li>Para la factura electrónica envíe nombre o razón social, documento o NIT y correo a <a href="mailto:facturacion.electricoseingenierias@hotmail.com">facturacion.electricoseingenierias@hotmail.com</a>.</li>
+</ul>
+<p class="base">Base: Ley 1480 de 2011, artículo 50, literales c) y f).</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="entregas">
+<h2>7. Envíos y entregas</h2>
+<ul>
+<li>Enviamos por <b>empresa transportadora</b>. Frente a usted respondemos nosotros por que la entrega se haga en la dirección indicada.</li>
+<li>El plazo es el que se le informe y usted acepte. Si no se fija uno, la entrega se hace a más tardar en <b>30 días calendario</b> desde el día siguiente a su pedido.</li>
+<li>Si se supera el plazo, puede terminar el contrato y recibir todo lo pagado, sin descuentos, en máximo 15 días calendario.</li>
+<li><b>Al recibir,</b> revise el paquete, anote en la guía los daños o faltantes, tome fotos y avísenos pronto. No hacerlo no le quita la garantía.</li>
+</ul>
+<h3>Cable por metro y productos a la medida</h3>
+<p>Antes de aceptar, verifique tipo, calibre, color y longitud. El cable cortado a la longitud que usted pide es un bien confeccionado según sus especificaciones: no admite retracto, pero conserva la garantía legal.</p>
+<p class="base">Base: Ley 1480 de 2011, artículos 46, 47 (numeral 3) y 50, literal h) (modificado por la Ley 2439 de 2024); Decreto 1074 de 2015, artículo 2.2.2.37.7.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<h2 class="parte">Parte III · Después de la compra</h2>
+
+<section class="sec" id="garantia">
+<h2>8. Garantía legal</h2>
+<p>Es la obligación, sin costo adicional, de responder por la calidad, idoneidad, seguridad, buen estado y funcionamiento del producto. Responden solidariamente el fabricante y el vendedor.</p>
+<h3>Cuánto dura</h3>
+<ul>
+<li>El plazo anunciado para el producto. Algunas referencias anuncian más de un año; en ese caso rige el mayor anunciado.</li>
+<li>Si no se anuncia plazo, <b>un año</b> para productos nuevos.</li>
+<li>Cuenta desde la entrega. Se suspende mientras usted no pueda usar el producto por causa de la garantía. Si se cambia el producto, el plazo empieza de nuevo; las piezas cambiadas tienen garantía propia.</li>
+</ul>
+<h3>Qué incluye</h3>
+<ul>
+<li>Reparación gratuita, con repuestos y transporte cuando sea necesario.</li>
+<li>Si no admite reparación: cambio del producto o devolución del dinero.</li>
+<li>Si la falla se repite, usted elige: nueva reparación, devolución total o parcial del precio, o cambio por uno igual o de características no inferiores.</li>
+</ul>
+<h3>Cómo se reclama</h3>
+<ol>
+<li>Radique su solicitud en el <a href="#pqr">formulario de PQR</a>, por WhatsApp o correo, indicando el producto, la fecha de compra y la falla.</li>
+<li>Ponga el producto a disposición en el mismo sitio donde lo recibió o en nuestra dirección, como prefiera. Si requiere transporte, <b>el costo es nuestro</b>. Le damos constancia de recibo.</li>
+<li>Le respondemos por escrito, con las razones y pruebas, en máximo <b>15 días hábiles</b>.</li>
+<li>La reparación se hace en máximo 30 días hábiles desde que entrega el producto (60 si le prestamos uno). El cambio, en máximo 10 días hábiles. La devolución del dinero, cuando proceda, en máximo 15 días hábiles desde que entrega el producto. Tras nuestra decisión usted tiene 15 días hábiles para poner el producto a disposición.</li>
+</ol>
+<h3>Cuándo no aplica</h3>
+<p>Solo cuando demostremos que el defecto viene de fuerza mayor o caso fortuito, del hecho de un tercero, del uso indebido del producto o de no seguir las instrucciones de instalación, uso o mantenimiento entregadas en castellano.</p>
+<p class="base">Base: Ley 1480 de 2011, artículos 7 a 12, 16 y 58; Decreto 1074 de 2015, artículos 2.2.2.32.2.1 a 2.2.2.32.2.9.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="retracto">
+<h2>9. Derecho de retracto</h2>
+<p>En las compras a distancia (por internet, teléfono o WhatsApp) puede arrepentirse, sin dar explicaciones, dentro de los <b>5 días hábiles</b> siguientes a la entrega.</p>
+<ul>
+<li>Devuelva el producto por los mismos medios y en las mismas condiciones en que lo recibió. Usted asume el transporte y los demás costos de la devolución.</li>
+<li>Le devolvemos <b>todo lo pagado, sin descuentos ni retenciones</b>, en máximo <b>15 días calendario</b> desde que ejerza el derecho, una vez haya suministrado los datos correctos y devuelto el producto.</li>
+<li>La devolución se hace por el medio de pago que usted prefiera.</li>
+</ul>
+<p><b>No procede</b> sobre bienes confeccionados según sus especificaciones o claramente personalizados (como el cable cortado a la medida), bienes que por su naturaleza no puedan devolverse o se deterioren con rapidez, ni bienes de uso personal.</p>
+<p class="base">Base: Ley 1480 de 2011, artículo 47 (modificado por la Ley 2439 de 2024, artículos 3 y 5); Corte Constitucional, sentencia C-192 de 2026.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="reversion">
+<h2>10. Reversión del pago</h2>
+<p>Si pagó con tarjeta u otro medio electrónico una compra hecha a distancia, puede pedir que se reverse el pago, total o parcialmente, cuando:</p>
+<ul>
+<li>fue objeto de fraude o la operación no la solicitó;</li>
+<li>no recibió el producto;</li>
+<li>el producto no corresponde a lo pedido o no tiene las características informadas;</li>
+<li>el producto está defectuoso.</li>
+</ul>
+<p>Dentro de los <b>5 días hábiles</b> siguientes a la fecha en que supo del fraude, debió recibir el producto o lo recibió mal, debe hacer las dos cosas:</p>
+<ol>
+<li><b>Presentarnos la queja</b> con las razones, la causal, el valor y el medio de pago usado, indicando que el producto queda a disposición para recogerlo en el mismo lugar. Le entregamos constancia con fecha y causal.</li>
+<li><b>Avisar al emisor</b> de su tarjeta o medio de pago, adjuntando la constancia de la queja.</li>
+</ol>
+<p>Los participantes del pago tienen 15 días hábiles para hacer efectiva la reversión. No aplica a pagos hechos de forma presencial. La mala fe demostrada puede ser sancionada.</p>
+<p class="base">Base: Ley 1480 de 2011, artículo 51; Decreto 1074 de 2015, artículos 2.2.2.51.1 a 2.2.2.51.14.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="pqr">
+<h2>11. Peticiones, quejas y reclamos (PQR)</h2>
+<p>Cada solicitud recibe un <b>número de radicado con fecha y hora</b>. Para hacer seguimiento, escríbanos citando ese número.</p>
+<div class="tbl"><table>
+<tr><th>Solicitud</th><th>Respuesta máxima</th></tr>
+<tr><td>Reclamación, garantía, queja o petición</td><td>15 días hábiles</td></tr>
+<tr><td>Consulta de datos personales</td><td>10 días hábiles (hasta 5 más, avisando)</td></tr>
+<tr><td>Reclamo de datos personales</td><td>15 días hábiles (hasta 8 más, avisando)</td></tr>
+</table></div>
+
+<form id="f-pqr" autocomplete="on">
+  <div class="fila">
+    <label class="c">Tipo de solicitud
+      <select name="tipo" required>
+        <option value="">Elija…</option>
+        <option>Petición</option><option>Queja</option><option>Reclamo</option><option>Garantía</option><option>Retracto</option><option>Reversión del pago</option><option>Consulta de datos personales</option><option>Reclamo de datos personales (corregir o suprimir)</option><option>Seguimiento a un radicado</option>
+      </select>
+    </label>
+    <label class="c">Nombre completo o razón social<input name="nombre" required autocomplete="name"></label>
+    <label class="c">Documento o NIT<input name="documento" inputmode="numeric"></label>
+    <label class="c">Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+    <label class="c">Correo o dirección para la respuesta<input name="contacto" required autocomplete="email"></label>
+    <label class="c">Pedido, factura o radicado anterior<input name="pedido"></label>
+    <label class="c">Producto<input name="producto"></label>
+    <label class="c">Fecha de compra o entrega<input name="fecha" type="date"></label>
+  </div>
+  <div id="extra-rev" hidden>
+    <div class="fila">
+      <label class="c">Causal de la reversión
+        <select name="causal"><option value="">Elija…</option><option>Fraude</option><option>Operación no solicitada</option><option>Producto no recibido</option><option>No corresponde a lo pedido</option><option>Producto defectuoso</option></select>
+      </label>
+      <label class="c">Valor a reversar<input name="valor" inputmode="numeric"></label>
+    </div>
+    <label class="c">Medio de pago usado (solo banco y últimos 4 dígitos)<input name="medio" maxlength="60"></label>
+    <p style="font-size:13px">El producto queda a su disposición para recogerlo en el mismo lugar y condiciones. Avise también al emisor de su medio de pago.</p>
+  </div>
+  <label class="c">Explique su solicitud<textarea name="detalle" required></textarea></label>
+  <label class="ok"><input type="checkbox" required> <span>Autorizo el tratamiento de estos datos para tramitar mi solicitud, según la <a href="#datos">política de datos</a>.</span></label>
+  <div class="acts">
+    <button class="bt wa" type="submit" value="wa">Radicar por WhatsApp</button>
+    <button class="bt" type="submit" value="correo">Radicar por correo</button>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin-bottom:0">La página no guarda estos datos: arma el mensaje para que usted lo envíe. La solicitud queda radicada cuando lo envía.</p>
+</form>
+<div id="radicado" hidden role="status">
+  <p>Su número de radicado es <b id="r-num"></b><br>Generado el <span id="r-fecha"></span>.</p>
+  <p>Falta un paso: <b>envíe el mensaje</b> que se abrió. Guarde la constancia.</p>
+  <div class="acts"><a class="bt" id="r-abrir" href="#" target="_blank" rel="noopener">Abrir el mensaje otra vez</a><button class="bt alt" type="button" id="r-bajar">Descargar constancia</button></div>
+</div>
+
+<h3>Si no queda conforme</h3>
+<p>Después de la reclamación directa puede acudir a la <a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a> o al juez competente, incluido el del lugar donde hizo la compra. Los plazos para demandar son: garantía, hasta un año después de vencida; asuntos contractuales, hasta un año después de terminado el contrato; otros casos, hasta un año desde que conoció los hechos.</p>
+<p class="base">Base: Ley 1480 de 2011, artículos 50 literal g) (modificado por la Ley 2439 de 2024), 56 y 58; Ley 1581 de 2012, artículos 14 y 15.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<h2 class="parte">Parte IV · Productos eléctricos</h2>
+
+<section class="sec" id="seguridad">
+<h2>12. Seguridad e instalación</h2>
+<p>Un material eléctrico mal elegido o mal instalado puede causar electrocución o incendio.</p>
+<ul>
+<li>La instalación, modificación y mantenimiento deben hacerlos personas competentes, cumpliendo el Reglamento Técnico de Instalaciones Eléctricas (RETIE, Resolución 40117 de 2024, modificada por la Resolución 40284 de 2026).</li>
+<li>Antes de comprar verifique tensión, corriente, número de polos, capacidad de corte, calibre, grado de protección y si el equipo es para corriente alterna o continua. <b>No use en corriente continua</b> (paneles o baterías) una protección que no lo indique expresamente.</li>
+<li>Siga la ficha técnica y las instrucciones del fabricante. No abra ni modifique las protecciones.</li>
+<li>Si un producto presenta daño, recalentamiento o defecto, deje de usarlo y avísenos.</li>
+<li>Las descripciones de la tienda son generales y la asesoría por chat es orientativa: no reemplazan el diseño ni la revisión de un profesional.</li>
+<li>Si conocemos un defecto que pueda poner en riesgo a las personas, tomamos medidas correctivas y lo informamos a la autoridad en el término legal.</li>
+</ul>
+<p class="base">Base: Ley 1480 de 2011, artículos 3, 6, 19, 20 y 23; Resolución 40284 de 2026 del Ministerio de Minas y Energía (RETIE).</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="certificados">
+<h2>13. Certificados de conformidad</h2>
+<p>Los productos sujetos a RETIE deben contar con certificado de conformidad vigente antes de venderse.</p>
+<ul>
+<li>Puede <b>pedir copia del certificado</b> de cualquier producto sujeto al reglamento, antes o después de comprar, por <a href="https://wa.me/573018704924?text=Solicito%20copia%20del%20certificado%20de%20conformidad%20de%3A%20">WhatsApp</a> o <a href="mailto:electricoseingenierias@hotmail.com?subject=Certificado%20de%20conformidad">correo</a>.</li>
+<li>Los certificados que mencionan las fichas son los publicados por cada fabricante. Revise en la copia el número, el organismo certificador, el alcance y la vigencia.</li>
+</ul>
+<p class="base">Base: Resolución 40284 de 2026 del Ministerio de Minas y Energía (RETIE), Libro 4, numeral 4.2.7.4 y reglas de certificación de producto.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="marcas">
+<h2>14. Imágenes, marcas e información</h2>
+<ul>
+<li>Las <b>imágenes son de referencia y no están a escala</b>. Pueden diferir en color, diseño, empaque o acabado. Las medidas que valen son las de la descripción y la ficha.</li>
+<li>Solo se incluye lo indicado en el nombre y la descripción; los accesorios que aparezcan en la foto y no estén descritos no se incluyen.</li>
+<li>Si una referencia indica marca, se entrega esa marca. Cualquier cambio requiere su aceptación previa.</li>
+<li>Las marcas, logotipos y fotografías pertenecen a sus titulares. Se mencionan de buena fe para identificar los productos que se ofrecen; no implican vínculo, patrocinio ni representación oficial, salvo que se indique expresamente.</li>
+</ul>
+<h3>Titulares de derechos</h3>
+<p>Si considera que una imagen, texto o marca se usa sin autorización o con un error, escríbanos identificando el contenido y su titularidad. Lo retiramos mientras verificamos y le respondemos en máximo 15 días hábiles.</p>
+<p class="base">Base: Ley 1480 de 2011, artículos 23, 29, 30 y 50, literal b); Decisión 486 de 2000 de la Comunidad Andina, artículos 155 y 157; Decisión Andina 351 de 1993 y Ley 23 de 1982.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<h2 class="parte">Parte V · Datos y privacidad</h2>
+
+<section class="sec" id="datos">
+<h2>15. Política de tratamiento de datos personales</h2>
+<h3>Responsable</h3>
+<p>Eléctricos e Ingeniería M&amp;A S.A.S., NIT 901751650-8, Calle 5 #10-01, Guamal, Magdalena, teléfono 301 870 4924, correo electricoseingenierias@hotmail.com. El área de atención al cliente recibe las consultas y reclamos.</p>
+<h3>Principios</h3>
+<p>Tratamos sus datos con legalidad, finalidad, libertad, veracidad, transparencia, acceso y circulación restringida, seguridad y confidencialidad.</p>
+<h3>Qué datos tratamos y de dónde salen</h3>
+<div class="tbl"><table>
+<tr><th>Datos</th><th>Cuándo los recibimos</th></tr>
+<tr><td>Nombre o empresa, teléfono, correo y lista de productos</td><td>Cuando envía una cotización o nos escribe</td></tr>
+<tr><td>Documento o NIT, dirección y persona que recibe</td><td>Cuando confirma una compra, para facturar y entregar</td></tr>
+<tr><td>Hechos y soportes de su solicitud</td><td>Cuando radica una PQR, garantía o retracto</td></tr>
+<tr><td>Datos técnicos de conexión, como la dirección IP</td><td>Los reciben los proveedores técnicos cuando carga la página</td></tr>
+</table></div>
+<p>No pedimos datos sensibles. La tienda se dirige a mayores de edad y no recolecta a sabiendas datos de niños, niñas o adolescentes.</p>
+<h3>Para qué los usamos</h3>
+<ul>
+<li>Cotizar, vender, facturar, cobrar y entregar.</li>
+<li>Atender garantías, retractos, reversiones y PQR.</li>
+<li>Cumplir obligaciones contables, tributarias y legales, prevenir fraudes y responder a autoridades.</li>
+<li>Enviar publicidad <b>solo</b> si usted lo autoriza aparte.</li>
+</ul>
+<h3>Autorización</h3>
+<p>La pedimos antes de recibir sus datos, con la casilla del carrito o del formulario; el mensaje que usted envía incluye esa autorización y lo conservamos como prueba. Puede pedirnos copia. No está obligado a autorizar, pero sin esos datos no podemos cotizar ni entregar.</p>
+<h3>Con quién se comparten</h3>
+<ul>
+<li>WhatsApp (Meta) y el correo Hotmail/Outlook (Microsoft), que usamos para atenderle.</li>
+<li>La empresa transportadora, solo con lo necesario para la entrega.</li>
+<li>Proveedores contables y de facturación, y autoridades cuando la ley lo exija.</li>
+<li>GitHub (alojamiento de la página), Google Fonts (letras) y jsDelivr (iconos), que reciben datos técnicos de conexión.</li>
+</ul>
+<p>Algunos están fuera de Colombia. Al autorizar el tratamiento, usted autoriza de forma expresa esa transmisión o transferencia. No vendemos sus datos.</p>
+<h3>Seguridad, conservación y vigencia</h3>
+<p>Aplicamos medidas técnicas, humanas y administrativas para evitar pérdida, alteración o acceso no autorizado, limitamos quién los ve y reportamos a la autoridad los incidentes de seguridad. Conservamos los datos mientras sean necesarios para estas finalidades o lo exija una obligación legal o contractual; luego se suprimen. Las bases de datos estarán vigentes mientras la sociedad desarrolle su actividad y subsistan esas finalidades.</p>
+<p>Esta política rige desde el 23 de diciembre de 2026. Los cambios importantes se comunican antes de aplicarlos; si cambia la finalidad, pedimos una nueva autorización.</p>
+<p class="base">Base: Constitución Política, artículo 15; Ley 1581 de 2012, artículos 4, 7, 9, 12, 17 y 26; Decreto 1074 de 2015, capítulo 25.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="derechos-datos">
+<h2>16. Derechos sobre sus datos</h2>
+<ul>
+<li>Conocer, actualizar y rectificar sus datos, y consultarlos sin costo al menos una vez cada mes.</li>
+<li>Pedir prueba de la autorización y saber qué uso se les ha dado.</li>
+<li>Revocar la autorización o pedir la supresión, salvo que exista un deber legal o contractual de conservarlos.</li>
+<li>Presentar quejas ante la Superintendencia de Industria y Comercio, después de agotar la consulta o el reclamo ante nosotros.</li>
+</ul>
+<p>Puede ejercerlos usted, sus herederos, su representante o apoderado, acreditando su identidad o calidad.</p>
+<h3>Consultas</h3>
+<p>Se responden en máximo 10 días hábiles. Si no es posible, le explicamos el motivo y la nueva fecha, que no pasará de 5 días hábiles más.</p>
+<h3>Reclamos</h3>
+<ol>
+<li>Indique quién es, qué ocurrió, a dónde responderle y adjunte los soportes.</li>
+<li>Si falta algo, lo pedimos dentro de los 5 días siguientes; pasados 2 meses sin respuesta se entiende desistido.</li>
+<li>Si no nos corresponde, lo trasladamos en máximo 2 días hábiles y le avisamos.</li>
+<li>Completo el reclamo, marcamos el dato como «reclamo en trámite» en máximo 2 días hábiles.</li>
+<li>Se resuelve en máximo 15 días hábiles, ampliables hasta 8 más con aviso.</li>
+</ol>
+<p><a href="#pqr">Radicar una consulta o un reclamo de datos</a></p>
+<p class="base">Base: Ley 1581 de 2012, artículos 8, 14, 15 y 16; Decreto 1074 de 2015, artículos 2.2.2.25.2.6, 2.2.2.25.4.1 y 2.2.2.25.4.2.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="privacidad">
+<h2>17. Aviso de privacidad</h2>
+<p>Eléctricos e Ingeniería M&amp;A S.A.S. (NIT 901751650-8, Calle 5 #10-01, Guamal, Magdalena, 301 870 4924, electricoseingenierias@hotmail.com) trata sus datos para cotizar, vender, facturar, entregar y atender sus solicitudes. Usted puede conocerlos, actualizarlos, rectificarlos, suprimirlos y revocar su autorización. La política completa, y sus cambios, se publican en <a href="#datos">esta página</a>.</p>
+<p class="base">Base: Decreto 1074 de 2015, artículos 2.2.2.25.3.2 y 2.2.2.25.3.3.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="almacenamiento">
+<h2>18. Navegador, cámara y enlaces</h2>
+<ul>
+<li>La tienda <b>no usa cookies de publicidad ni de seguimiento</b>.</li>
+<li>Guarda en su navegador la lista del carrito, preferencias de pantalla y del buscador, y el punto donde iba navegando. Puede borrarlo desde la configuración del navegador.</li>
+<li><b>Buscador por imagen:</b> la foto que tome o suba se analiza en su propio dispositivo; no la recibimos ni la guardamos. El permiso de cámara se puede retirar en el navegador.</li>
+<li>Los enlaces a fabricantes, WhatsApp u otros sitios se rigen por las políticas de cada uno.</li>
+</ul>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<section class="sec" id="comunicaciones">
+<h2>19. Mensajes comerciales</h2>
+<ul>
+<li>No le enviamos publicidad sin su autorización, y no es requisito para comprar.</li>
+<li>Si la autoriza, solo escribimos o llamamos de lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m.; nunca domingos ni festivos.</li>
+<li>Puede cancelarla cuando quiera respondiendo el mensaje o escribiendo a nuestro correo.</li>
+</ul>
+<p class="base">Base: Ley 2300 de 2023, artículos 3 y 5.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
+<h2 class="parte">Parte VI · Disposiciones finales</h2>
+
+<section class="sec" id="finales">
+<h2>20. Responsabilidad y ley aplicable</h2>
+<ul>
+<li><b>Nada de lo escrito aquí limita ni elimina sus derechos como consumidor</b> ni nuestras obligaciones legales. Lo que resulte contrario a la ley no se aplica y el resto se mantiene.</li>
+<li>En caso de duda, estas condiciones se interpretan a favor del consumidor.</li>
+<li>Procuramos que la tienda funcione bien, pero puede tener interrupciones o errores técnicos que corregiremos al conocerlos.</li>
+<li>El contenido propio de la tienda no puede copiarse con fines comerciales sin autorización.</li>
+<li>Rigen las leyes de la República de Colombia. No se imponen arbitrajes ni renuncias a acudir a las autoridades.</li>
+</ul>
+<p class="base">Base: Ley 1480 de 2011, artículos 4, 34, 42, 43 y 44.</p>
+<p style="font-size:13px;color:var(--muted)">Versiones: 2.0 (23 de diciembre de 2026), centro legal completo.</p>
+<a class="up" href="#indice">↑ Volver al índice</a>
+</section>
+
 </main>
+</div>
+
+<footer><div class="wrap">Eléctricos e Ingeniería M&amp;A S.A.S. · NIT 901751650-8 · Calle 5 #10-01, Guamal, Magdalena · <a href="https://wa.me/573018704924">301 870 4924</a> · <a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></div></footer>
+
+<script>
+(function () {
+  // en celular el índice empieza cerrado y se cierra al elegir
+  var idx = document.getElementById('indice'), movil = matchMedia('(max-width:900px)');
+  if (movil.matches) idx.open = false;
+  idx.addEventListener('click', function (e) { if (movil.matches && e.target.tagName === 'A') idx.open = false; });
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href="#indice"]'); if (a) idx.open = true; });
+  addEventListener('beforeprint', function () { idx.open = true; });
+
+  var f = document.getElementById('f-pqr'), caja = document.getElementById('radicado'), constancia = '', num = '';
+  f.tipo.addEventListener('change', function () {
+    var rev = f.tipo.value === 'Reversión del pago';
+    document.getElementById('extra-rev').hidden = !rev;
+    f.causal.required = f.valor.required = f.medio.required = rev;
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ahora = new Date(), az = crypto.getRandomValues(new Uint8Array(4));
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    num = 'MYA-' + ahora.getFullYear() + p(ahora.getMonth() + 1) + p(ahora.getDate()) + '-' + p(ahora.getHours()) + p(ahora.getMinutes()) + '-' +
+      Array.from(az, function (x) { return 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]; }).join('');
+    var fecha = ahora.toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' });
+    var campos = [['Tipo', 'tipo'], ['Nombre', 'nombre'], ['Documento', 'documento'], ['Teléfono', 'telefono'], ['Respuesta a', 'contacto'], ['Pedido o radicado', 'pedido'],
+      ['Producto', 'producto'], ['Fecha de compra', 'fecha'], ['Causal', 'causal'], ['Valor', 'valor'], ['Medio de pago', 'medio'], ['Detalle', 'detalle']];
+    var rev = f.tipo.value === 'Reversión del pago';
+    var lineas = campos.filter(function (c) { return f[c[1]].value.trim() && (rev || ['causal', 'valor', 'medio'].indexOf(c[1]) < 0); })
+      .map(function (c) { return c[0] + ': ' + f[c[1]].value.trim(); });
+    if (rev) lineas.push('El producto queda a disposición para recogerlo en el mismo lugar y condiciones en que se recibió.');
+    constancia = 'PQR · Eléctricos e Ingeniería M&A S.A.S.\nRadicado: ' + num + '\nFecha y hora: ' + fecha + '\n\n' + lineas.join('\n') +
+      '\n\nAutorizo el tratamiento de estos datos para tramitar mi solicitud, según la política de datos.';
+    var correo = e.submitter && e.submitter.value === 'correo';
+    var url = correo
+      ? 'mailto:electricoseingenierias@hotmail.com?subject=' + encodeURIComponent('PQR ' + num + ' · ' + f.tipo.value) + '&body=' + encodeURIComponent(constancia)
+      : 'https://wa.me/573018704924?text=' + encodeURIComponent(constancia);
+    document.getElementById('r-num').textContent = num;
+    document.getElementById('r-fecha').textContent = fecha;
+    document.getElementById('r-abrir').href = url;
+    caja.hidden = false;
+    if (correo) location.href = url; else window.open(url, '_blank', 'noopener');
+    caja.scrollIntoView({ block: 'nearest' });
+  });
+  document.getElementById('r-bajar').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([constancia], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'constancia-' + num + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
 </body>
 </html>
