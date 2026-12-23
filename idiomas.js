@@ -4,7 +4,7 @@
    El mensaje a la tienda sale en español. */
 (function () {
   'use strict';
-  const VERSION_DATOS = 3;
+  const VERSION_DATOS = 4;
   // código: [nombre propio, nombre en español, etiqueta lang]
   const IDIOMAS = { es: ['Español', 'español', 'es'], en: ['English', 'inglés', 'en'], pt: ['Português', 'portugués', 'pt'], fr: ['Français', 'francés', 'fr'],
     it: ['Italiano', 'italiano', 'it'], de: ['Deutsch', 'alemán', 'de'], zh: ['中文', 'chino', 'zh-Hans'] };
@@ -244,11 +244,6 @@
     if (L === 'es') return;
     const ok = document.getElementById('legal-ok');
     if (ok && !document.querySelector('.i18n-oficial')) ok.closest('label').insertAdjacentHTML('afterend', '<p class="i18n-oficial">La versión en español es la oficial.</p>');
-    document.querySelectorAll('#pdp #especificaciones:not([data-i]), #pdp #descripcion:not([data-i])').forEach((s) => {
-      s.dataset.i = 1;
-      const h = s.querySelector('h2');
-      if (h) h.insertAdjacentHTML('afterend', '<p class="i18n-fab">Información del fabricante publicada en español.</p>');
-    });
   };
 
   /* ---------- botón, menú y sugerencia ---------- */
