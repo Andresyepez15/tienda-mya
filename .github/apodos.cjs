@@ -120,4 +120,6 @@ if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
   h = h.replace(/\/certific\/i/g, '/certific|zertifi|认证/i');
 }
 
+// la Tienda muestra más productos por página (60 en computador, 30 en celular)
+h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);");
 fs.writeFileSync('index.html', h);

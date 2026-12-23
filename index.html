@@ -1658,7 +1658,7 @@ const TIENDA = {
   /* ---------- catálogo ---------- */
   const S = { q: '', cat: '', sub: '', brands: new Set(), min: '', max: '', sort: 'rel', page: 1, view: 'grid' };
   // sin la columna de filtros caben más productos: la página trae filas completas de 5 (o de 4 en pantallas medianas)
-  const PER = () => (mobile() ? 12 : !document.documentElement.matches('.is-tienda.sin-filtros') ? 24 : matchMedia('(min-width: 1200px)').matches ? 30 : 32);
+  const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);
   // t.ap: nombres populares (sinonimos.js); amplía los resultados sin quitar ninguno
   const tokens = (q) => { const t = norm(q).split(/\s+/).filter(Boolean); t.ap = window.apodos ? window.apodos.plan(q) : null; return t; };
   function score(i, toks) {
