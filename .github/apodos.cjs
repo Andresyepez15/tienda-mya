@@ -35,7 +35,7 @@ poner('ap.va(i)', /for \(const t of toks\) \{ if \(!i\._s\.includes\(t\)\) retur
 h = h.replace('family=Libre+Franklin:wght@300..900&family=Source+Serif+4:opsz,wght@8..60,400..700', 'family=Plus+Jakarta+Sans:wght@300..800')
   .replace('--font-t: "Source Serif 4", Georgia, "Times New Roman", serif;', '--font-t: "Plus Jakarta Sans", system-ui, sans-serif;')
   .replace('--font: "Libre Franklin", ', '--font: "Plus Jakarta Sans", ')
-  // títulos en negrilla
-  .replace('font-family: var(--font-t) !important; font-weight: 500 !important;', 'font-family: var(--font-t) !important; font-weight: 700 !important;');
+  // nombres de productos sin negrilla
+  .replace('.card__name { font-size: 14.5px; font-weight: 600;', '.card__name { font-size: 14.5px; font-weight: 400;');
 
 fs.writeFileSync('index.html', h);
