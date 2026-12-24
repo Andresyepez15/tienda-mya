@@ -399,7 +399,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 .propia { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line, #e3e6ee); display: grid; justify-items: center; gap: 14px; text-align: center; }
 .propia__t { margin: 0; font-size: 1.35rem; letter-spacing: .14em; font-weight: 600; color: var(--txt, #12204a); }
 .propia__logo { border: 0; background: transparent; padding: 6px; cursor: pointer; border-radius: var(--r); transition: transform .2s; }
-.propia__logo img { display: block; width: min(460px, 88vw); height: auto; }
+.propia__logo img { display: block; width: min(621px, calc(100vw - 32px)); height: auto; }
 .propia__logo:hover { transform: scale(1.04); }
 .propia__logo:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .logo-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -1020,7 +1020,7 @@ html.is-tienda #marcas .sec__head h2, html.is-tienda h3.propia__t { line-height:
 html.is-tienda #marcas .sec__head h2::after, html.is-tienda h3.propia__t::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--orange); margin: 10px auto 0; }
 @media (max-width: 767px) { html.is-tienda #marcas .sec__head h2 { white-space: normal; padding-inline: 8px; } html.is-tienda #marcas .logos__nav { display: none; } }
 html.is-tienda #marcas .sec__head h2, html.is-tienda h3.propia__t { text-transform: uppercase !important; font-weight: 700 !important; }
-html.is-tienda .propia__logo img { width: min(220px, 56vw); }
+html.is-tienda .propia__logo img { width: min(297px, 75.6vw); }
 html.is-tienda .cats-first { padding-block: 18px 6px; }
 html.is-tienda #catalogo .shop { grid-template-columns: 292px minmax(0, 1fr); gap: 28px; }
 html.is-tienda #catalogo .sec__head { display: none; }

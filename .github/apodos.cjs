@@ -171,6 +171,9 @@ h = h.replace(/(html\.is-tienda h3\.propia__t \{) font-size: clamp\(26px, 3vw, 3
 // en Tienda esos dos títulos van en mayúsculas y negrilla
 if (!h.includes("html.is-tienda #marcas .sec__head h2, html.is-tienda h3.propia__t { text-transform: uppercase !important; font-weight: 700 !important; }")) h = h.replace("html.is-tienda .propia__logo img", () => "html.is-tienda #marcas .sec__head h2, html.is-tienda h3.propia__t { text-transform: uppercase !important; font-weight: 700 !important; }\nhtml.is-tienda .propia__logo img");
 
+// logo de Marca propia 35 % más grande
+h = [[".propia__logo img { display: block; width: min(460px, 88vw);",".propia__logo img { display: block; width: min(621px, calc(100vw - 32px));"],["html.is-tienda .propia__logo img { width: min(220px, 56vw); }","html.is-tienda .propia__logo img { width: min(297px, 75.6vw); }"]].reduce((s, [a, b]) => s.replace(a, () => b), h);
+
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
 if (fs.existsSync('assets/fuentes/letra.html')) h = h
   .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\r?\n/g, '')
