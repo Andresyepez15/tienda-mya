@@ -57,11 +57,10 @@
     '@keyframes crn-ondea{from{background-position-x:-5px;transform:scaleY(.96)}to{background-position-x:5px;transform:scaleY(1.05)}}' +
     '@keyframes crn-ondea2{from{background-position-x:24px;transform:scaleY(1.05)}to{background-position-x:16px;transform:scaleY(.95)}}' +
     '@keyframes crn-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(3px)}}@keyframes crn-cae{to{background-position:0 64px}}' +
-    // la franja de arriba (arandelas, y en computador las ventajas) se queda fija, y lo que ya se fijaba baja para no quedar debajo
+    // la decoración de arriba se queda fija, y lo que ya se fijaba baja para no quedar debajo
     '@media (min-height:461px){html body .crn-cielo{position:sticky;top:0}html body .header{top:var(--crn-franja,22px)}}' +
     '@media (max-width:767px) and (min-height:461px){html body .ptabs{top:calc(var(--hdr-vis,0px) + 22px)!important}html body .psec{scroll-margin-top:222px}}' +
-    '@media (min-width:768px) and (min-height:461px){html body .topbar{position:sticky;top:22px;z-index:41}' +
-    'html body .filters,html body .gal{top:calc(150px + var(--crn-franja,22px))}html body .filters{max-height:calc(100vh - 240px - var(--crn-franja,22px))}' +
+    '@media (min-width:768px) and (min-height:461px){html body .filters,html body .gal{top:calc(150px + var(--crn-franja,22px))}html body .filters{max-height:calc(100vh - 240px - var(--crn-franja,22px))}' +
     'html body .ptabs{top:calc(136px + var(--crn-franja,22px))}html body .psec{scroll-margin-top:calc(200px + var(--crn-franja,22px))}html.hdr-off body .filters,html.hdr-off body .gal{top:calc(var(--crn-franja,22px) + 8px)}html.hdr-off body .filters{max-height:calc(100vh - 100px - var(--crn-franja,22px))}html.hdr-off body .ptabs{top:var(--crn-franja,22px)}}' +
     // el desfile no se quita: el pie de página deja el espacio para que no lo tape
     '@media (min-height:461px){html body .footer{padding-bottom:160px}}@media (max-width:767px) and (min-height:461px){html body .footer{padding-bottom:124px}}' +
@@ -73,9 +72,6 @@
     '@media print{.crn-cielo,.crn-baila,.crn-mari,.crn-piso{display:none}}';
   document.head.appendChild(css);
 
-  // alto de la franja fija: las arandelas más la barra de ventajas
-  var medirFranja = function () { var b = document.querySelector('.topbar'); document.documentElement.style.setProperty('--crn-franja', 22 + (b ? b.offsetHeight : 0) + 'px'); };
-  addEventListener('DOMContentLoaded', medirFranja); addEventListener('load', medirFranja); addEventListener('resize', medirFranja);
 
   function pieza(clases, padre, dentro) {
     var e = document.createElement('div');
@@ -137,7 +133,7 @@
 
     // el desfile de mulas y carrozas, entre los que bailan
     var desfile = document.createElement('script');
-    desfile.src = 'carnaval-desfile.js?v=8';
+    desfile.src = 'carnaval-desfile.js?v=9';
     document.body.appendChild(desfile);
 
     // confeti y serpentinas de bienvenida, una sola vez por visita

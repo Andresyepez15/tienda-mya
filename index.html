@@ -1125,7 +1125,7 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
 </style>
 </head>
 <body>
-<script src="carnaval.js?v=5"></script>
+<script src="carnaval.js?v=6"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="ic-ilum" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="ic-cable" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="8.7" r="2.2"/><circle cx="9.1" cy="13.8" r="2.2"/><circle cx="14.9" cy="13.8" r="2.2"/></symbol>
@@ -2576,6 +2576,7 @@ const TIENDA = {
       const y = scrollY, dy = y - last;
       const sh = document.getElementById('shelves'); let desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; if (!mq.matches) { const ref = document.getElementById('gal-main') || [...document.querySelectorAll('.card')].find((c) => c.offsetParent); if (ref) desde = ref.getBoundingClientRect().bottom + y - hd.offsetHeight; } // empieza a ocultarse al llegar a la primera sección de productos (Iluminación)
       const carrusel = document.documentElement.classList.contains('is-tienda') && document.querySelector('.cats-first'); if (carrusel && carrusel.offsetHeight) desde = carrusel.getBoundingClientRect().bottom + y - hd.offsetHeight;
+      const lineas = !document.documentElement.classList.contains('is-tienda') && document.querySelector('.promos'); if (lineas && lineas.offsetHeight) desde = lineas.getBoundingClientRect().bottom + y - hd.offsetHeight;
       if (y < desde || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
       if (dy > 6) { set(true); last = y; } else if (dy < -2) { set(false); last = y; }
     }, { passive: true });

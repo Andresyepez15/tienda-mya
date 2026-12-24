@@ -72,7 +72,7 @@
     via.innerHTML = '';
     var fila = document.createElement('div'); fila.className = 'crn-fila'; via.appendChild(fila);
     var vuelta = 0, lista = [];
-    D.desfile.forEach(function (v) { var e = vehiculo(v, Math.round(v.alto * escala)); e.style.marginRight = hueco + 'px'; fila.appendChild(e); lista.push(e); vuelta += parseFloat(e.style.width) + hueco; });
+    D.desfile.forEach(function (v) { var e = vehiculo(v, movil ? Math.round(v.alto * escala) : Math.round(v.alto) * .96); e.style.marginRight = hueco + 'px'; fila.appendChild(e); lista.push(e); vuelta += parseFloat(e.style.width) + hueco; });
     var libre = via.clientWidth || innerWidth, copias = Math.ceil(libre / vuelta) + 1;
     for (var c = 1; c < copias; c++) lista.forEach(function (e) { fila.appendChild(e.cloneNode(true)); });
     var seg = vuelta / vel;
