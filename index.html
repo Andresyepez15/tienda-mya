@@ -359,6 +359,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 
 /* promociones */
 .sec.sec--promos { padding: 18px 0 0; }
+@media (min-width: 1181px) { .wrap.promos { max-width: 1520px; } }
 .promos { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
 .promo { position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: 280px; padding: 30px; display: flex; flex-direction: column; text-decoration: none; isolation: isolate; transition: transform .25s var(--ease), box-shadow .25s; }
 .promo:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
@@ -1084,6 +1085,24 @@ html.is-tienda #catalogo .sec__head { display: none; }
 </style>
 <script>addEventListener('load',function(){setTimeout(function(){document.documentElement.classList.toggle('sin-opiniones',!(window.claude&&typeof window.claude.use==='function'))},400)})</script>
 <link rel="stylesheet" href="movil.css?v=4">
+<style id="zoom-cerca">
+/* con el zoom acercado la ventana queda bajita: nada debe quedar tapado ni aplastado */
+@media (min-width: 901px) and (max-height: 820px) { .gal__main { width: min(100%, max(260px, calc(100vh - 200px))); justify-self: center; } }
+@media (max-height: 560px) {
+  html body .vc { overflow-y: auto; }
+  html body .vc .vc__close { position: sticky; top: 8px; right: auto; width: 44px; height: 44px; margin: 8px 8px -52px auto; }
+  html body .vc__in { height: auto; grid-template-rows: none; }
+  html body .vc__scroll { flex: none; overflow: visible; }
+}
+@media (max-height: 420px) and (max-width: 767px) {
+  html body .wa-float { width: 44px; height: 44px; right: 10px; bottom: 10px; }
+  html body .wa-float svg { width: 26px; height: 26px; }
+  html body .cart-float, html body .cart-float[hidden] { width: 44px; height: 44px; right: 62px; bottom: 10px; }
+  html body .toast { bottom: 64px; }
+}
+/* el menú de idiomas abierto queda por encima de los botones flotantes */
+html body header:has(.i18n__menu:not([hidden])) { z-index: 61; }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
