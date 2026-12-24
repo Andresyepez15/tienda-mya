@@ -183,6 +183,13 @@ h = h.replace("const sh = document.getElementById('shelves'); const desde = sh ?
 // logo centrado en celular y 20 % más grande
 if (!h.includes("@media (max-width: 767px) { .header .logo { justify-self: center; } .header .logo img { height: 48px; } }")) h = h.replace(".verfiltros, .ocultar-col { display: none; }", () => "@media (max-width: 767px) { .header .logo { justify-self: center; } .header .logo img { height: 48px; } }\n.verfiltros, .ocultar-col { display: none; }");
 
+// ajustes para celular (movil.css): si una subida quita el enlace, vuelve
+if (fs.existsSync('movil.css')) {
+  const enlace = '<link rel="stylesheet" href="movil.css?v=1">';
+  if (!h.includes('movil.css')) h = h.replace('</head>', () => enlace + '\n</head>');
+  if (fs.existsSync('legal.html')) { const l = fs.readFileSync('legal.html', 'utf8'); if (!l.includes('movil.css')) fs.writeFileSync('legal.html', l.replace('</head>', () => enlace + '\n</head>')); }
+}
+
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
 if (fs.existsSync('assets/fuentes/letra.html')) h = h
   .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\r?\n/g, '')

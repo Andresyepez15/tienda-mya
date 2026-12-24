@@ -1,0 +1,122 @@
+/* Ajustes para celular: se adaptan solos al ancho y al alto de cada teléfono.
+   Los comprueba en 18 tamaños .github/movil/revisar.cjs. En computador no cambia nada. */
+
+/* ---------- buscador ---------- */
+@media (max-width: 767px) {
+  /* los resultados usan todo el ancho de la pantalla, no solo el de la casilla */
+  html .header__main { position: relative; column-gap: 6px; }
+  html .search { position: static; }
+  html .suggest { top: calc(100% - 6px); left: 8px; right: 8px; max-height: 70vh; max-height: 70dvh; overflow-y: auto; overscroll-behavior: contain; }
+  html .suggest .sg-n { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+  html .suggest .sg-p { white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  /* más espacio para escribir: botones algo más angostos */
+  html .search button { width: 44px; }
+  html .search button.search__cam { width: 34px; height: 34px; margin-right: 4px; }
+  html .search input { padding: 0 4px 0 12px; }
+  html .search input, html .search input::placeholder { text-overflow: ellipsis; }
+}
+
+/* ---------- carrito flotante e idioma arriba ---------- */
+@media screen and (max-width: 767px), screen and (max-height: 500px) and (pointer: coarse) {
+  /* el carrito sale de la fila del buscador y flota encima de WhatsApp */
+  html .header .cart-btn { display: none; }
+  html .cart-float, html .cart-float[hidden] { display: grid !important; place-items: center; position: fixed; left: auto; right: 14px; bottom: 80px; z-index: 60; width: 54px; height: 54px; padding: 0; gap: 0; border: 0; border-radius: 50%; background: var(--navy); color: #fff; font-size: 0; box-shadow: var(--shadow-lg); }
+  html .cart-float .ic { width: 24px; height: 24px; }
+  html .cart-float b { background: var(--orange); color: var(--navy-d); position: absolute; top: -4px; right: -4px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; font-size: 12px; box-shadow: 0 0 0 2px #fff; }
+  /* el mensaje de «agregado» sale por encima de los dos botones */
+  html .toast { bottom: 144px; }
+}
+@media screen and (max-width: 767px) {
+  /* el idioma queda en la esquina de arriba, a la altura del logo, y el buscador usa todo el ancho */
+  html .header__actions { position: absolute; grid-area: auto; top: 12px; right: 10px; margin: 0; gap: 0; }
+  html .header .search { grid-column: 1 / -1; }
+  html .header__actions .i18n__btn { height: 40px; min-width: 44px; justify-content: center; padding: 0 10px; }
+}
+@media (max-width: 360px) {
+  html .header__actions { right: 8px; }
+  html .header__actions .i18n__btn { padding: 0 8px; }
+  html .header__actions .i18n__btn svg { display: none; }
+}
+
+/* ---------- página de producto, carrito y ventana de compra ---------- */
+@media (max-width: 767px) {
+  html .pinfo, html .pbuy, html .pbuy .btn { min-width: 0; max-width: 100%; }
+  html .pbuy .btn { flex-basis: min(200px, 100%); white-space: normal; }
+  html .line__p { white-space: nowrap; }
+  html .line__row { flex-wrap: wrap; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  html .vc { height: 94vh; height: 94dvh; }
+  html .vc__in { grid-template-rows: 132px minmax(0, 1fr); }
+  html .vc__pic img { height: 120px; }
+}
+
+/* ---------- pantallas de 360 px o menos ---------- */
+@media (max-width: 767px) {
+  html .shop > div, html .toolbar { min-width: 0; max-width: 100%; }
+  html .vc__color .vc__val, html .vc__color .vc__pre { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  /* ordenar y la vista en cuadrícula van en su propia fila */
+  html .toolbar__right { flex: 1 1 100%; min-width: 0; }
+}
+
+/* ---------- tableta y celular grande acostado ---------- */
+@media (min-width: 768px) and (max-width: 1000px) {
+  html .tb__txt small { display: none; }
+  html .tb__txt b { white-space: normal; }
+}
+
+/* ---------- celular acostado: el encabezado no se queda pegado tapando media pantalla ---------- */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  html .header { position: static; }
+  html.hdr-off .header { transform: none; }
+  html .ptabs { top: 0 !important; }
+  html .gal { position: static; }
+  html .filters { top: 8px; max-height: calc(100vh - 16px); }
+  html body #cc-main .cm { max-width: min(42rem, calc(100% - 24px)) !important; width: 42rem !important; padding: 12px 16px !important; }
+  html body #cc-main .cm__title { margin-bottom: 4px !important; }
+  html body #cc-main .cm__title + .cm__desc { max-height: 18vh !important; overflow-y: auto !important; margin-bottom: 8px !important; }
+}
+
+/* ---------- aviso de cookies en pantallas bajas ---------- */
+@media (max-height: 620px) and (pointer: coarse) {
+  html body #cc-main .cm__title + .cm__desc { max-height: 22vh !important; overflow-y: auto !important; font-size: 11.5px !important; margin-bottom: 8px !important; }
+}
+
+/* ---------- pantallas táctiles: todo se puede tocar con el dedo ---------- */
+@media (pointer: coarse) {
+  html .vc__mar { font-size: 11.5px; }
+  /* con letra menor de 16 px el iPhone agranda la pantalla al escribir */
+  html body input:not([type="checkbox"]):not([type="radio"]), html body select, html body textarea { font-size: 16px; }
+  html body .search input, html body #sort, html body .qty input, html body .price-in input, html body .vc__qty input, html body .drawer__foot input:not([type="checkbox"]) { font-size: 16px !important; }
+
+  html .card__foot .add { min-height: 40px; min-width: 46px; }
+  html .sec__head a.more { display: inline-flex; align-items: center; min-height: 40px; }
+  html .footer li a, html .footer div > a, html footer li a, html footer div > a, html .vc__links a, html .crumbs a, html .pinfo a.card__brand { display: inline-block; padding-block: 8px; }
+  html .cookies-pie { min-height: 36px; }
+  html .filters .linkbtn, html .drawer__foot .linkbtn { min-height: 40px; }
+  html .tree__tog { width: 40px; height: 40px; }
+  html .line__x { padding: 8px 8px 8px 0; }
+  html body #cc-main .cm__btns .cm__btn[data-role="show"], html body #cc-main .cm__link-group a { display: inline-block !important; padding-block: 9px !important; margin-top: 4px !important; }
+  html body #cc-main .section__toggle-wrapper input.section__toggle { height: 34px !important; }
+
+  /* Centro legal */
+  html a.up, html p > button.cookies-pie, html footer .wrap > a { display: inline-block; padding-block: 8px; }
+  html label.ok { min-height: 36px; }
+  html header.top .wrap > a { display: inline-block; padding-block: 10px; }
+  html .idx nav a { display: inline-block; padding-block: 10px !important; }
+}
+
+/* ---------- Centro legal en pantallas angostas ---------- */
+@media (max-width: 480px) {
+  html header.top .wrap { gap: 8px; }
+  html header.top img { width: clamp(96px, 30vw, 132px); }
+  html header.top .wrap > a:last-child { font-size: 12.5px; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  html header.top img { width: 92px; }
+  html header.top .wrap > a:last-child { white-space: normal; text-align: right; line-height: 1.25; min-width: 0; }
+}
