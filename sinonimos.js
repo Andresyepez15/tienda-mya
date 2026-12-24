@@ -143,71 +143,131 @@
     return s;
   };
 
-  /* Devuelve null si la búsqueda no trae apodos; si no, { frases, resto, va(articulo) } */
   /* ---------- errores de ortografía ----------
-     Solo se corrige una palabra que no aparece en ningún artículo ni apodo, así que una búsqueda bien escrita no cambia. */
+     Solo se corrige una palabra que no existe en el catálogo, en los apodos ni en el idioma elegido:
+     lo bien escrito no cambia. */
 
-  // «como suena»: iguala b/v, s/c/z, g/j, ll/y, k/q/c, la h muda y las letras repetidas
-  const sonido = (w) => w.replace(/ch/g, '#').replace(/h/g, '').replace(/ll/g, 'y').replace(/qu(?=[ei])/g, 'k').replace(/gu(?=[ei])/g, 'G')
-    .replace(/g(?=[ei])/g, 'j').replace(/c(?=[ei])/g, 's').replace(/[cq]/g, 'k').replace(/[zx]/g, 's').replace(/v/g, 'b').replace(/w/g, 'u').replace(/y$/, 'i')
-    .toLowerCase().replace(/(.)\1+/g, '$1');
+  // «como suena»: b/v, s/c/z, g/j, ll/y, k/q/c, sh/ch, i/y, n antes de b o p, la h muda y las letras repetidas
+  const sonido = (w) => w.replace(/[sc]h/g, '#').replace(/ph/g, 'f').replace(/h/g, '').replace(/ll/g, 'y')
+    .replace(/qu(?=[ei])/g, 'k').replace(/gu(?=[ei])/g, 'G').replace(/g(?=[ei])/g, 'j').replace(/c(?=[ei])/g, 's')
+    .replace(/[cq]/g, 'k').replace(/[zx]/g, 's').replace(/v/g, 'b').replace(/w/g, 'u').replace(/y(?![aeiou])/g, 'i')
+    .replace(/ea/g, 'e').replace(/n(?=[bp])/g, 'm').toLowerCase().replace(/(.)\1+/g, '$1');
 
-  // letras cambiadas, sobrantes, faltantes o invertidas entre dos palabras
+  // cuánto pesa cada error: confundir vocales o tocar la tecla de al lado pesa menos que escribir otra cosa
+  const vecinas = new Set();
+  const TECLAS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  TECLAS.forEach((fila, y) => [...fila].forEach((c, x) => [[0, 1], [1, 0], [1, -1]].forEach(([dy, dx]) => {
+    const d = (TECLAS[y + dy] || '')[x + dx];
+    if (d) { vecinas.add(c + d); vecinas.add(d + c); }
+  })));
+  const vocal = (c) => 'aeiou'.includes(c);
+  const trocar = (a, b) => (a === b ? 0 : vocal(a) && vocal(b) ? 0.6 : vecinas.has(a + b) ? 0.7 : 1);
+  const suelta = (c) => (vocal(c) ? 0.8 : 1);
   const distancia = (a, b) => {
-    let p2 = [], p1 = Array.from({ length: b.length + 1 }, (_, k) => k);
+    let p2 = null, p1 = [0];
+    for (let y = 0; y < b.length; y++) p1.push(p1[y] + suelta(b[y]));
     for (let x = 1; x <= a.length; x++) {
-      const f = [x];
+      const f = [p1[0] + suelta(a[x - 1])];
       for (let y = 1; y <= b.length; y++) {
-        let d = Math.min(p1[y] + 1, f[y - 1] + 1, p1[y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1));
-        if (x > 1 && y > 1 && a[x - 1] === b[y - 2] && a[x - 2] === b[y - 1]) d = Math.min(d, p2[y - 2] + 1);
+        let d = Math.min(p1[y] + suelta(a[x - 1]), f[y - 1] + suelta(b[y - 1]), p1[y - 1] + trocar(a[x - 1], b[y - 1]));
+        if (p2 && y > 1 && a[x - 1] === b[y - 2] && a[x - 2] === b[y - 1]) d = Math.min(d, p2[y - 2] + 0.8);
         f.push(d);
       }
       p2 = p1; p1 = f;
     }
     return p1[b.length];
   };
+  // cuánto error se perdona según el largo de lo escrito
+  const tope = (n) => (n < 3 ? 0 : n === 3 ? 0.7 : n < 6 ? 1.2 : n < 8 ? 1.8 : n < 11 ? 2.6 : 3.4);
+
+  // palabras que se escriben al pedir algo y no nombran ningún producto
+  ['los', 'las', 'unos', 'unas', 'al', 'y', 'o', 'que', 'en', 'por', 'sin', 'necesito', 'nesesito', 'necesita', 'quiero', 'kiero', 'quisiera', 'busco', 'buscando',
+    'tiene', 'tienen', 'tienes', 'hay', 'ay', 'me', 'regala', 'regalas', 'venden', 'vende', 'precio', 'presio', 'cuanto', 'cuando', 'vale', 'bale', 'cuesta', 'valor',
+    'favor', 'fabor', 'porfa', 'porfavor', 'algo', 'ese', 'esa', 'eso', 'este', 'esta', 'tipo', 'donde', 'consigo', 'hola', 'buenas', 'buenos', 'dias', 'tardes',
+    'senor', 'comprar', 'sirve', 'como', 'mi', 'su', 'se', 'le', 'lo', 'numero', 'num', 'calibre'].forEach((w) => VACIAS.add(w));
 
   const texto = new WeakMap();
-  const textoDe = (i) => { let t = texto.get(i); if (t === undefined) { t = limpio([i.n, i.b, i.id, i.sc, i.c].join(' ')); texto.set(i, t); } return t; };
+  const textoDe = (i) => { let t = texto.get(i); if (t === undefined) { t = limpio([i.n, i.b, i.id, i.sc, i.c].join(' ')) + ' ' + (i._s || ''); texto.set(i, t); } return t; };
+  const nombreDe = new WeakMap();
+  const nombre = (i) => { let t = nombreDe.get(i); if (t === undefined) { t = limpio(i.n); nombreDe.set(i, t); } return t; };
+
   let lexico = null;   // se arma en la primera búsqueda, cuando el catálogo ya está cargado
   const armarLexico = () => {
-    const todo = (window.CATALOGO || []).map(textoDe).join(' | ');
-    const veces = new Map();
+    const catalogo = window.CATALOGO || [];
+    const todo = catalogo.map(textoDe).join(' | ');
+    const veces = new Map(), principales = new Set();
     const sumar = (w) => { if (w.length > 2 && !/\d/.test(w)) veces.set(w, (veces.get(w) || 0) + 1); };
     todo.split(/[^a-z]+/).forEach(sumar);
-    [...mapa.keys()].forEach((c) => c.split(' ').forEach(sumar));
-    lexico = { todo, veces, lista: [...veces].map(([w, n]) => ({ w, n, s: sonido(w) })), memo: new Map() };
+    // las palabras con que se llama cada cosa (la primera del nombre y los apodos) ganan los empates
+    catalogo.forEach((i) => principales.add(nombre(i).split(/[^a-z]+/)[0]));
+    [...mapa.keys()].forEach((c) => c.split(' ').forEach((w) => { sumar(w); principales.add(w); }));
+    const chino = [];
+    (window.palabrasExtra ? window.palabrasExtra() : []).forEach((c) => {
+      if (/[\u3400-\u9fff]/.test(c)) chino.push(c); else c.split(/[^a-z]+/).forEach((w) => { sumar(w); principales.add(w); });
+    });
+    lexico = { todo, veces, principales, chino, memo: new Map(), lista: [...veces].map(([w, n]) => ({ w, n, s: sonido(w), p: principales.has(w) })) };
   };
 
-  // palabras que el cliente pudo querer escribir
+  // las palabras conocidas que más se parecen a la escrita
+  const parecidas = (w) => {
+    let o = lexico.memo.get(w);
+    if (o) return o;
+    const s = sonido(w), max = tope(w.length), alcanzadas = [];
+    if (s.length < 2 || new Set(w).size < 2) return [];   // «zzzz» no es ninguna palabra
+    for (const c of lexico.lista) {
+      if (c.s.length < s.length - max - 1) continue;
+      let d = Infinity;
+      if (c.s.length <= s.length + max + 1) d = Math.min(distancia(s, c.s), distancia(w, c.w));
+      // a medio escribir: se compara con el principio de la palabra
+      if (w.length >= 5 && c.s.length > s.length) d = Math.min(d, distancia(s, c.s.slice(0, s.length)) + 0.6);
+      if (d > max) continue;
+      const nota = d + (c.s[0] === s[0] ? 0 : 0.5) - (c.p ? 0.35 : 0) - Math.min(0.3, Math.log10(c.n) / 8);
+      alcanzadas.push({ c, d, nota });
+    }
+    alcanzadas.sort((a, b) => a.nota - b.nota || b.c.n - a.c.n);
+    o = alcanzadas.filter((x) => x.nota <= alcanzadas[0].nota + 0.15).slice(0, 5).map((x) => ({ w: x.c.w, d: x.d }));
+    lexico.memo.set(w, o);
+    return o;
+  };
+  const conocida = (w) => lexico.veces.has(w) || lexico.todo.includes(w);
+
+  // lo que el cliente pudo querer escribir en una palabra
   const opciones = (w) => {
     if (w.length < 3 || /\d/.test(w) || VACIAS.has(w) || lexico.veces.has(w)) return [w];
     const r = raiz(w);
     if (lexico.todo.includes(w)) return r === w ? [w] : [w, r];
-    if (r !== w && (lexico.veces.has(r) || lexico.todo.includes(r))) return [r];
-    let o = lexico.memo.get(w);
-    if (o) return o;
-    const s = sonido(r), tope = s.length < 4 ? 0 : s.length < 7 ? 1 : 2;
-    let mejor = Infinity, halladas = [];
-    for (const c of lexico.lista) {
-      if (Math.abs(c.s.length - s.length) > tope) continue;
-      const d = distancia(s, c.s);
-      if (d > tope) continue;
-      // a igual distancia se prefiere la que empieza igual
-      const nota = d * 10 + (c.s[0] === s[0] ? 0 : 1);
-      if (nota < mejor) { mejor = nota; halladas = [c]; } else if (nota === mejor) halladas.push(c);
+    if (r !== w && conocida(r)) return [r];
+    const o = parecidas(r);
+    if (o.length && o[0].d <= 1.2) return o.map((x) => x.w);
+    // dos palabras pegadas: «sintaislante»
+    for (let k = 3; k <= w.length - 3; k++) {
+      const a = w.slice(0, k), b = w.slice(k);
+      const pa = lexico.veces.has(a) ? { w: a, d: 0 } : parecidas(a)[0], pb = lexico.veces.has(b) ? { w: b, d: 0 } : parecidas(b)[0];
+      if (pa && pb && pa.d + pb.d <= 1) return [pa.w + ' ' + pb.w];
     }
-    o = halladas.sort((a, b) => b.n - a.n).slice(0, 8).map((c) => c.w);
-    if (!o.length) {
-      // dos palabras pegadas: «cintaaislante»
-      for (let k = 3; k <= w.length - 3; k++) if (lexico.veces.has(w.slice(0, k)) && lexico.veces.has(w.slice(k))) { o = [w.slice(0, k) + ' ' + w.slice(k)]; break; }
-    }
-    if (!o.length) o = [w];
-    lexico.memo.set(w, o);
-    return o;
+    return o.length ? o.map((x) => x.w) : [w];
   };
 
-  /* Devuelve null si la búsqueda está bien escrita y no trae apodos; si no, { frases, resto, va(articulo) } */
+  // en chino el error es un carácter cambiado: se busca el nombre conocido que comparta casi todos
+  const enChino = (q) => q.replace(/[\u3400-\u9fff]{2,}/g, (t) => {
+    if (lexico.chino.includes(t) || lexico.todo.includes(t)) return ' ' + t + ' ';
+    // solo se ofrecen nombres que de verdad traen artículos; a igual parecido gana el que empieza igual y más se usa
+    let mejor = null, nota = 0;
+    lexico.chino.forEach((c) => {
+      if (Math.abs(c.length - t.length) > 1) return;
+      const igual = [...c].filter((x) => t.includes(x)).length / Math.max(c.length, t.length);
+      if (igual < 0.5) return;
+      const clave = window.aEspanol && window.aEspanol(c);
+      const usos = lexico.todo.split(c).length - 1 + (clave ? clave.reduce((s, p) => s + (lexico.veces.get(p) || 0), 0) : 0);
+      const n = igual + (c[0] === t[0] ? 0.05 : 0) + Math.min(0.04, usos / 5000);
+      if (usos && n > nota) { nota = n; mejor = c; }
+    });
+    return ' ' + (mejor || t) + ' ';
+  });
+
+  const partir = (s) => s.split(/[^a-z0-9\/.#"\u3400-\u9fff-]+/).filter(Boolean);
+
+  /* Devuelve null si la búsqueda está bien escrita y no trae apodos; si no, { va(articulo), puntos(articulo) } */
   function plan(q) {
     if (!lexico) armarLexico();
     // apodo a medio escribir («rabo», «rabo de ra»): solo si ninguna palabra del catálogo empieza así
@@ -216,20 +276,34 @@
       const reglas = [...mapa].filter(([clave]) => clave.startsWith(dicho)).flatMap(([, rs]) => rs);
       if (reglas.length) return { frases: 1, resto: [], va: (i) => { const s = reglasDe(i); return reglas.some((k) => s.has(k)); } };
     }
-    let w = limpio(q).split(/[^a-z0-9\/.#"-]+/).filter(Boolean);
-    // una palabra partida en dos: «porta lampara»
+    // «9 vatios» y «cable numero 12» como van escritos en los nombres
+    let base = limpio(q).replace(/(\d+)\s*(?:vatios?|batios?|wat+s?)(?![a-z])/g, '$1w').replace(/(?:numero|num|calibre|n°)\s*(?=\d)/g, '#');
+    let cambio = base !== limpio(q);
+    const traducir = (t) => (window.aEspanol ? window.aEspanol(t) : null);
+    if (/[\u3400-\u9fff]/.test(base)) base = enChino(base);
+    const directo = traducir(base);
+    if (directo) cambio = true;
+    let w = directo || partir(base);
+    // las palabras de relleno se saltan más abajo (se dejan aquí porque hay apodos que las llevan: «rabo de rata»)
+    if (w.some((p) => VACIAS.has(p))) cambio = true;
+    // una palabra partida en dos: «porta lampara», «benti lador»
     for (let x = 0; x + 1 < w.length; x++) {
-      const junta = w[x] + w[x + 1];
-      if (!VACIAS.has(w[x]) && lexico.veces.has(junta) && (!lexico.veces.has(w[x]) || !lexico.veces.has(w[x + 1]))) w.splice(x, 2, junta);
+      const a = w[x], b = w[x + 1], junta = a + b;
+      if (!/^[a-z]+$/.test(junta) || (lexico.veces.has(a) && lexico.veces.has(b))) continue;
+      const j = lexico.veces.has(junta) ? junta : !conocida(a) && !conocida(b) && parecidas(junta)[0] && parecidas(junta)[0].d <= 1 ? parecidas(junta)[0].w : null;
+      if (j) { w.splice(x, 2, j); cambio = true; }
     }
-    let cambio = false;
-    const ops = [];
+    let ops = [];
     w.forEach((p) => {
       const o = opciones(p);
       if (o.length === 1 && o[0].includes(' ')) { cambio = true; o[0].split(' ').forEach((t) => ops.push([t])); return; }
       if (o.length !== 1 || o[0] !== p) cambio = true;
       ops.push(o);
     });
+    // ya corregido, puede ser una palabra de otro idioma («lightbulv» → light bulb → bombillo)
+    const despues = traducir(ops.map((o) => o[0]).join(' '));
+    if (despues) { cambio = true; ops = despues.map((t) => opciones(t)); }
+
     const unidades = [];
     let apodo = false;
     for (let x = 0; x < ops.length;) {
@@ -238,18 +312,40 @@
         for (const [clave, rs] of mapa) {
           const p = clave.split(' ');
           // en apodos de varias palabras se perdona una letra aunque el error exista dentro de otra («rato» está en «aparato»)
-          const casa = (t, k) => ops[x + k].some((o) => raiz(o) === t || (n > 1 && o.length > 3 && !lexico.veces.has(o) && distancia(sonido(raiz(o)), sonido(t)) <= 1));
+          const casa = (t, k) => ops[x + k].some((o) => raiz(o) === t || (n > 1 && !lexico.veces.has(o) && distancia(sonido(raiz(o)), sonido(t)) <= (o.length > 3 ? 1 : 0.8)));
           if (p.length === n && p.every(casa)) reglas.push(...rs);
         }
         if (reglas.length) break;
       }
-      if (reglas.length) { apodo = true; unidades.push((i) => { const s = reglasDe(i); return reglas.some((k) => s.has(k)); }); x += n; continue; }
+      if (reglas.length) {
+        apodo = true;
+        const va = (i) => { const s = reglasDe(i); return reglas.some((k) => s.has(k)); };
+        unidades.push({ va, puntos: () => 2 });
+        x += n; continue;
+      }
       const o = ops[x++];
       if (o.length === 1 && VACIAS.has(o[0])) continue;
-      unidades.push((i) => o.some((t) => textoDe(i).includes(t)));
+      // primero lo que se llama así, después lo que solo lo menciona
+      const puntos = (i) => Math.max(...o.map((t) => { const n2 = nombre(i); return n2.startsWith(t) ? 3 : n2.includes(' ' + t) ? 2 : textoDe(i).includes(t) ? 1 : 0; }));
+      unidades.push({ va: (i) => o.some((t) => textoDe(i).includes(t)), puntos, peso: o.some((t) => mapa.has(raiz(t)) || lexico.principales.has(t)) ? 1.5 : 1 });
     }
-    if ((!apodo && !cambio) || !unidades.length) return null;
-    return { frases: unidades.length, resto: [], va: (i) => unidades.every((f) => f(i)) };
+    if (!unidades.length) return null;
+    // si nada cumple todo («bombillo ahorrador»), se muestra lo que más cumpla
+    const catalogo = window.CATALOGO || [];
+    const cuantas = (i) => unidades.reduce((s, u) => s + (u.va(i) ? u.peso || 1.5 : 0), 0);
+    const todas = unidades.reduce((s, u) => s + (u.peso || 1.5), 0);
+    let necesarias = todas;
+    if (!catalogo.some((i) => cuantas(i) === necesarias)) {
+      necesarias = catalogo.reduce((m, i) => Math.max(m, cuantas(i)), 0);
+      if (!necesarias || necesarias * 2 < todas) return null;
+      cambio = true;
+    }
+    if (!apodo && !cambio) return null;
+    return {
+      frases: unidades.length, resto: [],
+      va: (i) => cuantas(i) >= necesarias,
+      puntos: (i) => unidades.reduce((s, u) => s + (u.va(i) ? u.puntos(i) : 0), 0),
+    };
   }
 
   window.apodos = { plan, reglas: R };

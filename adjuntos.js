@@ -36,13 +36,15 @@
   var entrada = zona.querySelector('input'), lista = zona.querySelector('ul');
 
   function peso(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
+  // en otro idioma los textos vienen de idiomas/legal-xx.js; lo que se envía a la tienda sigue en español
+  function tx(s) { return window.txLegal ? window.txLegal(s) : s; }
   function nuevo(etiqueta, texto, clase) { var e = document.createElement(etiqueta); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; }
   function pintar() {
     lista.textContent = '';
     archivos.forEach(function (a, n) {
-      var li = nuevo('li'), quitar = nuevo('button', 'Quitar');
+      var li = nuevo('li'), quitar = nuevo('button', tx('Quitar'));
       quitar.type = 'button';
-      quitar.setAttribute('aria-label', 'Quitar ' + a.name);
+      quitar.setAttribute('aria-label', tx('Quitar') + ' ' + a.name);
       quitar.addEventListener('click', function () { archivos.splice(n, 1); pintar(); });
       li.append(nuevo('span', a.name), nuevo('i', peso(a.size)), quitar);
       lista.appendChild(li);
@@ -63,16 +65,16 @@
     if (paso) paso.remove();
     if (!archivos.length) return;
     paso = nuevo('div', '', 'adj__paso');
-    var titulo = nuevo('p'), fuerte = nuevo('strong', 'Falta adjuntar sus archivos. ');
-    titulo.append(fuerte, (porCorreo ? 'En el correo que se abrió use «Adjuntar» y elija: ' : 'En el chat que se abrió toque el clip y elija: ') +
+    var titulo = nuevo('p'), fuerte = nuevo('strong', tx('Falta adjuntar sus archivos.') + ' ');
+    titulo.append(fuerte, tx(porCorreo ? 'En el correo que se abrió use «Adjuntar» y elija:' : 'En el chat que se abrió toque el clip y elija:') + ' ' +
       archivos.map(function (a) { return a.name; }).join(', ') + '.');
     paso.appendChild(titulo);
     var total = archivos.reduce(function (s, a) { return s + a.size; }, 0);
-    if (porCorreo && total > 20 * 1048576) paso.appendChild(nuevo('p', 'Sus archivos pesan ' + peso(total) + ' y el correo puede rechazarlos: es mejor enviarlos por WhatsApp.'));
+    if (porCorreo && total > 20 * 1048576) paso.appendChild(nuevo('p', tx('Sus archivos pesan {p} y el correo puede rechazarlos: es mejor enviarlos por WhatsApp.').replace('{p}', peso(total))));
     // en celular se pueden compartir ya elegidos; el destinatario lo escoge la persona
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: archivos })) {
-      paso.appendChild(nuevo('p', 'O compártalos desde aquí y elija ' + (porCorreo ? 'su correo, escribiendo ' + CORREO : 'WhatsApp y el chat de M&A (301 870 4924)') + '.'));
-      var b = nuevo('button', 'Compartir archivos', 'bt wa');
+      paso.appendChild(nuevo('p', porCorreo ? tx('O compártalos desde aquí y elija su correo, escribiendo a {c}.').replace('{c}', CORREO) : tx('O compártalos desde aquí y elija WhatsApp y el chat de M&A (301 870 4924).')));
+      var b = nuevo('button', tx('Compartir archivos'), 'bt wa');
       b.type = 'button';
       b.addEventListener('click', function () {
         navigator.share({ files: archivos, text: 'Archivos de la PQR ' + document.getElementById('r-num').textContent }).catch(function () {});
@@ -151,7 +153,7 @@
   function cargar() {
     if (!cargando) {
       cargando = fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return { v: 1 }; })
-        .then(function (j) { return Promise.all([guion('data.js?v=' + j.v), guion('sinonimos.js?v=5').catch(function () {})]); })
+        .then(function (j) { return Promise.all([guion('data.js?v=' + j.v), guion('sinonimos.js?v=6').catch(function () {})]); })
         .then(function () {
           productos = (window.CATALOGO || []).filter(function (i) { return i && i.p > 0; });
           productos.forEach(function (i) { i._s = sinTildes([i.n, i.b, i.id, i.sc, i.c].join(' ')); i._n = sinTildes(i.n); });
@@ -161,10 +163,20 @@
   }
 
   // mismas reglas de la barra de búsqueda (nombres populares y errores de escritura, de sinonimos.js)
+  var traducidos = false;
+  function traducirNombres() {
+    var L = String(document.documentElement.lang || 'es').slice(0, 2), G = window.IDIOMA_NOMBRES;
+    if (traducidos || L === 'es' || !G || !window.MotorNombres) return;
+    var nombre = window.MotorNombres(L, G, Array.from(new Set(productos.map(function (i) { return i.b; }).filter(Boolean))));
+    productos.forEach(function (i) { i._v = nombre(i.n); i._s += ' ' + sinTildes(i._v); });
+    traducidos = true;
+  }
+
   function buscar(q) {
     var palabras = sinTildes(q).split(/\s+/).filter(Boolean);
     if (!palabras.length) return [];
     var apodos = window.apodos ? window.apodos.plan(q) : null, hallados = [];
+    traducirNombres();
     productos.forEach(function (i) {
       var s = 0;
       for (var k = 0; k < palabras.length; k++) {
@@ -172,7 +184,7 @@
         if (i._s.indexOf(t) < 0) { s = -1; break; }
         s += i._n.indexOf(t) === 0 ? 3 : i._n.indexOf(' ' + t) >= 0 ? 2 : 1;
       }
-      if (apodos && apodos.va(i) && apodos.resto.every(function (t) { return i._s.indexOf(t) >= 0; })) s = Math.max(s, 2 * apodos.frases + apodos.resto.length);
+      if (apodos && apodos.va(i) && apodos.resto.every(function (t) { return i._s.indexOf(t) >= 0; })) s = Math.max(s, apodos.puntos ? apodos.puntos(i) : 2 * apodos.frases + apodos.resto.length);
       if (s >= 0) hallados.push([i, s + (i.f && !/^(ref|generico)-/.test(i.f) ? 0.5 : 0)]);
     });
     return hallados.sort(function (a, b) { return b[1] - a[1] || a[0].p - b[0].p; }).slice(0, 8).map(function (x) { return x[0]; });
@@ -201,7 +213,7 @@
     if (!productos) { aviso('Cargando productos…'); cargar().then(function () { if (productos && document.activeElement === entrada) pintar(); else cerrar(); }); return; }
     actuales = buscar(q); marcado = -1;
     entrada.removeAttribute('aria-activedescendant');
-    if (!actuales.length) return aviso('Sin coincidencias; puede escribir el nombre del producto tal como lo conoce.');
+    if (!actuales.length) return aviso(window.txLegal ? window.txLegal('Sin coincidencias; puede escribir el nombre del producto tal como lo conoce.') : 'Sin coincidencias; puede escribir el nombre del producto tal como lo conoce.');
     lista.textContent = '';
     actuales.forEach(function (i, n) {
       var o = document.createElement('div');
@@ -212,7 +224,7 @@
       if (foto) o.appendChild(foto);
       var medio = document.createElement('span'), nombre = document.createElement('span'), marca = document.createElement('span'), precio = document.createElement('span');
       medio.style.minWidth = '0';
-      nombre.className = 'prod__n'; nombre.textContent = i.n;
+      nombre.className = 'prod__n'; nombre.textContent = i._v || i.n;
       marca.className = 'prod__m'; marca.textContent = i.b || i.sc || '';
       precio.className = 'prod__p'; precio.textContent = '$ ' + Math.round(i.p).toLocaleString('es-CO');
       medio.append(nombre, marca);

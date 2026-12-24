@@ -399,7 +399,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 .propia { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line, #e3e6ee); display: grid; justify-items: center; gap: 14px; text-align: center; }
 .propia__t { margin: 0; font-size: 1.35rem; letter-spacing: .14em; font-weight: 600; color: var(--txt, #12204a); }
 .propia__logo { border: 0; background: transparent; padding: 6px; cursor: pointer; border-radius: var(--r); transition: transform .2s; }
-.propia__logo img { display: block; width: min(621px, calc(100vw - 32px)); height: auto; }
+.propia__logo img { display: block; width: min(297px, 75.6vw); height: auto; }
 .propia__logo:hover { transform: scale(1.04); }
 .propia__logo:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .logo-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -1413,8 +1413,8 @@ html.is-tienda #catalogo .sec__head { display: none; }
 
 <script src="textos.js?v=6"></script>
 <script src="variantes.js?v=3"></script>
-<script src="sinonimos.js?v=5"></script>
-<script src="idiomas.js?v=7"></script>
+<script src="sinonimos.js?v=6"></script>
+<script src="idiomas.js?v=8"></script>
 <script defer src="legal.js?v=3"></script>
 <script src="estilo.js?v=4"></script>
 <script src="ventana.js?v=1"></script>
@@ -1670,7 +1670,7 @@ const TIENDA = {
     let s = 0;
     for (const t of toks) { if (!i._s.includes(t)) { s = -1; break; } s += i._n.startsWith(t) ? 3 : i._n.includes(' ' + t) ? 2 : 1; }
     const ap = toks.ap;
-    if (ap && ap.va(i) && ap.resto.every((t) => i._s.includes(t))) s = Math.max(s, 2 * ap.frases + ap.resto.length);
+    if (ap && ap.va(i) && ap.resto.every((t) => i._s.includes(t))) s = Math.max(s, ap.puntos ? ap.puntos(i) : 2 * ap.frases + ap.resto.length);
     if (s < 0) return -1;
     return s + (i.f && !isRef(i) ? 0.5 : 0);
   }

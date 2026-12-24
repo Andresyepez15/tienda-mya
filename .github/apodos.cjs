@@ -13,7 +13,7 @@ const poner = (ya, donde, nuevo, que) => {
 if (!fs.existsSync('sinonimos.js')) falla('sinonimos.js (ya no existe) y por eso no toco nada');
 
 poner('src="sinonimos.js', /<script src="variantes\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script src="sinonimos.js?v=5"></script>', 'la carga de scripts');
+  (m) => m + nl + '<script src="sinonimos.js?v=6"></script>', 'la carga de scripts');
 
 // arreglo de la ventana de compra (ventana.js)
 if (fs.existsSync('ventana.js')) poner('src="ventana.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
@@ -26,7 +26,7 @@ h = h.replace(/src="estilo\.js\?v=[123]"/, 'src="estilo.js?v=4"');
 
 // cambio de idioma (idiomas.js e idiomas/xx.js): justo después del buscador, para que amplíe también las búsquedas
 if (fs.existsSync('idiomas.js')) poner('src="idiomas.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script src="idiomas.js?v=7"></script>', 'la carga de scripts');
+  (m) => m + nl + '<script src="idiomas.js?v=8"></script>', 'la carga de scripts');
 
 // datos de la empresa, IVA y textos legales (legal.js, legal.html)
 h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
@@ -91,9 +91,12 @@ poner('window.apodos.plan', /const tokens = \(q\) => norm\(q\)\.split\(\/\\s\+\/
 poner('ap.va(i)', /for \(const t of toks\) \{ if \(!i\._s\.includes\(t\)\) return -1; (s \+= [^\r\n]*?;) \}/,
   (m, suma) => "for (const t of toks) { if (!i._s.includes(t)) { s = -1; break; } " + suma + " }" + nl +
     "    const ap = toks.ap;" + nl +
-    "    if (ap && ap.va(i) && ap.resto.every((t) => i._s.includes(t))) s = Math.max(s, 2 * ap.frases + ap.resto.length);" + nl +
+    "    if (ap && ap.va(i) && ap.resto.every((t) => i._s.includes(t))) s = Math.max(s, ap.puntos ? ap.puntos(i) : 2 * ap.frases + ap.resto.length);" + nl +
     "    if (s < 0) return -1;",
   'la función score');
+
+// el buscador ordena los resultados corregidos por lo que de verdad se buscó
+h = h.replace('s = Math.max(s, 2 * ap.frases + ap.resto.length);', 's = Math.max(s, ap.puntos ? ap.puntos(i) : 2 * ap.frases + ap.resto.length);');
 
 // letra de la tienda: Plus Jakarta Sans (si una subida trae las letras anteriores, se cambian otra vez)
 h = h.replace('family=Libre+Franklin:wght@300..900&family=Source+Serif+4:opsz,wght@8..60,400..700', 'family=Plus+Jakarta+Sans:wght@300..800')
@@ -127,7 +130,7 @@ h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "c
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
   (m) => m + nl + '<script src="cookies.js?v=7"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[123456]"/, 'src="idiomas.js?v=7"').replace(/src="cookies\.js\?v=[123456]"/, 'src="cookies.js?v=7"');
+h = h.replace(/src="idiomas\.js\?v=[1234567]"/, 'src="idiomas.js?v=8"').replace(/src="cookies\.js\?v=[123456]"/, 'src="cookies.js?v=7"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
 h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
   .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
@@ -171,8 +174,8 @@ h = h.replace(/(html\.is-tienda h3\.propia__t \{) font-size: clamp\(26px, 3vw, 3
 // en Tienda esos dos títulos van en mayúsculas y negrilla
 if (!h.includes("html.is-tienda #marcas .sec__head h2, html.is-tienda h3.propia__t { text-transform: uppercase !important; font-weight: 700 !important; }")) h = h.replace("html.is-tienda .propia__logo img", () => "html.is-tienda #marcas .sec__head h2, html.is-tienda h3.propia__t { text-transform: uppercase !important; font-weight: 700 !important; }\nhtml.is-tienda .propia__logo img");
 
-// logo de Marca propia 35 % más grande
-h = [[".propia__logo img { display: block; width: min(460px, 88vw);",".propia__logo img { display: block; width: min(621px, calc(100vw - 32px));"],["html.is-tienda .propia__logo img { width: min(220px, 56vw); }","html.is-tienda .propia__logo img { width: min(297px, 75.6vw); }"]].reduce((s, [a, b]) => s.replace(a, () => b), h);
+// logo de Marca propia: el mismo tamaño en Inicio y en Tienda
+h = [[".propia__logo img { display: block; width: min(460px, 88vw);",".propia__logo img { display: block; width: min(297px, 75.6vw);"],[".propia__logo img { display: block; width: min(621px, calc(100vw - 32px));",".propia__logo img { display: block; width: min(297px, 75.6vw);"],["html.is-tienda .propia__logo img { width: min(220px, 56vw); }","html.is-tienda .propia__logo img { width: min(297px, 75.6vw); }"]].reduce((s, [a, b]) => s.replace(a, () => b), h);
 
 // animación de marcas en celular también en Tienda
 if (!h.includes("@media (max-width: 767px) { html.is-tienda #main > .top { display: block; order: 0; } }")) h = h.replace(".verfiltros, .ocultar-col { display: none; }", () => "@media (max-width: 767px) { html.is-tienda #main > .top { display: block; order: 0; } }\n.verfiltros, .ocultar-col { display: none; }");
@@ -197,8 +200,8 @@ if (fs.existsSync('legal.html')) {
   // «Volver al índice» tiene que subir también en computador
   l = l.replace("document.addEventListener('click', function (e) { var a = e.target.closest('a[href=\"#indice\"]'); if (a) idx.open = true; });", () => "// en computador el índice va fijo al lado y el enlace solo no movía la página: se sube hasta donde empieza\n  document.addEventListener('click', function (e) { if (!e.target.closest('a[href=\"#indice\"]')) return; e.preventDefault(); idx.open = true; idx.scrollTop = 0; idx.parentElement.scrollIntoView(); });");
   // adjuntar fotos, videos y documentos en la PQR
-  l = l.replace('adjuntos.js?v=1"', 'adjuntos.js?v=2"');
-  if (fs.existsSync('adjuntos.js') && !l.includes('adjuntos.js')) l = l.replace('</body>', () => '<script src="adjuntos.js?v=2"></script>\n</body>');
+  l = l.replace(/adjuntos\.js\?v=[12]"/, 'adjuntos.js?v=3"');
+  if (fs.existsSync('adjuntos.js') && !l.includes('adjuntos.js')) l = l.replace('</body>', () => '<script src="adjuntos.js?v=3"></script>\n</body>');
   if (l !== antes) fs.writeFileSync('legal.html', l);
 }
 

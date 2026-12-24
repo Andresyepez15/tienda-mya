@@ -4,7 +4,7 @@
    El mensaje a la tienda sale en español. */
 (function () {
   'use strict';
-  const VERSION_DATOS = 8;
+  const VERSION_DATOS = 9;
   // código: [nombre propio, nombre en español, etiqueta lang]
   const IDIOMAS = { es: ['Español', 'español', 'es'], en: ['English', 'inglés', 'en'], pt: ['Português', 'portugués', 'pt'], fr: ['Français', 'francés', 'fr'],
     it: ['Italiano', 'italiano', 'it'], de: ['Deutsch', 'alemán', 'de'], zh: ['中文', 'chino', 'zh-Hans'] };
@@ -30,7 +30,7 @@
     if (!esLegal) raiz.lang = IDIOMAS[L][2];
     raiz.classList.add('i18n-wait');
     setTimeout(() => raiz.classList.remove('i18n-wait'), 3000);
-    document.write('<style>html.i18n-wait body{visibility:hidden}</style>' + [L, 'motor', 'nombres-' + L, 'fichas-' + L]
+    document.write('<style>html.i18n-wait body{visibility:hidden}</style>' + [L, 'motor', 'nombres-' + L, 'fichas-' + L].concat(esLegal ? ['legal-' + L] : [])
       .map((n) => '<script src="idiomas/' + n + '.js?v=' + VERSION_DATOS + '"><\/script>').join(''));
   }
 
@@ -90,6 +90,8 @@
   const VACIAS = new Set(['for', 'of', 'the', 'and', 'with', 'de', 'des', 'du', 'pour', 'avec', 'et', 'di', 'da', 'per', 'con', 'para', 'com', 'e', 'fur', 'von', 'mit', 'und', '的']);
   let buscadores = null;
   const armarBuscadores = () => {
+    // errores muy comunes en chino (mismo sonido, otro carácter)
+    if (L === 'zh') Object.assign(INGLES, { '灯炮': 'bombillo', '电泡': 'bombillo' });
     const todo = Object.assign({}, INGLES, L === 'en' ? SOLO_INGLES : null, window.IDIOMA_DATOS && window.IDIOMA_DATOS.buscar);
     const mapa = new Map(Object.entries(todo).map(([k, v]) => [norm(k), v]));
     const claves = [...mapa.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -107,14 +109,9 @@
     s = s.replace(buscadores.latin, poner);
     return cambio ? s.split(/\s+/).filter((t) => t && !VACIAS.has(t)) : null;
   };
-  if (window.apodos) {
-    const original = window.apodos.plan;
-    window.apodos.plan = (q) => {
-      const t = alEspanol(q);
-      if (!t || !t.length) return original(q);
-      return original(t.join(' ')) || { frases: t.length, resto: [], va: (i) => t.every((w) => i._s.includes(w)) };
-    };
-  }
+  // el buscador (sinonimos.js) pide aquí la traducción de lo que se escribe y las palabras que puede corregir
+  window.aEspanol = alEspanol;
+  window.palabrasExtra = () => { if (!buscadores) armarBuscadores(); return [...buscadores.mapa.keys(), ...(window.IDIOMA_NOMBRES || []).map((f) => norm(f[1]))]; };
 
   /* ---------- traducción de lo que se ve ---------- */
   let dic = null, plantillas = [];
@@ -252,6 +249,8 @@
     guardar('M&A-idioma', l);
     const u = new URL(location.href);
     u.searchParams.delete('lang');
+    // el Centro legal se vuelve a abrir desde arriba, no en la sección donde se estaba
+    if (esLegal) { u.hash = ''; try { history.scrollRestoration = 'manual'; history.replaceState(history.state, '', u.href); } catch (e) {} location.reload(); return; }
     if (u.href === location.href) location.reload(); else location.replace(u.href);
   };
   const selector = (donde, antes) => {
@@ -323,17 +322,50 @@
     document.head.appendChild(css);
   };
 
+  /* El Centro legal se traduce por bloques (idiomas/legal-xx.js). La clave es una huella del texto en español:
+     si un texto cambia o es nuevo, se queda en español en vez de mostrar una traducción vieja. */
+  const huella = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+  const seguido = (s) => String(s).replace(/\s+/g, ' ').trim();
+  const EN_LINEA = /^(A|B|STRONG|EM|I|BR|SPAN|SMALL|U|SUP|SUB|CODE|ABBR|MARK|BUTTON|WBR)$/;
+  const SIN_TEXTO = /^(SCRIPT|STYLE|SVG|INPUT|TEXTAREA|NOSCRIPT)$/i;
+  const legal = (es) => (window.IDIOMA_LEGAL || {})[huella(seguido(es))];
+  // se conservan los enlaces y botones originales (con su destino y su función); solo cambia lo que dicen
+  const trasplantar = (nodo, molde) => {
+    const originales = [...nodo.children];
+    nodo.replaceChildren(...[...molde.childNodes].map((m) => {
+      if (m.nodeType !== 1) return document.createTextNode(m.textContent);
+      const k = originales.findIndex((o) => o.tagName === m.tagName);
+      if (k < 0) return m.cloneNode(true);
+      const o = originales.splice(k, 1)[0];
+      if (m.childNodes.length) trasplantar(o, m);
+      return o;
+    }));
+  };
+  const porBloques = (e) => {
+    if (SIN_TEXTO.test(e.tagName) || e.matches('.i18n,#cc-main,[data-cookies-pie],.i18n-legal,.prod__l')) return;
+    if (e.tagName === 'OPTION' && !e.hasAttribute('value')) e.value = e.textContent; // lo que se envía sigue en español
+    if (!e.querySelector('input,select,textarea,ul,ol,p,div,li,table,h1,h2,h3,h4') && [...e.children].every((c) => EN_LINEA.test(c.tagName))) {
+      const tr = legal(e.textContent);
+      if (tr) { const molde = document.createElement('template'); molde.innerHTML = tr; trasplantar(e, molde.content); return; }
+      if (!e.children.length) return;
+    }
+    e.childNodes.forEach((c) => {
+      if (c.nodeType === 1) porBloques(c);
+      else if (c.nodeType === 3 && c.data.trim()) { const tr = legal(c.data); if (tr) c.data = (/^\s/.test(c.data) ? ' ' : '') + tr + (/\s$/.test(c.data) ? ' ' : ''); }
+    });
+  };
   const legalEnOtroIdioma = () => {
     const main = document.querySelector('main');
-    if (!main) return;
-    main.setAttribute('data-no-i18n', '');
-    const resumen = ['La versión oficial de este centro legal está en español, como exige la ley colombiana. Este es un resumen de sus derechos principales:',
-      'Garantía legal: un año si el producto no anuncia un plazo distinto.', 'Retracto: 5 días hábiles desde la entrega, en compras a distancia.',
-      'Entrega: máximo 30 días si no se acuerda otro plazo.', 'Reclamaciones: respondemos en máximo 15 días hábiles.', 'Sus datos: puede conocerlos, corregirlos y pedir que se borren, sin costo.',
-      'Para leer el texto completo puede usar el traductor de su navegador. Si hay alguna diferencia, vale la versión en español.'];
+    if (!main || !window.IDIOMA_LEGAL) return;
+    raiz.lang = IDIOMAS[L][2];
+    // lo que arman otros archivos de la página (adjuntos.js) pide sus textos aquí
+    window.txLegal = (s) => legal(s) || s;
+    const zonas = [...document.querySelectorAll('header.top, .hero, .grid, main, footer')].filter((z, k, l) => !l.some((o) => o !== z && o.contains(z)));
+    zonas.forEach((z) => { porBloques(z); });
+    zonas.forEach((z) => { z.setAttribute('data-no-i18n', ''); });
+    document.querySelectorAll('[aria-label]').forEach((e) => { const tr = legal(e.getAttribute('aria-label')); if (tr) e.setAttribute('aria-label', tr); });
     // va por fuera de la rejilla índice + texto: dentro sería una tercera columna y aplastaría el texto
-    (main.closest('.grid') || main).insertAdjacentHTML('beforebegin', '<aside class="i18n-legal" lang="' + IDIOMAS[L][2] + '"><p>' + resumen[0] + '</p><ul>' +
-      resumen.slice(1, 6).map((r) => '<li>' + r + '</li>').join('') + '</ul><p>' + resumen[6] + '</p></aside>');
+    (main.closest('.grid') || main).insertAdjacentHTML('beforebegin', '<aside class="i18n-legal" data-no-i18n lang="' + IDIOMAS[L][2] + '"><p style="margin:0">' + window.IDIOMA_LEGAL.aviso + '</p></aside>');
   };
 
   const iniciar = () => {
