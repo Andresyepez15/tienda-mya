@@ -177,6 +177,12 @@ h = [[".propia__logo img { display: block; width: min(460px, 88vw);",".propia__l
 // animación de marcas en celular también en Tienda
 if (!h.includes("@media (max-width: 767px) { html.is-tienda #main > .top { display: block; order: 0; } }")) h = h.replace(".verfiltros, .ocultar-col { display: none; }", () => "@media (max-width: 767px) { html.is-tienda #main > .top { display: block; order: 0; } }\n.verfiltros, .ocultar-col { display: none; }");
 
+// buscador en celular: se esconde después de la foto o del primer producto
+h = h.replace("const sh = document.getElementById('shelves'); const desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120;", () => "const sh = document.getElementById('shelves'); let desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; if (!mq.matches) { const ref = document.getElementById('gal-main') || [...document.querySelectorAll('.card')].find((c) => c.offsetParent); if (ref) desde = ref.getBoundingClientRect().bottom + y - hd.offsetHeight; }");
+
+// logo centrado en celular y 20 % más grande
+if (!h.includes("@media (max-width: 767px) { .header .logo { justify-self: center; } .header .logo img { height: 48px; } }")) h = h.replace(".verfiltros, .ocultar-col { display: none; }", () => "@media (max-width: 767px) { .header .logo { justify-self: center; } .header .logo img { height: 48px; } }\n.verfiltros, .ocultar-col { display: none; }");
+
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
 if (fs.existsSync('assets/fuentes/letra.html')) h = h
   .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\r?\n/g, '')

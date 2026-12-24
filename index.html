@@ -1007,6 +1007,7 @@ html.is-tienda #main > #marcas { display: block; order: 3; border-top: 1px solid
   html.is-tienda .top__banner img { aspect-ratio: 2000 / 250; }
 }
 @media (max-width: 767px) { html.is-tienda #main > .top { display: block; order: 0; } }
+@media (max-width: 767px) { .header .logo { justify-self: center; } .header .logo img { height: 48px; } }
 .verfiltros, .ocultar-col { display: none; }
 html.is-tienda .btn.verfiltros, html.is-tienda .btn.ocultar-col { background: var(--navy-d); color: #fff; box-shadow: none; font-weight: 700; }
 @media (min-width: 768px) {
@@ -2508,7 +2509,7 @@ const TIENDA = {
     const set = (off) => document.documentElement.classList.toggle('hdr-off', off);
     addEventListener('scroll', () => {
       const y = scrollY, dy = y - last;
-      const sh = document.getElementById('shelves'); const desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; // empieza a ocultarse al llegar a la primera sección de productos (Iluminación)
+      const sh = document.getElementById('shelves'); let desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; if (!mq.matches) { const ref = document.getElementById('gal-main') || [...document.querySelectorAll('.card')].find((c) => c.offsetParent); if (ref) desde = ref.getBoundingClientRect().bottom + y - hd.offsetHeight; } // empieza a ocultarse al llegar a la primera sección de productos (Iluminación)
       if (y < desde || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
       if (dy > 6) { set(true); last = y; } else if (dy < -2) { set(false); last = y; }
     }, { passive: true });
