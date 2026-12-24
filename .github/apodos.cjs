@@ -218,4 +218,13 @@ if (fs.existsSync('assets/fuentes/letra.html')) h = h
   .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\r?\n/g, '')
   .replace(/<link\b[^>]*href="https:\/\/fonts\.googleapis\.com\/css2\?family=Plus\+Jakarta[^>]*>/, () => fs.readFileSync('assets/fuentes/letra.html', 'utf8').trim());
 
+// proveedores estratégicos y marca propia cierran la página de inicio (en Tienda el orden lo pone el estilo)
+{
+  const a = h.indexOf('  <section class="sec" id="marcas"'), b = h.indexOf('</section>', a) + '</section>'.length, fin = h.indexOf('</main>', a);
+  if (a >= 0 && fin > b && h.slice(b, fin).trim()) {
+    const salto = h.includes('\r\n') ? '\r\n' : '\n', bloque = h.slice(a, b), resto = h.slice(0, a) + h.slice(b).replace(/^(\r?\n){1,2}/, '');
+    const m = resto.indexOf('</main>', a);
+    h = resto.slice(0, m) + salto + bloque + salto + resto.slice(m);
+  }
+}
 fs.writeFileSync('index.html', h);
