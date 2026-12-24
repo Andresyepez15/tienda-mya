@@ -1,0 +1,55 @@
+<!-- estilos -->
+/* «Arme su tablero completo»: foto de fondo, a la derecha y fundida con el gris de la pared */
+.promo--a { background: #1d1f26; }
+.promo--a h2 { color: #fff; }
+.promo--a p { color: #fff; text-shadow: 0 1px 3px rgba(15,16,20,.75), 0 0 12px rgba(15,16,20,.55); }
+.promo--a p { max-width: 13em; }
+.promo.promo--a img { top: 0; right: -16px; bottom: auto; width: auto; height: 100%; aspect-ratio: 1; object-fit: cover; mix-blend-mode: normal; -webkit-mask-image: linear-gradient(90deg, transparent, #000 58%); mask-image: linear-gradient(90deg, transparent, #000 58%); }
+@media (min-width: 768px) and (max-width: 1180px) { .promo.promo--a img { right: -56px; } }
+/* «Todo para canalizar»: foto de fondo, a la derecha y fundida con el verde de la pared */
+.promo--c { background: #1e3b2e; }
+.promo--c h2 { color: #fff; }
+.promo--c p { max-width: 13em; color: #fff; text-shadow: 0 1px 3px rgba(8,22,15,.85), 0 0 12px rgba(8,22,15,.7); }
+.promo.promo--c img { top: 0; right: 0; bottom: auto; width: auto; height: 100%; aspect-ratio: 1; object-fit: cover; mix-blend-mode: normal; -webkit-mask-image: linear-gradient(90deg, transparent, #000 56%); mask-image: linear-gradient(90deg, transparent, #000 56%); }
+@media (min-width: 768px) and (max-width: 1180px) { .promo.promo--c img { right: -40px; } }
+/* «Ilumine casa y negocio»: foto de fondo, entera a la derecha y fundida en azul hacia el texto */
+.promo--b { background: #16203a; }
+.promo--a .luz__k, .promo--b .luz__k, .promo--c .luz__k { position: absolute; left: 30px; top: 12px; font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #ffd27a; text-shadow: 0 1px 3px rgba(10,15,32,.95), 0 0 10px rgba(10,15,32,.85); }
+.promo--a h2, .promo--b h2, .promo--c h2 { max-width: 11em; color: #fff; }
+.promo--a .luz__a, .promo--b .luz__a, .promo--c .luz__a { display: block; text-shadow: 0 1px 3px rgba(10,15,32,.9), 0 0 12px rgba(10,15,32,.8); }
+.promo--a .luz__b, .promo--b .luz__b, .promo--c .luz__b { display: block; width: max-content; padding-right: 2px; color: transparent; background: linear-gradient(100deg, #ffe58f, #ffa63d 22%, #ff5c8a 44%, #c08bff 62%, #45dccb 80%, #ffe58f); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1px 1px rgba(10,15,32,.9)) drop-shadow(0 0 8px rgba(255,150,80,.35)); animation: luz-brillo 7s linear infinite; }
+/* en la del tablero va un solo color: azul eléctrico */
+.promo--a .luz__b { color: #5cc8ff; background: none; filter: none; animation: none; text-shadow: 0 1px 3px rgba(10,12,18,.9), 0 0 12px rgba(10,12,18,.7); }
+.promo--c .luz__b { color: #ffd24a; background: none; filter: none; animation: none; text-shadow: 0 1px 3px rgba(8,22,15,.9), 0 0 12px rgba(8,22,15,.75); }
+@keyframes luz-brillo { to { background-position: 183.333% 0; } }
+@media (prefers-reduced-motion: reduce) { .promo--a .luz__b, .promo--b .luz__b, .promo--c .luz__b { animation: none; } }
+.promo--b p { max-width: 12em; color: #fff; text-shadow: 0 1px 3px rgba(10,15,32,.95), 0 0 12px rgba(10,15,32,.9); }
+.promo.promo--a .go, .promo.promo--b .go, .promo.promo--c .go { background: linear-gradient(90deg, #ffd66b, #ff9f45); color: #16203a; }
+@media (max-width: 767px) { .promo.promo--a, .promo.promo--b, .promo.promo--c { padding-top: 34px; } .promo .luz__k { left: 22px; top: 14px; } .promo--a p, .promo--c p { margin-bottom: 14px; } }
+.promo.promo--b img { top: 0; right: 0; bottom: auto; width: auto; height: 100%; aspect-ratio: 1; object-fit: cover; mix-blend-mode: normal; -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%); mask-image: linear-gradient(90deg, transparent, #000 42%); }
+/* en tarjetas angostas la foto se corre un poco para que el texto no tape los productos */
+@media (min-width: 768px) and (max-width: 1180px) { .promo.promo--b img { right: -40px; } }
+<!-- tarjeta a -->
+<a class="promo promo--a" href="#catalogo" data-cat="Protección y tableros">
+        <span class="luz__k">Tableros y protección</span>
+        <h2><span class="luz__a">Su energía,</span> <span class="luz__b">bajo control</span></h2>
+        <p>Tableros, breakers y protección contra sobretensiones.</p>
+        <span class="go">Ver protección <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <img src="assets/promo-tablero-640.webp" srcset="assets/promo-tablero-640.webp 640w, assets/promo-tablero-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
+      </a>
+<!-- tarjeta b -->
+<a class="promo promo--b" href="#catalogo" data-cat="Iluminación">
+        <span class="luz__k">Iluminación LED</span>
+        <h2><span class="luz__a">¡Que brille</span> <span class="luz__b">todo!</span></h2>
+        <p>Luz para su casa y su negocio.</p>
+        <span class="go">Ver iluminación <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <img src="assets/promo-iluminacion-640.webp" srcset="assets/promo-iluminacion-640.webp 640w, assets/promo-iluminacion-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
+      </a>
+<!-- tarjeta c -->
+<a class="promo promo--c" href="#catalogo" data-cat="Canalización">
+        <span class="luz__k">Canalización</span>
+        <h2><span class="luz__a">Cada cable,</span> <span class="luz__b">bien guiado</span></h2>
+        <p>Tubería, cajas, curvas, conectores y canaleta.</p>
+        <span class="go">Ver canalización <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <img src="assets/promo-canalizacion-640.webp" srcset="assets/promo-canalizacion-640.webp 640w, assets/promo-canalizacion-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
+      </a>

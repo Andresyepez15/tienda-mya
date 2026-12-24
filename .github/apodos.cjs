@@ -229,4 +229,13 @@ if (fs.existsSync('assets/fuentes/letra.html')) h = h
 }
 // en Inicio no van filas de productos por categoría
 h = h.replace(/const DEST = \['[^\]]*\]\.filter\(c => CAT\[c\]\);/, 'const DEST = [];   // en Inicio no van filas de productos por categoría');
+// tarjetas del inicio con foto de fondo: si una subida trae las de antes, vuelven (copia en .github/tarjetas.html)
+{
+  const vieja = /<a class="promo promo--a"(?:(?!<\/a>)[\s\S])*?cat-proteccion-640\.webp[\s\S]*?<\/a>/;
+  if (vieja.test(h) && fs.existsSync('.github/tarjetas.html') && fs.existsSync('assets/promo-tablero-640.webp')) {
+    const [, estilos, ...tres] = fs.readFileSync('.github/tarjetas.html', 'utf8').replace(/\r\n/g, '\n').split(/<!-- (?:estilos|tarjeta [abc]) -->\n/);
+    ['a', 'b', 'c'].forEach((c, n) => { h = h.replace(new RegExp('<a class="promo promo--' + c + '"[\\s\\S]*?</a>'), () => tres[n].trim().split('\n').join(nl)); });
+    if (!h.includes('promo.promo--a img')) poner('promo.promo--a img', /\.promo--a img \{ width: 58%; \}\r?\n/, (m) => m + estilos.split('\n').join(nl), 'los estilos de las tarjetas');
+  }
+}
 fs.writeFileSync('index.html', h);
