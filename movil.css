@@ -1,6 +1,11 @@
 /* Ajustes para celular: se adaptan solos al ancho y al alto de cada teléfono.
    Los comprueba en 18 tamaños .github/movil/revisar.cjs. En computador no cambia nada. */
 
+/* ---------- Centro legal: en celular no van los cuadros de plazos ---------- */
+@media screen and (max-width: 767px), screen and (max-height: 500px) and (pointer: coarse) {
+  html .hero .res { display: none; }
+}
+
 /* ---------- buscador ---------- */
 @media (max-width: 767px) {
   /* los resultados usan todo el ancho de la pantalla, no solo el de la casilla */

@@ -185,9 +185,16 @@ if (!h.includes("@media (max-width: 767px) { .header .logo { justify-self: cente
 
 // ajustes para celular (movil.css): si una subida quita el enlace, vuelve
 if (fs.existsSync('movil.css')) {
-  const enlace = '<link rel="stylesheet" href="movil.css?v=1">';
+  const enlace = '<link rel="stylesheet" href="movil.css?v=2">';
   if (!h.includes('movil.css')) h = h.replace('</head>', () => enlace + '\n</head>');
   if (fs.existsSync('legal.html')) { const l = fs.readFileSync('legal.html', 'utf8'); if (!l.includes('movil.css')) fs.writeFileSync('legal.html', l.replace('</head>', () => enlace + '\n</head>')); }
+}
+
+// Centro legal: sin botón de imprimir y sin la línea naranja sobre los cuadros
+if (fs.existsSync('legal.html')) {
+  const antes = fs.readFileSync('legal.html', 'utf8');
+  const l = antes.replace(/[ \t]*<button[^>]*onclick="print\(\)"[^>]*>[^<]*<\/button>\r?\n?/g, '').replace('border-top:3px solid var(--orange);padding:14px', 'padding:14px');
+  if (l !== antes) fs.writeFileSync('legal.html', l);
 }
 
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena
