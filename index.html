@@ -542,8 +542,8 @@ section.sec.cats-first { padding: 18px 0 0; }
 .cart-float { display: none; }
 
 /* ---------- panel de cotización ---------- */
-.scrim { position: fixed; inset: 0; background: rgba(12,17,32,.5); z-index: 80; opacity: 0; pointer-events: none; transition: opacity .3s; }
-.scrim.open { opacity: 1; pointer-events: auto; }
+.scrim { position: fixed; inset: 0; background: rgba(12,17,32,.5); z-index: 80; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s; }
+.scrim.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: #fff; z-index: 90; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s var(--ease), visibility 0s .35s; visibility: hidden; box-shadow: var(--shadow-lg); }
 .drawer.open { transform: none; visibility: visible; transition: transform .35s var(--ease); }
 .drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line); }
@@ -1125,7 +1125,7 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
 </style>
 </head>
 <body>
-<script src="carnaval.js?v=9"></script>
+<script src="carnaval.js?v=10"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="ic-ilum" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="ic-cable" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="8.7" r="2.2"/><circle cx="9.1" cy="13.8" r="2.2"/><circle cx="14.9" cy="13.8" r="2.2"/></symbol>

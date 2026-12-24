@@ -72,7 +72,7 @@
     '@media (max-height:460px){.crn-baila,.crn-mari,.crn-piso,.crn-lluvia{display:none}}' +
     // Safari de iPhone pinta sus barras con el color de lo que esté fijo y pegado al borde: rojo arriba y, abajo, el piso continúa
     '.crn-borde{display:none}@supports (-webkit-touch-callout:none){@media (min-height:461px){' +
-    '.crn-borde{display:block;position:fixed;left:0;right:0}.crn-borde.a{top:0;height:5px;background:#8f0c22;z-index:43}.crn-borde.b{bottom:-8px;height:12px;background:#1d1a16;z-index:28}' +
+    '.crn-borde{display:block;position:fixed;left:0;right:0}html body .crn-cielo{background:#8f0c22}.crn-borde.b{bottom:-8px;height:12px;background:#1d1a16;z-index:28}' +
     // si Safari no toma la franja, usa el fondo de la página: rojo por fuera y el contenido sigue blanco
     'html{background-color:#8f0c22}html body{background-color:transparent;position:relative}body::before{content:"";position:absolute;inset:0;background:#fff;z-index:-1}' +
     '.crn-piso::after{content:"";position:absolute;left:0;right:0;top:100%;height:140px;background:#1d1a16}}}' +
@@ -105,7 +105,6 @@
     cielo.appendChild(im);
   });
 
-  pieza('crn-borde a', document.body);
   pieza('crn-borde b', document.body);
   var tema = document.querySelector('meta[name=theme-color]');
   if (tema && window.CSS && CSS.supports('-webkit-touch-callout', 'none')) tema.content = '#8f0c22'; // iPhone con iOS anterior al 26
