@@ -154,7 +154,7 @@
       e.cuadro(0);
       return e;
     };
-    var cumbia = persona('crn-baila', 'carnaval-cumbia.webp', BAILES.cumbia);
+    var cumbia = persona('crn-baila', 'carnaval-cumbia-giro.webp', BAILES.cumbia);
     var mari = persona('crn-mari', 'carnaval-marimonda.webp', BAILES.mari);
     var escena = [suelo, cumbia, mari];
 
