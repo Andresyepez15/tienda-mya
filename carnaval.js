@@ -17,10 +17,10 @@
 
   // ---------- dibujos ----------
   // arandela de encaje blanco y arandela roja con trencilla, como las de una pollera
-  var encaje = '<path d="M0 0H40V20C40 28 31 33 20 33S0 28 0 20Z" fill="#f5efe2"/><path d="M20 4L12 27M20 4L28 27" stroke="#d8cfba" stroke-width="2" fill="none"/>' +
+  var encaje = '<path d="M0 3H40V20C40 28 31 33 20 33S0 28 0 20Z" fill="#f5efe2"/><path d="M20 4L12 27M20 4L28 27" stroke="#d8cfba" stroke-width="2" fill="none"/>' +
     [[4, 23.5], [10.5, 28], [20, 30], [29.5, 28], [36, 23.5]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.5" fill="#07070f" opacity=".6"/>'; }).join('');
-  var tela = '<path d="M0 0H40V11C40 18 31 23 20 23S0 18 0 11Z" fill="#c4122f"/><path d="M14 3L6 17L13 21Z" fill="#000" opacity=".2"/><path d="M26 3L34 17L27 21Z" fill="#fff" opacity=".13"/>' +
-    '<path d="M0 7C0 14 9 19 20 19S40 14 40 7" fill="none" stroke="#1f8a4c" stroke-width="1.6"/><path d="M0 11C0 18 9 23 20 23S40 18 40 11" fill="none" stroke="#ffc816" stroke-width="2.6"/><rect width="40" height="4" fill="#8f0c22"/>';
+  var tela = '<path d="M0 1H40V11C40 18 31 23 20 23S0 18 0 11Z" fill="#c4122f"/><path d="M14 3L6 17L13 21Z" fill="#000" opacity=".2"/><path d="M26 3L34 17L27 21Z" fill="#fff" opacity=".13"/>' +
+    '<path d="M0 7C0 14 9 19 20 19S40 14 40 7" fill="none" stroke="#1f8a4c" stroke-width="1.6"/><path d="M0 11C0 18 9 23 20 23S40 18 40 11" fill="none" stroke="#ffc816" stroke-width="2.6"/><rect y="1" width="40" height="4" fill="#8f0c22"/>';
 
   // piso: tablado claro con confeti caído, cinta rojo-amarillo-verde y la trenza del sombrero vueltiao
   var piso = '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3a97e"/><stop offset="1" stop-color="#eee2c6"/></linearGradient></defs>' +
@@ -39,9 +39,10 @@
   var css = document.createElement('style');
   css.textContent =
     '.crn-cielo{position:relative;overflow-x:clip;height:22px;background:#07070f;z-index:42;pointer-events:none}' +
+    'html body .tb__sep{visibility:hidden}' +
     '.crn-arandela{position:absolute;left:0;right:0;top:0;transform-origin:top;background-repeat:repeat-x}' +
     '.crn-encaje{height:33px;background-image:' + svg(40, 33, encaje) + ';background-size:auto 100%;animation:crn-ondea 3.2s ease-in-out infinite alternate!important}' +
-    '.crn-tela{height:23px;background-image:' + svg(40, 23, tela) + ';background-size:auto 100%;background-position:20px 0;animation:crn-ondea2 2.7s ease-in-out infinite alternate!important}' +
+    '.crn-tela{margin-top:-1px;height:23px;background-image:' + svg(40, 23, tela) + ';background-size:auto 100%;background-position:20px 0;animation:crn-ondea2 2.7s ease-in-out infinite alternate!important}' +
     '.crn-adorno{position:absolute;top:2px;width:clamp(68px,calc((100vw - 1240px) / 2),124px);height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));transform-origin:50% 0;animation:crn-mece 2.6s ease-in-out infinite alternate!important}' +
     '.crn-adorno.i{left:4px}.crn-adorno.d{right:4px;animation-delay:-1.3s!important}' +
     '.crn-lluvia{position:absolute;top:22px;width:84px;height:190px;background:' + svg(42, 64, confeti) + ';animation:crn-cae 3.2s linear infinite!important;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
