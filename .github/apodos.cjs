@@ -227,4 +227,6 @@ if (fs.existsSync('assets/fuentes/letra.html')) h = h
     h = resto.slice(0, m) + salto + bloque + salto + resto.slice(m);
   }
 }
+// en Inicio no van filas de productos por categoría
+h = h.replace(/const DEST = \['[^\]]*\]\.filter\(c => CAT\[c\]\);/, 'const DEST = [];   // en Inicio no van filas de productos por categoría');
 fs.writeFileSync('index.html', h);

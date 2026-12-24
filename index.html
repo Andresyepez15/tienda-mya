@@ -1584,7 +1584,7 @@ const TIENDA = {
   $('#b4').innerHTML = B4.map(([n, col, lg]) => { const p = D.filter(i => i.b === n && i.f && !isRef(i)).sort((u, v) => v.p - u.p)[Math.min(3, 0)] || D.find(i => i.b === n && i.f); return `<button class="b4a" type="button" data-brand="${esc(n)}" style="--c:${col}"><span class="b4a__pic">${p ? `<img src="${picSrc(p.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}</span><span class="b4a__pan"><strong>Productos certificados</strong><i><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" height="26"></i><u>COMPRAR AHORA</u></span></button>`; }).join('');
 
   /* ---------- estantes de productos por categoría (como el inicio de una tienda) ---------- */
-  const DEST = ['Iluminación', 'Protección y tableros', 'Tomas e interruptores', 'Cables y conductores', 'Canalización', 'Control y arranque'].filter(c => CAT[c]);
+  const DEST = [];   // en Inicio no van filas de productos por categoría
   const destFor = (c) => {
     const seen = new Set(), out = [];
     const pool = D.filter(i => i.c === c && i.f).sort((a, b) => (isRef(a) - isRef(b)) || a.p - b.p);
