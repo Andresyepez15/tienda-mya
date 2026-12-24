@@ -57,6 +57,14 @@
     '@keyframes crn-ondea{from{background-position-x:-5px;transform:scaleY(.96)}to{background-position-x:5px;transform:scaleY(1.05)}}' +
     '@keyframes crn-ondea2{from{background-position-x:24px;transform:scaleY(1.05)}to{background-position-x:16px;transform:scaleY(.95)}}' +
     '@keyframes crn-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(3px)}}@keyframes crn-cae{to{background-position:0 64px}}' +
+    // la franja de arriba (arandelas, y en computador las ventajas) se queda fija, y lo que ya se fijaba baja para no quedar debajo
+    '@media (min-height:461px){html body .crn-cielo{position:sticky;top:0}html body .header{top:var(--crn-franja,22px)}}' +
+    '@media (max-width:767px) and (min-height:461px){html body .ptabs{top:calc(var(--hdr-vis,0px) + 22px)!important}html body .psec{scroll-margin-top:222px}}' +
+    '@media (min-width:768px) and (min-height:461px){html body .topbar{position:sticky;top:22px;z-index:41}' +
+    'html body .filters,html body .gal{top:calc(150px + var(--crn-franja,22px))}html body .filters{max-height:calc(100vh - 240px - var(--crn-franja,22px))}' +
+    'html body .ptabs{top:calc(136px + var(--crn-franja,22px))}html body .psec{scroll-margin-top:calc(200px + var(--crn-franja,22px))}html.hdr-off body .filters,html.hdr-off body .gal{top:calc(var(--crn-franja,22px) + 8px)}html.hdr-off body .filters{max-height:calc(100vh - 100px - var(--crn-franja,22px))}html.hdr-off body .ptabs{top:var(--crn-franja,22px)}}' +
+    // el desfile no se quita: el pie de página deja el espacio para que no lo tape
+    '@media (min-height:461px){html body .footer{padding-bottom:160px}}@media (max-width:767px) and (min-height:461px){html body .footer{padding-bottom:124px}}' +
     // en celular bailan juntos a la derecha, sobre las fotos y no sobre los textos
     '@media (max-width:767px){.crn-encaje{height:26px}.crn-tela{height:18px}.crn-adorno{width:54px}.crn-adorno.i,.crn-adorno.d{top:4px}.crn-adorno.i{left:2px}.crn-adorno.d{right:2px}.crn-lluvia{width:42px;height:120px}' +
     '.crn-piso{height:26px}.crn-baila,.crn-mari{bottom:3px}.crn-mari{left:auto;right:2px;height:106px}.crn-baila{right:66px;height:96px}' +
@@ -64,6 +72,10 @@
     '@media (max-height:460px){.crn-baila,.crn-mari,.crn-piso,.crn-lluvia{display:none}}' +
     '@media print{.crn-cielo,.crn-baila,.crn-mari,.crn-piso{display:none}}';
   document.head.appendChild(css);
+
+  // alto de la franja fija: las arandelas más la barra de ventajas
+  var medirFranja = function () { var b = document.querySelector('.topbar'); document.documentElement.style.setProperty('--crn-franja', 22 + (b ? b.offsetHeight : 0) + 'px'); };
+  addEventListener('DOMContentLoaded', medirFranja); addEventListener('load', medirFranja); addEventListener('resize', medirFranja);
 
   function pieza(clases, padre, dentro) {
     var e = document.createElement('div');
@@ -112,18 +124,8 @@
     var mari = persona('crn-mari', 'carnaval-marimonda.webp', BAILES.mari);
     var escena = [suelo, cumbia, mari];
 
-    // WhatsApp sube para dejarles el puesto. En celular todo se esconde al bajar, para no tapar los productos.
-    var enPie = false;
-    var acomodar = function () {
-      var fuera = enPie || (innerWidth < 768 && scrollY > 260);
-      escena.forEach(function (e) { e.classList.toggle('crn-fuera', fuera); });
-      document.documentElement.classList.toggle('crn-alza', !fuera);
-    };
-    acomodar();
-    addEventListener('scroll', acomodar, { passive: true });
-    addEventListener('resize', acomodar);
-    var pie = document.querySelector('footer');
-    if (pie && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { enPie = e[0].isIntersecting; acomodar(); }).observe(pie);
+    // se quedan fijos al bajar, en computador y en celular; WhatsApp sube para dejarles el puesto
+    document.documentElement.classList.add('crn-alza');
 
     var mover = function (ms) {
       var t = ms / 1000;
@@ -135,7 +137,7 @@
 
     // el desfile de mulas y carrozas, entre los que bailan
     var desfile = document.createElement('script');
-    desfile.src = 'carnaval-desfile.js?v=7';
+    desfile.src = 'carnaval-desfile.js?v=8';
     document.body.appendChild(desfile);
 
     // confeti y serpentinas de bienvenida, una sola vez por visita

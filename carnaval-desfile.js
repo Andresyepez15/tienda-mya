@@ -22,8 +22,6 @@
     '@keyframes crn-canta{from{transform:translateX(-1px)}to{transform:translateX(1px)}}' +   // los artistas se mecen, sin saltar
     '@keyframes crn-girar{to{transform:rotate(360deg)}}' +
     '@keyframes crn-vuela{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(18px,24px) rotate(320deg)}}' +
-    '.crn-recogido .crn-via{transform:translateY(130%);opacity:0;visibility:hidden;transition:transform .45s,opacity .45s,visibility 0s .45s}' +
-    '.crn-recogido .crn-via *{animation-play-state:paused!important}' +
     '@media (max-width:767px){.crn-via{bottom:9px;height:54px}}' +
     '@media (max-height:460px),print{.crn-via{display:none}}';
   document.head.appendChild(css);
@@ -69,7 +67,7 @@
   function montar() {
     if (Math.abs(innerWidth - anchoAntes) < 40) return;
     anchoAntes = innerWidth;
-    var movil = innerWidth < 768, escala = movil ? 0.62 : 1, hueco = movil ? 48 : 96;
+    var movil = innerWidth < 768, escala = movil ? 0.651 : 1, hueco = movil ? 48 : 96;
     vel = movil ? 18 : 28;
     via.innerHTML = '';
     var fila = document.createElement('div'); fila.className = 'crn-fila'; via.appendChild(fila);
@@ -153,16 +151,4 @@
   requestAnimationFrame(recortar);
   var espera; addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(montar, 200); });
 
-  // se recoge al bajar a mirar productos, en el pie de página y, en pantallas angostas, en la página de un producto
-  var enPie = false, pdp = document.getElementById('pdp');
-  function acomodar() {
-    var fuera = enPie || scrollY > 260 || (pdp && !pdp.hidden && innerWidth < 1280);
-    document.documentElement.classList.toggle('crn-recogido', !!fuera);
-  }
-  addEventListener('scroll', acomodar, { passive: true });
-  addEventListener('resize', acomodar);
-  if (pdp && window.MutationObserver) new MutationObserver(acomodar).observe(pdp, { attributes: true, attributeFilter: ['hidden'] });
-  var pie = document.querySelector('footer');
-  if (pie && window.IntersectionObserver) new IntersectionObserver(function (x) { enPie = x[0].isIntersecting; acomodar(); }).observe(pie);
-  acomodar();
 })();
