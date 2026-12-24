@@ -1,4 +1,4 @@
-/* Adornos del Carnaval de Barranquilla de M&A: arandelas de pollera y flores arriba, serpentinas,
+/* Adornos del Carnaval de Barranquilla de M&A: arandelas de pollera arriba, instrumentos, máscara y confeti en las esquinas,
    piso con la trenza del sombrero vueltiao, una cumbiambera y una Marimonda bailando, y confeti.
    Confeti: canvas-confetti 1.9.4 (licencia ISC), en assets/lib.
    Se anima aunque el sistema pida menos movimiento (pedido del cliente, igual que la barra superior). */
@@ -31,30 +31,21 @@
     '<path d="M0 36.6L8 33.2L16 36.6L24 33.2L32 36.6L40 33.2L48 36.6L56 33.2L64 36.6L72 33.2L80 36.6L88 33.2L96 36.6L104 33.2L112 36.6L120 33.2L128 36.6" fill="none" stroke="#e8dcc0" stroke-width="1.7"/>' +
     [8, 40, 72, 104].map(function (x) { return '<path d="M' + x + ' 35.6l2 2h-4Z" fill="#e8dcc0"/>'; }).join('');
 
-  // ramo de flores de papel (cayena y flores del turbante de Congo) para las esquinas
-  function petalos(cx, cy, r, n, ancho, color, giro) {
-    var s = '';
-    for (var i = 0; i < n; i++) s += '<ellipse cx="' + cx + '" cy="' + (cy - r * 0.52) + '" rx="' + (r * ancho) + '" ry="' + (r * 0.54) + '" fill="' + color + '" transform="rotate(' + (giro + 360 * i / n) + ' ' + cx + ' ' + cy + ')"/>';
-    return s;
-  }
-  function flor(dentro, i) { return '<g class="crn-flor" style="animation-delay:' + (-i * 0.7) + 's">' + dentro + '</g>'; }
-  function hoja(x, y, giro) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + giro + ')"><path d="M0 0C10-12 28-10 38 0C28 10 10 12 0 0Z" fill="#1f7a43"/><path d="M2 0H32" stroke="#8fd0a5" stroke-width="1"/></g>'; }
-  var ramo = '<svg viewBox="0 0 110 100">' + hoja(30, 34, 62) + hoja(40, 30, 8) + hoja(20, 30, 112) +
-    flor(petalos(28, 27, 27, 5, 0.54, '#d8192f', 10) + petalos(28, 27, 17, 5, 0.42, '#f0444f', 46) + '<circle cx="28" cy="27" r="5" fill="#8f0c22"/><path d="M28 27Q42 34 49 46" fill="none" stroke="#ffc816" stroke-width="2.4" stroke-linecap="round"/><circle cx="49" cy="46" r="2.6" fill="#ffc816"/><circle cx="44" cy="44" r="1.6" fill="#ffc816"/><circle cx="48" cy="39" r="1.6" fill="#ffc816"/>', 0) +
-    flor(petalos(68, 17, 16, 12, 0.22, '#f2a800', 0) + petalos(68, 17, 11, 10, 0.24, '#ffd233', 18) + '<circle cx="68" cy="17" r="3.6" fill="#c4122f"/>', 1) +
-    flor(petalos(14, 62, 13, 8, 0.32, '#f5efe2', 0) + '<circle cx="14" cy="62" r="3.6" fill="#1f8a4c"/>', 2) +
-    flor(petalos(54, 46, 10, 7, 0.36, '#f7941d', 12) + '<circle cx="54" cy="46" r="3" fill="#8f0c22"/>', 3) + '</svg>';
+  // confeti que cae junto a los adornos de las esquinas
+  var confeti = [[6, 8, '#e5322d', 25], [27, 20, '#ffc816', -40], [13, 34, '#1e7fd6', 70], [34, 46, '#1fa24a', 10], [8, 55, '#f7941d', -20]].map(function (c) {
+    return '<rect x="' + c[0] + '" y="' + c[1] + '" width="6" height="3" rx=".8" fill="' + c[2] + '" transform="rotate(' + c[3] + ' ' + c[0] + ' ' + c[1] + ')"/>';
+  }).join('');
 
   var css = document.createElement('style');
   css.textContent =
-    '.crn-cielo{position:relative;height:22px;background:#07070f;z-index:42;pointer-events:none}' +
+    '.crn-cielo{position:relative;overflow-x:clip;height:22px;background:#07070f;z-index:42;pointer-events:none}' +
     '.crn-arandela{position:absolute;left:0;right:0;top:0;transform-origin:top;background-repeat:repeat-x}' +
     '.crn-encaje{height:33px;background-image:' + svg(40, 33, encaje) + ';background-size:auto 100%;animation:crn-ondea 3.2s ease-in-out infinite alternate!important}' +
     '.crn-tela{height:23px;background-image:' + svg(40, 23, tela) + ';background-size:auto 100%;background-position:20px 0;animation:crn-ondea2 2.7s ease-in-out infinite alternate!important}' +
-    '.crn-ramo{position:absolute;top:-4px;width:122px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.crn-ramo svg{display:block;width:100%;overflow:visible}' +
-    '.crn-ramo.i{left:-8px}.crn-ramo.d{right:0;transform:scaleX(-1)}' +
-    '.crn-flor{transform-box:fill-box;transform-origin:center;animation:crn-flor 2.8s ease-in-out infinite alternate!important}' +
-    '.crn-serp{position:absolute;top:44px;z-index:41;pointer-events:none}' +
+    '.crn-adorno{position:absolute;top:2px;width:clamp(68px,calc((100vw - 1240px) / 2),124px);height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));transform-origin:50% 0;animation:crn-mece 2.6s ease-in-out infinite alternate!important}' +
+    '.crn-adorno.i{left:4px}.crn-adorno.d{right:4px;animation-delay:-1.3s!important}' +
+    '.crn-lluvia{position:absolute;top:22px;width:84px;height:190px;background:' + svg(42, 64, confeti) + ';animation:crn-cae 3.2s linear infinite!important;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
+    '.crn-lluvia.i{left:0}.crn-lluvia.d{right:0;animation-delay:-1.6s!important}' +
     '.crn-piso,.crn-baila,.crn-mari{position:fixed;pointer-events:none;transition:opacity .35s,transform .35s}' +
     '.crn-piso{left:0;right:0;bottom:0;height:40px;z-index:29;background:' + svg(128, 40, piso) + ' repeat-x left bottom/auto 100%;box-shadow:0 -3px 10px rgba(10,14,30,.14)}' +
     '.crn-baila,.crn-mari{bottom:20px;z-index:30;background-repeat:no-repeat}' +
@@ -65,13 +56,13 @@
     '.wa-float,.cart-float{transition:bottom .35s,transform .2s}' +
     '@keyframes crn-ondea{from{background-position-x:-5px;transform:scaleY(.96)}to{background-position-x:5px;transform:scaleY(1.05)}}' +
     '@keyframes crn-ondea2{from{background-position-x:24px;transform:scaleY(1.05)}to{background-position-x:16px;transform:scaleY(.95)}}' +
-    '@keyframes crn-flor{from{transform:rotate(-9deg)}to{transform:rotate(9deg) scale(1.04)}}' +
+    '@keyframes crn-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(3px)}}@keyframes crn-cae{to{background-position:0 64px}}' +
     // en celular bailan juntos a la derecha, sobre las fotos y no sobre los textos
-    '@media (max-width:767px){.crn-encaje{height:26px}.crn-tela{height:18px}.crn-ramo{width:70px}.crn-serp{top:30px}' +
+    '@media (max-width:767px){.crn-encaje{height:26px}.crn-tela{height:18px}.crn-adorno{width:54px}.crn-adorno.i,.crn-adorno.d{top:4px}.crn-adorno.i{left:2px}.crn-adorno.d{right:2px}.crn-lluvia{width:42px;height:120px}' +
     '.crn-piso{height:26px}.crn-baila,.crn-mari{bottom:12px}.crn-mari{left:auto;right:2px;height:106px}.crn-baila{right:66px;height:96px}' +
     'html.crn-alza body .wa-float{bottom:136px}html.crn-alza body .cart-float,html.crn-alza body .cart-float[hidden]{bottom:202px}}' +
-    '@media (max-height:460px){.crn-baila,.crn-mari,.crn-piso,.crn-serp{display:none}}' +
-    '@media print{.crn-cielo,.crn-serp,.crn-baila,.crn-mari,.crn-piso{display:none}}';
+    '@media (max-height:460px){.crn-baila,.crn-mari,.crn-piso,.crn-lluvia{display:none}}' +
+    '@media print{.crn-cielo,.crn-baila,.crn-mari,.crn-piso{display:none}}';
   document.head.appendChild(css);
 
   function pieza(clases, padre, dentro) {
@@ -88,53 +79,16 @@
   document.body.insertBefore(cielo, document.body.firstChild);
   pieza('crn-arandela crn-encaje', cielo);
   pieza('crn-arandela crn-tela', cielo);
-  pieza('crn-ramo i', cielo, ramo);
-  pieza('crn-ramo d', cielo, ramo);
-
-  // ---------- serpentinas que cuelgan de los ramos ----------
-  var SERP = [ [['#e5322d', '#a81d1a', 20, 0, 1], ['#ffc816', '#c29200', 46, 2.1, 0.74]],
-               [['#1e7fd6', '#11558f', 50, 1.2, 1], ['#1fa24a', '#12702f', 24, 3.6, 0.78]] ];
-  var lienzos = [0, 1].map(function (lado) {
-    var l = document.createElement('canvas');
-    l.className = 'crn-serp';
-    l.setAttribute('aria-hidden', 'true');
-    l.style[lado ? 'right' : 'left'] = '0';
-    document.body.appendChild(l);
-    return l;
+  pieza('crn-lluvia i', cielo);
+  pieza('crn-lluvia d', cielo);
+  [['i', 'instrumentos'], ['d', 'mascara']].forEach(function (a) {
+    var im = document.createElement('img');
+    im.className = 'crn-adorno ' + a[0];
+    im.src = 'assets/carnaval-' + a[1] + '.webp?v=2';
+    im.alt = '';
+    im.setAttribute('aria-hidden', 'true');
+    cielo.appendChild(im);
   });
-  var escala = 1;
-  function medirSerp() {
-    escala = innerWidth < 768 ? 0.5 : 1;
-    var dpr = Math.min(2, devicePixelRatio || 1);
-    lienzos.forEach(function (c) {
-      c.width = 76 * escala * dpr; c.height = 230 * escala * dpr;
-      c.style.width = 76 * escala + 'px'; c.style.height = 230 * escala + 'px';
-      c.getContext('2d').setTransform(escala * dpr, 0, 0, escala * dpr, 0, 0);
-    });
-  }
-  function serpentinas(t) {
-    lienzos.forEach(function (c, lado) {
-      var x = c.getContext('2d');
-      x.clearRect(0, 0, 76, 230);
-      var orilla = escala < 1 ? (lado ? 14 : -14) : 0;   // en celular van más pegadas al borde
-      SERP[lado].forEach(function (r) {
-        var largo = 200 * r[4], ant = null;
-        for (var y = 0; y <= largo; y += 4) {
-          var f = y * 0.075 - t * 2.4 + r[3], p = y / largo;
-          var cx = r[2] + orilla + Math.sin(f) * (3 + 11 * p) + Math.sin(y * 0.02 - t) * 6 * p;
-          var w = (1.2 + 5.2 * Math.abs(Math.cos(f))) * (p > 0.85 ? (1 - p) / 0.15 : 1);
-          if (ant) {
-            x.fillStyle = Math.cos(f) > 0 ? r[0] : r[1];
-            x.beginPath(); x.moveTo(ant[0] - ant[1], y - 4); x.lineTo(ant[0] + ant[1], y - 4); x.lineTo(cx + w, y + 0.6); x.lineTo(cx - w, y + 0.6); x.fill();
-          }
-          ant = [cx, w];
-        }
-      });
-    });
-  }
-  medirSerp();
-  serpentinas(0);
-  addEventListener('resize', function () { medirSerp(); serpentinas(0); });
 
   // ---------- el piso, los que bailan y el confeti: después de cargar la página, para no frenarla ----------
   addEventListener('load', function () {
@@ -175,7 +129,6 @@
       var t = ms / 1000;
       cumbia.cuadro(t);
       mari.cuadro(t);
-      if (scrollY < 320) serpentinas(t);
       requestAnimationFrame(mover);
     };
     requestAnimationFrame(mover);
