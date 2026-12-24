@@ -48,7 +48,7 @@
     '.crn-lluvia.i{left:0}.crn-lluvia.d{right:0;animation-delay:-1.6s!important}' +
     '.crn-piso,.crn-baila,.crn-mari{position:fixed;pointer-events:none;transition:opacity .35s,transform .35s}' +
     '.crn-piso{left:0;right:0;bottom:0;height:40px;z-index:29;background:' + svg(128, 40, piso) + ' repeat-x left bottom/auto 100%;box-shadow:0 -3px 10px rgba(10,14,30,.14)}' +
-    '.crn-baila,.crn-mari{bottom:20px;z-index:30;background-repeat:no-repeat}' +
+    '.crn-baila,.crn-mari{bottom:5px;z-index:30;background-repeat:no-repeat}' +
     '.crn-baila{right:88px;height:138px;aspect-ratio:' + BAILES.cumbia.w + '/330}' +
     '.crn-mari{left:-10px;height:148px;aspect-ratio:' + BAILES.mari.w + '/330}' +
     '.crn-fuera{opacity:0;transform:translateY(40%)}' +
@@ -59,7 +59,7 @@
     '@keyframes crn-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(3px)}}@keyframes crn-cae{to{background-position:0 64px}}' +
     // en celular bailan juntos a la derecha, sobre las fotos y no sobre los textos
     '@media (max-width:767px){.crn-encaje{height:26px}.crn-tela{height:18px}.crn-adorno{width:54px}.crn-adorno.i,.crn-adorno.d{top:4px}.crn-adorno.i{left:2px}.crn-adorno.d{right:2px}.crn-lluvia{width:42px;height:120px}' +
-    '.crn-piso{height:26px}.crn-baila,.crn-mari{bottom:12px}.crn-mari{left:auto;right:2px;height:106px}.crn-baila{right:66px;height:96px}' +
+    '.crn-piso{height:26px}.crn-baila,.crn-mari{bottom:3px}.crn-mari{left:auto;right:2px;height:106px}.crn-baila{right:66px;height:96px}' +
     'html.crn-alza body .wa-float{bottom:136px}html.crn-alza body .cart-float,html.crn-alza body .cart-float[hidden]{bottom:202px}}' +
     '@media (max-height:460px){.crn-baila,.crn-mari,.crn-piso,.crn-lluvia{display:none}}' +
     '@media print{.crn-cielo,.crn-baila,.crn-mari,.crn-piso{display:none}}';
@@ -132,6 +132,11 @@
       requestAnimationFrame(mover);
     };
     requestAnimationFrame(mover);
+
+    // el desfile de mulas y carrozas, entre los que bailan
+    var desfile = document.createElement('script');
+    desfile.src = 'carnaval-desfile.js?v=7';
+    document.body.appendChild(desfile);
 
     // confeti y serpentinas de bienvenida, una sola vez por visita
     var s = document.createElement('script');
