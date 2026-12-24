@@ -1117,6 +1117,12 @@ html body .perks + #shelves:empty + .sec { padding-top: 0; }
 @media (max-width: 1023px) { html body .perks__row { row-gap: 28px; } }
 @media (max-width: 767px) { html body .perks { padding: 28px 0; } }
 </style>
+<style id="titulo-marcas">
+/* «Marcas que distribuimos»: título centrado y en mayúsculas */
+html body .sec__head:has(#b4-h) { justify-content: center; text-align: center; padding-inline: 0; gap: 0; } html body .sec__head:has(#b4-h) { display: block; } html body .sec__head:has(#b4-h) > div { width: 100%; max-width: none; margin: 0; padding: 0; }
+html body h2#b4-h { text-transform: uppercase; font-weight: 400 !important; line-height: 1.15; }
+html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--orange); margin: 10px auto 0; }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2568,6 +2574,7 @@ const TIENDA = {
     addEventListener('scroll', () => {
       const y = scrollY, dy = y - last;
       const sh = document.getElementById('shelves'); let desde = sh ? sh.getBoundingClientRect().top + y - 150 : 120; if (!mq.matches) { const ref = document.getElementById('gal-main') || [...document.querySelectorAll('.card')].find((c) => c.offsetParent); if (ref) desde = ref.getBoundingClientRect().bottom + y - hd.offsetHeight; } // empieza a ocultarse al llegar a la primera sección de productos (Iluminación)
+      const carrusel = document.documentElement.classList.contains('is-tienda') && document.querySelector('.cats-first'); if (carrusel && carrusel.offsetHeight) desde = carrusel.getBoundingClientRect().bottom + y - hd.offsetHeight;
       if (y < desde || (hd.contains(document.activeElement) && document.activeElement.matches('input,select'))) { set(false); last = y; return; }
       if (dy > 6) { set(true); last = y; } else if (dy < -2) { set(false); last = y; }
     }, { passive: true });
