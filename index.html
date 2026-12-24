@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script src="cookies.js?v=6"></script>
+<script src="cookies.js?v=7"></script>
 <script>try{history.scrollRestoration='manual';if(/[?&]p=/.test(location.search)){document.documentElement.classList.add('pdp-wait');setTimeout(function(){document.documentElement.classList.remove('pdp-wait')},12000)}}catch(e){}</script>
 <style>html.pdp-wait #main,html.pdp-wait footer{display:none}</style>
 <script>if(/[?&]tienda(=|&|$)/.test(location.search)&&!/[?&]p=/.test(location.search))document.documentElement.classList.add('is-tienda')</script>
@@ -2569,5 +2569,6 @@ const TIENDA = {
   addEventListener('storage', (e) => { if (e.key === KEY) { try { cart = JSON.parse(e.newValue || '{}') || {}; } catch (x) { cart = {}; } renderCart(); } });
 })();
 </script>
+<script src="volver.js?v=1"></script>
 </body>
 </html>

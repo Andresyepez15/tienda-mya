@@ -125,9 +125,9 @@ if (fs.existsSync('idiomas.js') && !h.includes('const T = (s) => window.tx')) {
 h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "const PER = () => (document.documentElement.classList.contains('is-tienda') ? (mobile() ? 30 : 60) : mobile() ? 12 : 24);");
 // aviso de cookies (cookies.js y cookies/): va en la cabecera, antes de que algo guarde datos
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
-  (m) => m + nl + '<script src="cookies.js?v=6"></script>', 'la cabecera');
+  (m) => m + nl + '<script src="cookies.js?v=7"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[123456]"/, 'src="idiomas.js?v=7"').replace(/src="cookies\.js\?v=[12345]"/, 'src="cookies.js?v=6"');
+h = h.replace(/src="idiomas\.js\?v=[123456]"/, 'src="idiomas.js?v=7"').replace(/src="cookies\.js\?v=[123456]"/, 'src="cookies.js?v=7"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
 h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
   .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
@@ -200,6 +200,14 @@ if (fs.existsSync('legal.html')) {
   l = l.replace('adjuntos.js?v=1"', 'adjuntos.js?v=2"');
   if (fs.existsSync('adjuntos.js') && !l.includes('adjuntos.js')) l = l.replace('</body>', () => '<script src="adjuntos.js?v=2"></script>\n</body>');
   if (l !== antes) fs.writeFileSync('legal.html', l);
+}
+
+// al salir del Centro legal la tienda abre arriba, en Inicio
+if (fs.existsSync('volver.js')) {
+  const enlace = '<script src="volver.js?v=1"></script>';
+  const poner = (t) => { if (t.includes('volver.js')) return t; const k = t.lastIndexOf('</body>'); return k < 0 ? t : t.slice(0, k) + enlace + '\n' + t.slice(k); };
+  h = poner(h);
+  if (fs.existsSync('legal.html')) { const l = fs.readFileSync('legal.html', 'utf8'), n = poner(l); if (n !== l) fs.writeFileSync('legal.html', n); }
 }
 
 // la letra va guardada en la tienda: si una subida vuelve a pedirla a Google, la página se frena

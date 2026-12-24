@@ -336,11 +336,52 @@ html.show--preferences #cc-main{--cc-z-index:2147483000}
     document.head.append(base, propio);
   };
 
+  // si la ventana no alcanza a verse (un bloqueador la oculta o no cargó), el botón igual responde
+  const RESPALDO = {
+    es: ['La ventana de preferencias no se pudo mostrar; puede que su navegador o un bloqueador de anuncios la esté ocultando. Aquí puede retirar su permiso.', 'Listo: solo se guardan los datos necesarios.'],
+    en: ['The preferences window could not be shown; your browser or an ad blocker may be hiding it. You can withdraw your permission here.', 'Done: only the necessary data is stored.'],
+    pt: ['Não foi possível mostrar a janela de preferências; o navegador ou um bloqueador de anúncios pode estar a ocultá-la. Aqui pode retirar a sua autorização.', 'Pronto: só se guardam os dados necessários.'],
+    fr: ['La fenêtre des préférences n’a pas pu s’afficher ; votre navigateur ou un bloqueur de publicités la masque peut-être. Vous pouvez retirer votre accord ici.', 'C’est fait : seules les données nécessaires sont conservées.'],
+    it: ['Impossibile mostrare la finestra delle preferenze; il browser o un blocco annunci potrebbe nasconderla. Qui può revocare il consenso.', 'Fatto: si conservano solo i dati necessari.'],
+    de: ['Das Einstellungsfenster konnte nicht angezeigt werden; vielleicht blendet Ihr Browser oder ein Werbeblocker es aus. Hier können Sie Ihre Einwilligung widerrufen.', 'Erledigt: Es werden nur die notwendigen Daten gespeichert.'],
+    zh: ['无法显示偏好设置窗口，可能被您的浏览器或广告拦截器隐藏。您可以在此撤回授权。', '已完成：仅保存必要数据。'],
+  };
+  const respaldo = () => {
+    if (document.getElementById('ma-resp')) return;
+    const L = idiomaActual(), t = T[L], d = document.createElement('div');
+    d.id = 'ma-resp';
+    d.setAttribute('role', 'alertdialog');
+    d.setAttribute('data-no-i18n', '');
+    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:460px;margin:0 auto;padding:18px;background:#fff;color:#14181f;border:1px solid #c9cfdc;border-radius:6px;box-shadow:0 10px 34px rgba(11,18,32,.28);font:400 14px/1.5 system-ui,sans-serif';
+    const p = document.createElement('p'), no = document.createElement('button'), cerrar = document.createElement('button');
+    p.textContent = RESPALDO[L][0];
+    p.style.margin = '0 0 12px';
+    no.type = cerrar.type = 'button';
+    no.textContent = t.opcionales;
+    cerrar.textContent = t.cerrar;
+    no.style.cssText = 'min-height:42px;padding:0 14px;margin-right:8px;border:1px solid #1f2b4d;border-radius:2px;background:#1f2b4d;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer';
+    cerrar.style.cssText = no.style.cssText + ';background:#fff;color:#1f2b4d';
+    no.addEventListener('click', () => {
+      if (window.CookieConsent) window.CookieConsent.acceptCategory([]);
+      ['M&A-sin-filtros', 'M&A-banner', 'M&A-escaner-auto'].forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
+      p.textContent = RESPALDO[L][1];
+      no.remove();
+    });
+    cerrar.addEventListener('click', () => d.remove());
+    d.append(p, no, cerrar);
+    document.body.appendChild(d);
+    cerrar.focus();
+  };
+  const seVe = () => {
+    const m = document.querySelector('#cc-main .pm');
+    return !!m && m.getClientRects().length > 0 && getComputedStyle(m).visibility !== 'hidden' && getComputedStyle(m).display !== 'none';
+  };
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest || !e.target.closest('[data-cookies]')) return;
     e.preventDefault();
     if (window.CookieConsent) window.CookieConsent.showPreferences();
-    else if (!/legal\.html/.test(location.pathname)) location.href = 'legal.html#cookies';
+    setTimeout(() => { if (!seVe()) respaldo(); }, window.CookieConsent ? 900 : 2500);
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
