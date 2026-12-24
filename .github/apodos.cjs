@@ -185,7 +185,7 @@ if (!h.includes("@media (max-width: 767px) { .header .logo { justify-self: cente
 
 // ajustes para celular (movil.css): si una subida quita el enlace, vuelve
 if (fs.existsSync('movil.css')) {
-  const enlace = '<link rel="stylesheet" href="movil.css?v=2">';
+  const enlace = '<link rel="stylesheet" href="movil.css?v=3">';
   if (!h.includes('movil.css')) h = h.replace('</head>', () => enlace + '\n</head>');
   if (fs.existsSync('legal.html')) { const l = fs.readFileSync('legal.html', 'utf8'); if (!l.includes('movil.css')) fs.writeFileSync('legal.html', l.replace('</head>', () => enlace + '\n</head>')); }
 }
@@ -193,7 +193,9 @@ if (fs.existsSync('movil.css')) {
 // Centro legal: sin botón de imprimir y sin la línea naranja sobre los cuadros
 if (fs.existsSync('legal.html')) {
   const antes = fs.readFileSync('legal.html', 'utf8');
-  const l = antes.replace(/[ \t]*<button[^>]*onclick="print\(\)"[^>]*>[^<]*<\/button>\r?\n?/g, '').replace('border-top:3px solid var(--orange);padding:14px', 'padding:14px');
+  let l = antes.replace(/[ \t]*<button[^>]*onclick="print\(\)"[^>]*>[^<]*<\/button>\r?\n?/g, '').replace('border-top:3px solid var(--orange);padding:14px', 'padding:14px');
+  // «Volver al índice» tiene que subir también en computador
+  l = l.replace("document.addEventListener('click', function (e) { var a = e.target.closest('a[href=\"#indice\"]'); if (a) idx.open = true; });", () => "// en computador el índice va fijo al lado y el enlace solo no movía la página: se sube hasta donde empieza\n  document.addEventListener('click', function (e) { if (!e.target.closest('a[href=\"#indice\"]')) return; e.preventDefault(); idx.open = true; idx.scrollTop = 0; idx.parentElement.scrollIntoView(); });");
   if (l !== antes) fs.writeFileSync('legal.html', l);
 }
 

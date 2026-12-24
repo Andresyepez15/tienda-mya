@@ -153,6 +153,8 @@ const GRAVES = ['falta', 'se-sale', 'texto-se-sale-del-boton', 'botones-montados
         await p.waitForTimeout(pantalla.includes('cookies') ? 2000 : 900);
         // esperar las fotos que se ven al abrir
         await p.waitForFunction(() => [...document.images].filter((i) => i.getBoundingClientRect().top < innerHeight).every((i) => i.complete), null, { timeout: 8000 }).catch(() => {});
+        // sin deslizamientos: en equipos lentos se medía el panel a medio abrir
+        await p.addStyleTag({ content: '*,*::before,*::after{transition:none!important}' });
         if (!pantalla.includes('cookies')) await p.addStyleTag({ content: '#cc-main{display:none!important}' });
         if (accion) await accion(p);
         (await p.evaluate(medir, { W: w, H: h, zona: zona || '' })).forEach(([t, d, x]) => anotar(t, d, x, pantalla, cel));

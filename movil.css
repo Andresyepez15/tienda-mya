@@ -80,7 +80,6 @@
   html.hdr-off .header { transform: none; }
   html .ptabs { top: 0 !important; }
   html .gal { position: static; }
-  html .filters { top: 8px; max-height: calc(100vh - 16px); }
   html body #cc-main .cm { max-width: min(42rem, calc(100% - 24px)) !important; width: 42rem !important; padding: 12px 16px !important; }
   html body #cc-main .cm__title { margin-bottom: 4px !important; }
   html body #cc-main .cm__title + .cm__desc { max-height: 18vh !important; overflow-y: auto !important; margin-bottom: 8px !important; }
