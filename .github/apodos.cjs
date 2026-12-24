@@ -238,4 +238,20 @@ h = h.replace(/const DEST = \['[^\]]*\]\.filter\(c => CAT\[c\]\);/, 'const DEST 
     if (!h.includes('promo.promo--a img')) poner('promo.promo--a img', /\.promo--a img \{ width: 58%; \}\r?\n/, (m) => m + estilos.split('\n').join(nl), 'los estilos de las tarjetas');
   }
 }
+// las tres tarjetas con foto van debajo del carrusel de categorías, donde estaban las cuatro de «Compre por línea»
+{
+  const cuatro = /[ \t]*<section class="icards"[\s\S]*?<\/section>/;
+  const tres = /[ \t]*<section class="sec[^"]*" aria-label="Líneas de producto">[\s\S]*?<\/section>(\r?\n){0,2}/;
+  const t = h.match(tres);
+  if (t && cuatro.test(h)) {
+    h = h.replace(tres, '');
+    h = h.replace(cuatro, () => t[0].trimEnd().replace('<section class="sec"', '<section class="sec sec--promos"'));
+  }
+  h = h.replace(/([ \t]*\/\* -+ tarjetas de imagen del inicio -+ \*\/\r?\n)?[ \t]*const ICARDS = \[[\s\S]*?\$\('#icards'\)\.innerHTML = [^\n]*\n/, '');
+  if (!h.includes('.sec.sec--promos {')) h = h.replace('.promos { display: grid;', (m) => '.sec.sec--promos { padding: 18px 0 0; }' + (h.includes('\r\n') ? '\r\n' : '\n') + m);
+}
+// las tres tarjetas con foto abren la Tienda en su categoría (no el catálogo del Inicio)
+for (const [c, cat] of [['a', 'Protección y tableros'], ['b', 'Iluminación'], ['c', 'Canalización']]) {
+  h = h.replace('<a class="promo promo--' + c + '" href="#catalogo" data-cat="' + cat + '">', () => '<a class="promo promo--' + c + '" href="?tienda&amp;cat=' + encodeURIComponent(cat) + '">');
+}
 fs.writeFileSync('index.html', h);

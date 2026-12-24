@@ -358,6 +358,7 @@ section.sec.cats-first { padding: 18px 0 0; }
 .results:not(.list) .card .add .add__g, #shelves .card .add .add__g { width: clamp(19px, 8.7cqw, 30px); height: clamp(16.4px, 7.5cqw, 26px); }
 
 /* promociones */
+.sec.sec--promos { padding: 18px 0 0; }
 .promos { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
 .promo { position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: 280px; padding: 30px; display: flex; flex-direction: column; text-decoration: none; isolation: isolate; transition: transform .25s var(--ease), box-shadow .25s; }
 .promo:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
@@ -1248,7 +1249,31 @@ html.is-tienda #catalogo .sec__head { display: none; }
   </section>
   
   
-  <section class="icards" aria-label="Compre por línea"><div class="wrap"><div class="icards__row" id="icards"></div></div></section>
+  <section class="sec sec--promos" aria-label="Líneas de producto">
+    <div class="wrap promos">
+      <a class="promo promo--a" href="?tienda&amp;cat=Protecci%C3%B3n%20y%20tableros">
+        <span class="luz__k">Tableros y protección</span>
+        <h2><span class="luz__a">Su energía,</span> <span class="luz__b">bajo control</span></h2>
+        <p>Tableros, breakers y protección contra sobretensiones.</p>
+        <span class="go">Ver protección <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <img src="assets/promo-tablero-640.webp" srcset="assets/promo-tablero-640.webp 640w, assets/promo-tablero-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
+      </a>
+      <a class="promo promo--b" href="?tienda&amp;cat=Iluminaci%C3%B3n">
+        <span class="luz__k">Iluminación LED</span>
+        <h2><span class="luz__a">¡Que brille</span> <span class="luz__b">todo!</span></h2>
+        <p>Luz para su casa y su negocio.</p>
+        <span class="go">Ver iluminación <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <img src="assets/promo-iluminacion-640.webp" srcset="assets/promo-iluminacion-640.webp 640w, assets/promo-iluminacion-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
+      </a>
+      <a class="promo promo--c" href="?tienda&amp;cat=Canalizaci%C3%B3n">
+        <span class="luz__k">Canalización</span>
+        <h2><span class="luz__a">Cada cable,</span> <span class="luz__b">bien guiado</span></h2>
+        <p>Tubería, cajas, curvas, conectores y canaleta.</p>
+        <span class="go">Ver canalización <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <img src="assets/promo-canalizacion-640.webp" srcset="assets/promo-canalizacion-640.webp 640w, assets/promo-canalizacion-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
+      </a>
+    </div>
+  </section>
 
   <section class="perks" aria-label="Por qué comprar aquí">
     <div class="wrap">
@@ -1264,32 +1289,6 @@ html.is-tienda #catalogo .sec__head { display: none; }
   
 
   <div id="shelves"></div>
-
-  <section class="sec" aria-label="Líneas de producto">
-    <div class="wrap promos">
-      <a class="promo promo--a" href="#catalogo" data-cat="Protección y tableros">
-        <span class="luz__k">Tableros y protección</span>
-        <h2><span class="luz__a">Su energía,</span> <span class="luz__b">bajo control</span></h2>
-        <p>Tableros, breakers y protección contra sobretensiones.</p>
-        <span class="go">Ver protección <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        <img src="assets/promo-tablero-640.webp" srcset="assets/promo-tablero-640.webp 640w, assets/promo-tablero-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
-      </a>
-      <a class="promo promo--b" href="#catalogo" data-cat="Iluminación">
-        <span class="luz__k">Iluminación LED</span>
-        <h2><span class="luz__a">¡Que brille</span> <span class="luz__b">todo!</span></h2>
-        <p>Luz para su casa y su negocio.</p>
-        <span class="go">Ver iluminación <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        <img src="assets/promo-iluminacion-640.webp" srcset="assets/promo-iluminacion-640.webp 640w, assets/promo-iluminacion-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
-      </a>
-      <a class="promo promo--c" href="#catalogo" data-cat="Canalización">
-        <span class="luz__k">Canalización</span>
-        <h2><span class="luz__a">Cada cable,</span> <span class="luz__b">bien guiado</span></h2>
-        <p>Tubería, cajas, curvas, conectores y canaleta.</p>
-        <span class="go">Ver canalización <svg class="ic ic--s" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        <img src="assets/promo-canalizacion-640.webp" srcset="assets/promo-canalizacion-640.webp 640w, assets/promo-canalizacion-1200.webp 1200w" sizes="(max-width: 767px) 260px, 320px" alt="" width="640" height="640" loading="lazy">
-      </a>
-    </div>
-  </section>
 
   <section class="sec" aria-labelledby="b4-h"><div class="wrap"><div class="sec__head"><div><h2 id="b4-h">Marcas que distribuimos</h2></div></div><div class="b4" id="b4"></div></div></section>
 
@@ -1605,14 +1604,6 @@ const TIENDA = {
   $('#foot-cats').innerHTML = CATS.map(x => `<li><a href="#catalogo" data-cat="${esc(x.c)}">${esc(x.c)}</a></li>`).join('');
   $('#search-cat').insertAdjacentHTML('beforeend', CATS.map(x => `<option value="${esc(x.c)}">${esc(x.c)}</option>`).join(''));
 
-  /* ---------- tarjetas de imagen del inicio ---------- */
-  const ICARDS = [
-    { t: 'Cables', c: 'Cables y conductores', s: 'Variedad de referencias', x: 'Alambre y cable THHN, encauchetado y más.' },
-    { t: 'Iluminación', c: 'Iluminación', s: 'Variedad de referencias', x: 'Paneles, reflectores y bombillos LED.' },
-    { t: 'Breakers', c: 'Protección y tableros', s: 'Variedad de referencias', x: 'Breakers y tableros para cada circuito.' },
-    { t: 'Tomas y acabados', c: 'Tomas e interruptores', s: 'Variedad de referencias', x: 'Tomas e interruptores de calidad.' }
-  ];
-  $('#icards').innerHTML = ICARDS.map(k => { const x = CATS.find(y => y.c === k.c) || {}; return `<a class="icard" href="#catalogo" data-cat="${esc(k.c)}"><div class="icard__pic">${x.f ? `<img src="${picSrc(x.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}<span class="icard__t">${esc(k.t)}</span><span class="icard__s">${esc(k.s)}</span></div><div class="icard__f"><b>Comprar<br>ahora</b><span>${esc(k.x)}</span></div></a>`; }).join('');
   const B4 = [['Lumek', '#157f33', 'lumek'], ['Centelsa', '#b24c07', 'centelsa'], ['Tercol', '#c4191f', 'tercol'], ['Vatio', '#1d5fb8', 'vatio']];
   $('#b4').innerHTML = B4.map(([n, col, lg]) => { const p = D.filter(i => i.b === n && i.f && !isRef(i)).sort((u, v) => v.p - u.p)[Math.min(3, 0)] || D.find(i => i.b === n && i.f); return `<button class="b4a" type="button" data-brand="${esc(n)}" style="--c:${col}"><span class="b4a__pic">${p ? `<img src="${picSrc(p.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}</span><span class="b4a__pan"><strong>Productos certificados</strong><i><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" height="26"></i><u>COMPRAR AHORA</u></span></button>`; }).join('');
 
