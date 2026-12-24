@@ -34,6 +34,7 @@ const PANTALLAS = [
   ['preferencias-cookies', '/', (p) => clic(p, '#cc-main [data-role="show"]'), '#cc-main'],
   ['legal', '/legal.html'],
   ['legal-aleman', '/legal.html', '', '', 'de'],
+  ['legal-producto', '/legal.html', async (p) => { await p.fill('#f-pqr [name=producto]', 'breaker'); await p.waitForSelector('.prod__o', { timeout: 15000 }); }, '.prod__l'],
   ['inicio-aleman', '/', null, '', 'de'],
   ['tienda-aleman', '/?tienda', null, '', 'de'],
   ['producto-aleman', '/?p={largo}', null, '', 'de'],

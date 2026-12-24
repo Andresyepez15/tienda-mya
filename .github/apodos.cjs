@@ -197,7 +197,8 @@ if (fs.existsSync('legal.html')) {
   // «Volver al índice» tiene que subir también en computador
   l = l.replace("document.addEventListener('click', function (e) { var a = e.target.closest('a[href=\"#indice\"]'); if (a) idx.open = true; });", () => "// en computador el índice va fijo al lado y el enlace solo no movía la página: se sube hasta donde empieza\n  document.addEventListener('click', function (e) { if (!e.target.closest('a[href=\"#indice\"]')) return; e.preventDefault(); idx.open = true; idx.scrollTop = 0; idx.parentElement.scrollIntoView(); });");
   // adjuntar fotos, videos y documentos en la PQR
-  if (fs.existsSync('adjuntos.js') && !l.includes('adjuntos.js')) l = l.replace('</body>', () => '<script src="adjuntos.js?v=1"></script>\n</body>');
+  l = l.replace('adjuntos.js?v=1"', 'adjuntos.js?v=2"');
+  if (fs.existsSync('adjuntos.js') && !l.includes('adjuntos.js')) l = l.replace('</body>', () => '<script src="adjuntos.js?v=2"></script>\n</body>');
   if (l !== antes) fs.writeFileSync('legal.html', l);
 }
 

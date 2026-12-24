@@ -97,3 +97,152 @@
     siguientePaso(!!e.submitter && e.submitter.value === 'correo');
   });
 })();
+
+// Casilla «Producto» de la PQR: al escribir salen los productos de la tienda con su foto, como en la barra de búsqueda.
+(function () {
+  var f = document.getElementById('f-pqr');
+  if (!f || !f.producto) return;
+  var entrada = f.producto, etiqueta = entrada.closest('label');
+  if (!etiqueta) return;
+
+  var css = document.createElement('style');
+  css.textContent = [
+    '.prod{position:relative;min-width:0}',
+    '.prod__l{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(16,24,48,.18);padding:8px;max-height:min(360px,46vh);overflow-y:auto;overscroll-behavior:contain;font-size:14px}',
+    '.prod__o{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;cursor:pointer}',
+    '.prod__o:hover,.prod__o[aria-selected="true"]{background:var(--bg)}',
+    '.prod__o img,.prod__o svg{width:48px;height:48px;border-radius:8px;border:1px solid var(--line);background:#fff;object-fit:contain;color:var(--muted)}',
+    '.prod__o svg{padding:11px}',
+    '.prod__n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.3}',
+    '.prod__m{display:block;font-size:12px;color:var(--muted)}',
+    '.prod__p{font-weight:600;white-space:nowrap}',
+    '.prod__v{padding:10px;text-align:center;color:var(--muted)}'
+  ].join('');
+  document.head.appendChild(css);
+
+  // la lista va por fuera de la etiqueta y flota: la casilla queda igual de grande y en su sitio
+  var caja = document.createElement('div');
+  caja.className = 'prod';
+  etiqueta.before(caja);
+  caja.appendChild(etiqueta);
+  var lista = document.createElement('div');
+  lista.className = 'prod__l';
+  lista.id = 'prod-lista';
+  lista.setAttribute('role', 'listbox');
+  lista.setAttribute('aria-label', 'Productos');
+  lista.hidden = true;
+  caja.appendChild(lista);
+  entrada.setAttribute('autocomplete', 'off');
+  entrada.setAttribute('role', 'combobox');
+  entrada.setAttribute('aria-autocomplete', 'list');
+  entrada.setAttribute('aria-controls', lista.id);
+  entrada.setAttribute('aria-expanded', 'false');
+
+  var productos = null, cargando = null, marcado = -1, espera;
+  var sinTildes = function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  function guion(src) {
+    return new Promise(function (bien, mal) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = bien; s.onerror = function () { s.remove(); mal(); };
+      document.head.appendChild(s);
+    });
+  }
+  // el catálogo solo se descarga cuando alguien va a escribir un producto
+  function cargar() {
+    if (!cargando) {
+      cargando = fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return { v: 1 }; })
+        .then(function (j) { return Promise.all([guion('data.js?v=' + j.v), guion('sinonimos.js?v=5').catch(function () {})]); })
+        .then(function () {
+          productos = (window.CATALOGO || []).filter(function (i) { return i && i.p > 0; });
+          productos.forEach(function (i) { i._s = sinTildes([i.n, i.b, i.id, i.sc, i.c].join(' ')); i._n = sinTildes(i.n); });
+        }).catch(function () { cargando = null; });
+    }
+    return cargando;
+  }
+
+  // mismas reglas de la barra de búsqueda (nombres populares y errores de escritura, de sinonimos.js)
+  function buscar(q) {
+    var palabras = sinTildes(q).split(/\s+/).filter(Boolean);
+    if (!palabras.length) return [];
+    var apodos = window.apodos ? window.apodos.plan(q) : null, hallados = [];
+    productos.forEach(function (i) {
+      var s = 0;
+      for (var k = 0; k < palabras.length; k++) {
+        var t = palabras[k];
+        if (i._s.indexOf(t) < 0) { s = -1; break; }
+        s += i._n.indexOf(t) === 0 ? 3 : i._n.indexOf(' ' + t) >= 0 ? 2 : 1;
+      }
+      if (apodos && apodos.va(i) && apodos.resto.every(function (t) { return i._s.indexOf(t) >= 0; })) s = Math.max(s, 2 * apodos.frases + apodos.resto.length);
+      if (s >= 0) hallados.push([i, s + (i.f && !/^(ref|generico)-/.test(i.f) ? 0.5 : 0)]);
+    });
+    return hallados.sort(function (a, b) { return b[1] - a[1] || a[0].p - b[0].p; }).slice(0, 8).map(function (x) { return x[0]; });
+  }
+
+  function cerrar() {
+    lista.hidden = true; marcado = -1;
+    entrada.setAttribute('aria-expanded', 'false');
+    entrada.removeAttribute('aria-activedescendant');
+  }
+  function abrir() { lista.hidden = false; entrada.setAttribute('aria-expanded', 'true'); }
+  function aviso(texto) {
+    lista.textContent = '';
+    var p = document.createElement('div');
+    p.className = 'prod__v'; p.textContent = texto;
+    lista.appendChild(p); abrir();
+  }
+  function elegir(i) {
+    entrada.value = i.n + ' (Ref. ' + i.id + ')';
+    cerrar();
+  }
+  var actuales = [];
+  function pintar() {
+    var q = entrada.value.trim();
+    if (q.length < 2) return cerrar();
+    if (!productos) { aviso('Cargando productos…'); cargar().then(function () { if (productos && document.activeElement === entrada) pintar(); else cerrar(); }); return; }
+    actuales = buscar(q); marcado = -1;
+    entrada.removeAttribute('aria-activedescendant');
+    if (!actuales.length) return aviso('Sin coincidencias; puede escribir el nombre del producto tal como lo conoce.');
+    lista.textContent = '';
+    actuales.forEach(function (i, n) {
+      var o = document.createElement('div');
+      o.className = 'prod__o'; o.id = 'prod-' + n; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', 'false');
+      var foto;
+      if (i.f) { foto = document.createElement('img'); foto.src = 'assets/p/' + i.f + '-600.webp'; foto.alt = ''; foto.loading = 'lazy'; foto.decoding = 'async'; }
+      else { o.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>'; }
+      if (foto) o.appendChild(foto);
+      var medio = document.createElement('span'), nombre = document.createElement('span'), marca = document.createElement('span'), precio = document.createElement('span');
+      medio.style.minWidth = '0';
+      nombre.className = 'prod__n'; nombre.textContent = i.n;
+      marca.className = 'prod__m'; marca.textContent = i.b || i.sc || '';
+      precio.className = 'prod__p'; precio.textContent = '$ ' + Math.round(i.p).toLocaleString('es-CO');
+      medio.append(nombre, marca);
+      o.append(medio, precio);
+      o.addEventListener('click', function () { elegir(i); });
+      lista.appendChild(o);
+    });
+    lista.scrollTop = 0;
+    abrir();
+  }
+
+  entrada.addEventListener('focus', function () {
+    cargar();
+    // en celular la casilla sube para que la lista no quede detrás del teclado
+    if (matchMedia('(pointer: coarse)').matches) setTimeout(function () { caja.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 250);
+  });
+  entrada.addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(pintar, 120); });
+  entrada.addEventListener('keydown', function (e) {
+    if (lista.hidden) return;
+    var opciones = lista.querySelectorAll('.prod__o');
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && opciones.length) {
+      e.preventDefault();
+      marcado = (marcado + (e.key === 'ArrowDown' ? 1 : marcado < 0 ? 0 : -1) + opciones.length) % opciones.length;
+      opciones.forEach(function (o, n) { o.setAttribute('aria-selected', String(n === marcado)); });
+      entrada.setAttribute('aria-activedescendant', opciones[marcado].id);
+      opciones[marcado].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter' && marcado >= 0) { e.preventDefault(); elegir(actuales[marcado]); }
+    else if (e.key === 'Escape') { e.preventDefault(); cerrar(); }
+  });
+  // tocar la lista no debe quitarle el cursor a la casilla
+  lista.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  entrada.addEventListener('blur', function () { clearTimeout(espera); cerrar(); });
+})();
