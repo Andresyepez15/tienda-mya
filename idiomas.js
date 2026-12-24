@@ -317,7 +317,7 @@
 .i18n-sug [data-si]{background:#f7941d;border-color:#f7941d;color:#141c33}
 .i18n-oficial{grid-column:1/-1;margin:0;font-size:12px;color:#4a5266}
 .i18n-fab{margin:0 0 10px;font-size:12.5px;color:#4a5266}
-.i18n-legal{max-width:860px;margin:20px auto 0;padding:16px 20px;border:1px solid #e2e6ee;border-left:4px solid #f7941d;background:#fff;font-size:14.5px;line-height:1.55}
+.i18n-legal{width:min(860px,calc(100% - 32px));box-sizing:border-box;margin:20px auto 0;padding:16px 20px;border:1px solid #e2e6ee;border-left:4px solid #f7941d;background:#fff;font-size:14.5px;line-height:1.55}
 .top .i18n{margin-left:auto;margin-right:12px}
 @media(max-width:767px){.i18n__btn{height:48px}}`;
     document.head.appendChild(css);
@@ -331,7 +331,8 @@
       'Garantía legal: un año si el producto no anuncia un plazo distinto.', 'Retracto: 5 días hábiles desde la entrega, en compras a distancia.',
       'Entrega: máximo 30 días si no se acuerda otro plazo.', 'Reclamaciones: respondemos en máximo 15 días hábiles.', 'Sus datos: puede conocerlos, corregirlos y pedir que se borren, sin costo.',
       'Para leer el texto completo puede usar el traductor de su navegador. Si hay alguna diferencia, vale la versión en español.'];
-    main.insertAdjacentHTML('beforebegin', '<aside class="i18n-legal" lang="' + IDIOMAS[L][2] + '"><p>' + resumen[0] + '</p><ul>' +
+    // va por fuera de la rejilla índice + texto: dentro sería una tercera columna y aplastaría el texto
+    (main.closest('.grid') || main).insertAdjacentHTML('beforebegin', '<aside class="i18n-legal" lang="' + IDIOMAS[L][2] + '"><p>' + resumen[0] + '</p><ul>' +
       resumen.slice(1, 6).map((r) => '<li>' + r + '</li>').join('') + '</ul><p>' + resumen[6] + '</p></aside>');
   };
 

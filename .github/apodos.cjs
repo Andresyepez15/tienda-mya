@@ -26,7 +26,7 @@ h = h.replace(/src="estilo\.js\?v=[123]"/, 'src="estilo.js?v=4"');
 
 // cambio de idioma (idiomas.js e idiomas/xx.js): justo después del buscador, para que amplíe también las búsquedas
 if (fs.existsSync('idiomas.js')) poner('src="idiomas.js', /<script src="sinonimos\.js[^"]*"><\/script>/,
-  (m) => m + nl + '<script src="idiomas.js?v=6"></script>', 'la carga de scripts');
+  (m) => m + nl + '<script src="idiomas.js?v=7"></script>', 'la carga de scripts');
 
 // datos de la empresa, IVA y textos legales (legal.js, legal.html)
 h = h.replace("whatsapp: '',", "whatsapp: '573018704924',")
@@ -127,7 +127,7 @@ h = h.replace(/const PER = \(\) => \(mobile\(\) \? 12 : [^\n]*?\);(?=\r?\n)/, "c
 if (fs.existsSync('cookies.js')) poner('src="cookies.js', /<meta charset="utf-8">/,
   (m) => m + nl + '<script src="cookies.js?v=6"></script>', 'la cabecera');
 
-h = h.replace(/src="idiomas\.js\?v=[12345]"/, 'src="idiomas.js?v=6"').replace(/src="cookies\.js\?v=[12345]"/, 'src="cookies.js?v=6"');
+h = h.replace(/src="idiomas\.js\?v=[123456]"/, 'src="idiomas.js?v=7"').replace(/src="cookies\.js\?v=[12345]"/, 'src="cookies.js?v=6"');
 // la tienda es «M&A»: si una subida trae los nombres anteriores de lo que se guarda en el navegador, se corrigen
 h = h.replace(/'(?:mya|ma)-(carrito|idioma|opiniones|azar|sin-filtros|banner|from-product|pestanas)'/g, "'M&A-$1'")
   .replace(/(const KEY = )'[^']*-cotizacion'/, "$1'M&A-carrito'")
@@ -185,7 +185,7 @@ if (!h.includes("@media (max-width: 767px) { .header .logo { justify-self: cente
 
 // ajustes para celular (movil.css): si una subida quita el enlace, vuelve
 if (fs.existsSync('movil.css')) {
-  const enlace = '<link rel="stylesheet" href="movil.css?v=3">';
+  const enlace = '<link rel="stylesheet" href="movil.css?v=4">';
   if (!h.includes('movil.css')) h = h.replace('</head>', () => enlace + '\n</head>');
   if (fs.existsSync('legal.html')) { const l = fs.readFileSync('legal.html', 'utf8'); if (!l.includes('movil.css')) fs.writeFileSync('legal.html', l.replace('</head>', () => enlace + '\n</head>')); }
 }
@@ -196,6 +196,8 @@ if (fs.existsSync('legal.html')) {
   let l = antes.replace(/[ \t]*<button[^>]*onclick="print\(\)"[^>]*>[^<]*<\/button>\r?\n?/g, '').replace('border-top:3px solid var(--orange);padding:14px', 'padding:14px');
   // «Volver al índice» tiene que subir también en computador
   l = l.replace("document.addEventListener('click', function (e) { var a = e.target.closest('a[href=\"#indice\"]'); if (a) idx.open = true; });", () => "// en computador el índice va fijo al lado y el enlace solo no movía la página: se sube hasta donde empieza\n  document.addEventListener('click', function (e) { if (!e.target.closest('a[href=\"#indice\"]')) return; e.preventDefault(); idx.open = true; idx.scrollTop = 0; idx.parentElement.scrollIntoView(); });");
+  // adjuntar fotos, videos y documentos en la PQR
+  if (fs.existsSync('adjuntos.js') && !l.includes('adjuntos.js')) l = l.replace('</body>', () => '<script src="adjuntos.js?v=1"></script>\n</body>');
   if (l !== antes) fs.writeFileSync('legal.html', l);
 }
 

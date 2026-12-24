@@ -15,7 +15,12 @@ concurrency:
 jobs:
   revisar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
+    # seis equipos a la vez, cada uno con tres celulares
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,12 +30,12 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.66.1
           npx playwright install --with-deps chromium webkit
-      - name: Revisar la tienda en 18 celulares
-        run: node .github/movil/revisar.cjs --fotos fotos
+      - name: Revisar la tienda en celulares
+        run: node .github/movil/revisar.cjs --fotos fotos --parte ${{ matrix.parte }}/6
       - name: Guardar las fotos de cada celular
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fotos-celulares
+          name: fotos-celulares-${{ matrix.parte }}
           path: fotos
           retention-days: 14

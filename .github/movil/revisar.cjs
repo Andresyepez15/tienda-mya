@@ -1,7 +1,7 @@
 /* Revisión de la tienda en muchos celulares (Playwright, de Microsoft).
    Abre cada pantalla en cada teléfono y mide lo que se ve mal: cosas que se salen de la pantalla, textos cortados,
    botones pequeños o montados, letra diminuta e imágenes deformadas.
-   Uso: node .github/movil/revisar.cjs [--fotos carpeta] [--solo texto]   (CANAL=chrome para usar el Chrome instalado) */
+   Uso: node .github/movil/revisar.cjs [--fotos carpeta] [--solo texto] [--parte 1/6]   (CANAL=chrome para usar el Chrome instalado) */
 const http = require('http'), fs = require('fs'), path = require('path');
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('playwright-core'); }
 
@@ -33,6 +33,7 @@ const PANTALLAS = [
   ['aviso-cookies', '/', null, '#cc-main'],
   ['preferencias-cookies', '/', (p) => clic(p, '#cc-main [data-role="show"]'), '#cc-main'],
   ['legal', '/legal.html'],
+  ['legal-aleman', '/legal.html', '', '', 'de'],
   ['inicio-aleman', '/', null, '', 'de'],
   ['tienda-aleman', '/?tienda', null, '', 'de'],
   ['producto-aleman', '/?p={largo}', null, '', 'de'],
@@ -116,10 +117,16 @@ function medir({ W, H, zona }) {
     if (!m) R.push(['falta', zona, 'no se abrió']);
     else { const r = m.getBoundingClientRect(); if (r.height > H * (m.classList.contains('cm') ? 0.62 : 1) || r.top < -1) R.push(['tapa-pantalla', nombre(m), `${Math.round(r.height)} de ${H} px`]); }
   }
+    // el índice del Centro legal y su texto van lado a lado o uno debajo del otro, nunca encima
+    const idx = document.querySelector('.idx'), doc = document.querySelector('main.doc');
+    if (idx && doc) {
+      const a = idx.getBoundingClientRect(), b = doc.getBoundingClientRect();
+      if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) R.push(['texto-encima', 'main.doc', 'el índice y el texto se montan']);
+    }
   return R;
 }
 
-const GRAVES = ['falta', 'se-sale', 'texto-se-sale-del-boton', 'botones-montados', 'imagen-deformada', 'imagen-encogida', 'tapa-pantalla'];
+const GRAVES = ['falta', 'se-sale', 'texto-se-sale-del-boton', 'botones-montados', 'imagen-deformada', 'imagen-encogida', 'tapa-pantalla', 'texto-encima'];
 
 (async () => {
   await new Promise((ok) => servidor.listen(0, ok));
@@ -169,13 +176,15 @@ const GRAVES = ['falta', 'se-sale', 'texto-se-sale-del-boton', 'botones-montados
   };
 
   if (FOTOS) fs.mkdirSync(FOTOS, { recursive: true });
-  const cola = [...CELULARES];
+  // --parte 2/6: solo el segundo de seis grupos, para repartir el trabajo entre varios equipos
+  const [parte, partes] = (arg('parte') || '1/1').split('/').map(Number);
+  const cola = CELULARES.filter((_, n) => n % partes === parte - 1), cuantos = cola.length;
   await Promise.all(Array.from({ length: Math.max(3, Math.min(9, require('os').cpus().length - 2)) }, async () => { while (cola.length) await revisar(cola.shift()); }));
   await chromium.close(); if (webkit) await webkit.close(); servidor.close();
 
   const lista = [...hallazgos].sort((a, b) => GRAVES.includes(b[1].tipo) - GRAVES.includes(a[1].tipo) || a[0].localeCompare(b[0]));
   const graves = lista.filter(([, v]) => GRAVES.includes(v.tipo));
-  console.log(`${CELULARES.length} celulares × ${PANTALLAS.length} pantallas · motores: chromium${webkit ? ' y webkit (Safari)' : ''}`);
+  console.log(`${cuantos} celulares × ${PANTALLAS.length} pantallas · motores: chromium${webkit ? ' y webkit (Safari)' : ''}`);
   console.log(`${graves.length} fallos graves, ${lista.length - graves.length} avisos`);
   lista.forEach(([k, v]) => console.log(`${GRAVES.includes(v.tipo) ? 'FALLO' : 'aviso'} | ${k} | ${v.detalle} | ${v.cels.size} cel: ${[...v.cels].slice(0, 4).join(', ')}`));
   if (process.env.GITHUB_ACTIONS) {

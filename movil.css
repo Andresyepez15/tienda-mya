@@ -124,3 +124,11 @@
   html header.top img { width: 92px; }
   html header.top .wrap > a:last-child { white-space: normal; text-align: right; line-height: 1.25; min-width: 0; }
 }
+
+/* ---------- Centro legal (computador y celular): la barra de arriba se queda fija ---------- */
+html header.top { position: sticky; top: 0; z-index: 50; }
+/* los saltos del índice dejan libre el alto de la barra */
+html:has(header.top) { scroll-padding-top: 80px; }
+@media (min-width: 901px) {
+  html .idx { top: 80px; max-height: calc(100vh - 92px); }
+}
