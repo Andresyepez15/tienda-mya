@@ -70,7 +70,11 @@
     '.crn-piso{height:26px}.crn-baila,.crn-mari{bottom:3px}.crn-mari{left:auto;right:2px;height:106px}.crn-baila{right:66px;height:96px}' +
     'html.crn-alza body .wa-float{bottom:136px}html.crn-alza body .cart-float,html.crn-alza body .cart-float[hidden]{bottom:202px}}' +
     '@media (max-height:460px){.crn-baila,.crn-mari,.crn-piso,.crn-lluvia{display:none}}' +
-    '@media print{.crn-cielo,.crn-baila,.crn-mari,.crn-piso{display:none}}';
+    // Safari de iPhone pinta sus barras con el color de lo que esté fijo y pegado al borde: rojo arriba y, abajo, el piso continúa
+    '.crn-borde{display:none}@supports (-webkit-touch-callout:none){@media (min-height:461px){' +
+    '.crn-borde{display:block;position:fixed;left:0;right:0}.crn-borde.a{top:0;height:5px;background:#8f0c22;z-index:43}.crn-borde.b{bottom:-8px;height:12px;background:#1d1a16;z-index:28}' +
+    '.crn-piso::after{content:"";position:absolute;left:0;right:0;top:100%;height:140px;background:#1d1a16}}}' +
+    '@media print{.crn-borde,.crn-cielo,.crn-baila,.crn-mari,.crn-piso{display:none}}';
   document.head.appendChild(css);
 
 
@@ -98,6 +102,11 @@
     im.setAttribute('aria-hidden', 'true');
     cielo.appendChild(im);
   });
+
+  pieza('crn-borde a', document.body);
+  pieza('crn-borde b', document.body);
+  var tema = document.querySelector('meta[name=theme-color]');
+  if (tema && window.CSS && CSS.supports('-webkit-touch-callout', 'none')) tema.content = '#8f0c22'; // iPhone con iOS anterior al 26
 
   // ---------- el piso, los que bailan y el confeti: después de cargar la página, para no frenarla ----------
   addEventListener('load', function () {
