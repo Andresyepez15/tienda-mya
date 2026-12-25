@@ -56,7 +56,7 @@
     '.crn-piso{left:0;right:0;bottom:0;height:40px;z-index:29;background:' + svg(128, 40, piso) + ' repeat-x left bottom/auto 100%;box-shadow:0 -3px 10px rgba(10,14,30,.14)}' +
     '.crn-baila,.crn-mari{bottom:5px;z-index:30;background-repeat:no-repeat}' +
     '.crn-baila{right:88px;height:138px;aspect-ratio:' + BAILES.cumbia.w + '/330}' +
-    '.crn-mari{left:-10px;height:148px;aspect-ratio:' + BAILES.mari.w + '/330}' +
+    '.crn-mari{left:-10px;height:131px;aspect-ratio:' + BAILES.mari.w + '/330}' +
     '.crn-fuera{opacity:0;transform:translateY(40%)}' +
     '@media (min-height:461px){html.crn-alza body .wa-float{bottom:152px}html.crn-alza body .cart-float,html.crn-alza body .cart-float[hidden]{bottom:220px}}' +
     '.wa-float,.cart-float{transition:bottom .35s,transform .2s}' +
