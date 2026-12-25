@@ -1138,6 +1138,26 @@ html body .sec__head:has(#b4-h) { justify-content: center; text-align: center; p
 html body h2#b4-h { text-transform: uppercase; font-weight: 400 !important; line-height: 1.15; }
 html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--orange); margin: 10px auto 0; }
 </style>
+<style id="colecciones-marcas-redesign">
+#b4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#b4 .b4a{position:relative;display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid #e3e7ec;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(20,32,48,.07);overflow:hidden;text-align:left;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+#b4 .b4a:hover,#b4 .b4a:focus-visible{transform:translateY(-4px);box-shadow:0 14px 32px rgba(20,32,48,.15)}
+#b4 .b4a:focus-visible{outline:3px solid #1b3555;outline-offset:3px}
+#b4 .b4a__pic{position:relative;display:block;aspect-ratio:1.2/1;padding:0;background:#e8ebef;overflow:hidden}
+#b4 .b4a__pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+#b4 .b4a:hover .b4a__pic img{transform:scale(1.035)}
+#b4 .b4a__pan{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px;width:100%;min-height:150px;padding:17px 20px 18px;background:#fff;color:#182a40}
+#b4 .b4a__topline{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+#b4 .b4a__logo{height:50px;width:145px;max-width:calc(100% - 42px);display:flex;align-items:center;justify-content:flex-start}
+#b4 .b4a__logo img{display:block;max-width:100%;width:auto;height:auto;max-height:48px;object-fit:contain;object-position:left center}
+#b4 .b4a__arrow{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #dbe1e8;border-radius:50%;background:#fff;color:#24374c;font-size:19px;line-height:1;transition:background .2s,color .2s,transform .2s}
+#b4 .b4a:hover .b4a__arrow{transform:translateX(2px);background:#1c3048;color:#fff}
+#b4 .b4a__copy{display:flex;flex-direction:column;gap:4px;border-top:1px solid #edf0f3;padding-top:11px}
+#b4 .b4a__title{font-size:14px;font-weight:700;line-height:1.2;color:#192b40}
+#b4 .b4a__category{font-size:12px;line-height:1.3;color:#718093}
+@media(max-width:900px){#b4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:600px){#b4{grid-template-columns:1fr;gap:16px}#b4 .b4a{border-radius:9px}#b4 .b4a__pan{min-height:150px;padding:16px 18px 18px;gap:8px}#b4 .b4a__logo{height:43px;width:105px;max-width:calc(100% - 33px)}#b4 .b4a__logo img{max-height:42px}#b4 .b4a__arrow{width:28px;height:28px;font-size:16px}#b4 .b4a__copy{padding-top:8px;gap:3px}#b4 .b4a__title{font-size:12px}#b4 .b4a__category{font-size:11px}}
+</style>
 </head>
 <body>
 <script src="carnaval.js?v=12"></script>
@@ -1660,8 +1680,16 @@ const TIENDA = {
   $('#foot-cats').innerHTML = CATS.map(x => `<li><a href="#catalogo" data-cat="${esc(x.c)}">${esc(x.c)}</a></li>`).join('');
   $('#search-cat').insertAdjacentHTML('beforeend', CATS.map(x => `<option value="${esc(x.c)}">${esc(x.c)}</option>`).join(''));
 
-  const B4 = [['Lumek', '#157f33', 'lumek'], ['Centelsa', '#b24c07', 'centelsa'], ['Tercol', '#c4191f', 'tercol'], ['Vatio', '#1d5fb8', 'vatio']];
-  $('#b4').innerHTML = B4.map(([n, col, lg]) => { const p = D.filter(i => i.b === n && i.f && !isRef(i)).sort((u, v) => v.p - u.p)[Math.min(3, 0)] || D.find(i => i.b === n && i.f); return `<button class="b4a" type="button" data-brand="${esc(n)}" style="--c:${col}"><span class="b4a__pic">${p ? `<img src="${picSrc(p.f, 600)}" alt="" width="600" height="600" loading="lazy">` : ''}</span><span class="b4a__pan"><strong>Productos certificados</strong><i><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" height="26"></i><u>COMPRAR AHORA</u></span></button>`; }).join('');
+  const B4 = [
+    ['Lumek', '#168640', 'lumek', 'Iluminación y material eléctrico'],
+    ['Centelsa', '#bd540d', 'centelsa', 'Cables y conductores'],
+    ['Tercol', '#c4191f', 'tercol', 'Tableros y cajas eléctricas'],
+    ['Vatio', '#1455ac', 'vatio', 'Soluciones de iluminación'],
+    ['Procables', '#175ca2', 'procables', 'Cables y conductores'],
+    ['Karluz', '#b08036', 'karluz', 'Iluminación para sus espacios'],
+    ['Bayter', '#85439b', 'bayter', 'Iluminación decorativa']
+  ];
+  $('#b4').innerHTML = B4.map(([n, col, lg, category]) => `<button class="b4a" type="button" data-brand="${esc(n)}" aria-label="Ver productos ${esc(n)}"><span class="b4a__pic"><img src="assets/colecciones/${lg}.png?v=4" alt="Composición ilustrativa de productos ${esc(n)}" width="1448" height="1086" loading="lazy"></span><span class="b4a__pan"><span class="b4a__topline"><span class="b4a__logo"><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" loading="lazy"></span><span class="b4a__arrow" aria-hidden="true">→</span></span><span class="b4a__copy"><span class="b4a__title">Línea de productos</span><span class="b4a__category">${esc(category)}</span></span></span></button>`).join('');
 
   /* ---------- estantes de productos por categoría (como el inicio de una tienda) ---------- */
   const DEST = [];   // en Inicio no van filas de productos por categoría
