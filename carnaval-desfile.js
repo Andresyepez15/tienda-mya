@@ -7,6 +7,9 @@
   var V = '?v=3', COL = ['#e5322d', '#ffc816', '#1fa24a', '#1e7fd6', '#f7941d', '#8e3fbf'];
   var URBASE = 'assets/carnaval-';
 
+  var rueda = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40"><circle r="19.5" fill="#101114"/><circle r="14" fill="none" stroke="#2b2d33" stroke-width="2"/><circle r="10.5" fill="#c9ced6"/><circle r="8.5" fill="#6d737d"/>' +
+    '<path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5" stroke="#eef1f5" stroke-width="2.6"/><circle r="3.4" fill="#eef1f5"/><circle r="1.3" fill="#3a3f47"/></svg>') + '")';
+
   var css = document.createElement('style');
   css.textContent =
     '.crn-via{position:fixed;left:0;right:0;bottom:14px;height:84px;z-index:29;pointer-events:none;transition:transform .45s,opacity .45s,visibility 0s}' +
@@ -16,18 +19,15 @@
     '.crn-caja>img:not(.crn-gente){filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 2px 3px rgba(20,12,4,.35))}' +
     '.crn-sombra{position:absolute;left:2%;right:2%;bottom:-3px;height:7px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,18,4,.55),rgba(30,18,4,0))}' +
     '.crn-gente{animation:crn-canta 1.2s ease-in-out infinite alternate!important}' +
-    '.crn-rueda{position:absolute;display:block;animation:crn-girar 1.3s linear infinite!important;animation-direction:reverse!important}' +
+    '.crn-rueda{position:absolute;display:block;background:' + rueda + ' center/100% 100%;animation:crn-girar 1.3s linear infinite!important;animation-direction:reverse!important}' +
     '.crn-papel{position:absolute;width:3px;height:2px;opacity:0;animation:crn-vuela 3.2s linear infinite!important}' +
     '@keyframes crn-avanza{to{transform:translateX(calc(-1 * var(--vuelta)))}}' +
     '@keyframes crn-canta{from{transform:translateX(-1px)}to{transform:translateX(1px)}}' +   // los artistas se mecen, sin saltar
     '@keyframes crn-girar{to{transform:rotate(360deg)}}' +
     '@keyframes crn-vuela{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(18px,24px) rotate(320deg)}}' +
-    '@media (max-width:767px){.crn-via{bottom:9px;height:54px}}' +
+    '@media (max-width:767px){.crn-via{bottom:9px;height:54px}.crn-rueda,.crn-gente{animation:none!important}}' +
     '@media (max-height:460px),print{.crn-via{display:none}}';
   document.head.appendChild(css);
-
-  var rueda = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40"><circle r="19.5" fill="#101114"/><circle r="14" fill="none" stroke="#2b2d33" stroke-width="2"/><circle r="10.5" fill="#c9ced6"/><circle r="8.5" fill="#6d737d"/>' +
-    '<path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5" stroke="#eef1f5" stroke-width="2.6"/><circle r="3.4" fill="#eef1f5"/><circle r="1.3" fill="#3a3f47"/></svg>') + '")';
 
   // ---------- los vehículos ----------
   var vel = 28;   // píxeles por segundo
@@ -37,7 +37,7 @@
   }
   function ponerRueda(padre, x, y, radio) {
     var e = document.createElement('i'); e.className = 'crn-rueda';
-    e.style.cssText = 'left:' + (x - radio) + 'px;top:' + (y - radio) + 'px;width:' + 2 * radio + 'px;height:' + 2 * radio + 'px;background:' + rueda + ' center/100% 100%;animation-duration:' + (6.283 * radio / vel).toFixed(2) + 's!important';
+    e.style.cssText = 'left:' + (x - radio) + 'px;top:' + (y - radio) + 'px;width:' + 2 * radio + 'px;height:' + 2 * radio + 'px;animation-duration:' + (6.283 * radio / vel).toFixed(2) + 's!important';
     padre.appendChild(e);
   }
   function vehiculo(v, alto) {
@@ -52,7 +52,7 @@
     }
     (v.debajo || []).forEach(function (q) { ponerRueda(caja, q[0] * k, q[1] * k, q[2] * k); });
     img(caja, v.img, '', 0, 0, ancho, alto);
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < (innerWidth < 768 ? 0 : 3); i++) {
       var p = document.createElement('i'); p.className = 'crn-papel';
       p.style.cssText = 'left:' + (22 + i * 24) + '%;top:' + (i % 2) * 8 + '%;background:' + COL[(i + v.w) % 6] + ';animation-delay:' + (-i * 1.05) + 's!important';
       caja.appendChild(p);
@@ -116,8 +116,26 @@
     var p = c.el.style.backgroundPosition.split(' ');
     return Math.round((parseFloat(p[1]) || 0) / 100 * Math.max(1, c.filas - 1)) * c.cols + Math.round((parseFloat(p[0]) || 0) / 100 * (c.cols - 1));
   }
+  var fijo = '', preparado = false;
+  function huecoFijo() {
+    var vx = via.offsetLeft, suave = 8, tramos = [];
+    [].forEach.call(document.querySelectorAll('.crn-mari,.crn-baila'), function (e) {
+      var W = e.offsetWidth, m = e.classList.contains('crn-mari') ? 0.2 : 0.12;
+      if (W) tramos.push([Math.round(e.offsetLeft - vx + m * W), Math.round(e.offsetLeft - vx + (1 - m) * W)]);
+    });
+    tramos.sort(function (p, q) { return p[0] - q[0]; });
+    for (var i = tramos.length - 1; i > 0; i--) if (tramos[i][0] - tramos[i - 1][1] < 40) { tramos[i - 1][1] = Math.max(tramos[i - 1][1], tramos[i][1]); tramos.splice(i, 1); } // entre los dos no asoma medio camión
+    var mascara = tramos.length ? 'linear-gradient(90deg,' + tramos.map(function (t) { return '#000 ' + (t[0] - suave) + 'px,transparent ' + t[0] + 'px,transparent ' + t[1] + 'px,#000 ' + (t[1] + suave) + 'px'; }).join(',') + ')' : 'none';
+    if (mascara === fijo) return;
+    fijo = mascara; antes = '';
+    via.style.maskImage = via.style.webkitMaskImage = mascara;
+    via.style.maskSize = via.style.webkitMaskSize = via.style.maskPosition = via.style.webkitMaskPosition = via.style.maskRepeat = via.style.webkitMaskRepeat = '';
+  }
   function recortar() {
+    if (innerWidth < 768) { huecoFijo(); setTimeout(recortar, 700); return; }
     requestAnimationFrame(recortar);
+    if (!preparado) { preparado = true; Array.prototype.forEach.call(document.querySelectorAll('.crn-mari,.crn-baila'), prepararCuerpo); }
+    fijo = '';
     if (!cuerpos.length) return;
     var vx = via.offsetLeft, vy = via.offsetTop, alto = via.offsetHeight;
     var clave = cuerpos.map(function (c) { return [cuadroDe(c), c.el.offsetLeft, c.el.offsetTop, c.el.offsetWidth].join(); }).join(';') + ';' + via.offsetWidth + ';' + vy;
@@ -147,7 +165,6 @@
   }
 
   montar();
-  Array.prototype.forEach.call(document.querySelectorAll('.crn-mari,.crn-baila'), prepararCuerpo);
   requestAnimationFrame(recortar);
   var espera; addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(montar, 200); });
 

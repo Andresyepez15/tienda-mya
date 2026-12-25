@@ -271,15 +271,15 @@ if (!h.includes('const carrusel =')) h = h.replace(/^([ \t]*)if \(y < desde \|\|
 // en Inicio el buscador se oculta al pasar las tarjetas de líneas de producto (canalización)
 if (!h.includes('const lineas =')) h = h.replace(/^([ \t]*)if \(y < desde \|\| \(hd\.contains/m, (m, s) => s + "const lineas = !document.documentElement.classList.contains('is-tienda') && document.querySelector('.promos'); if (lineas && lineas.offsetHeight) desde = lineas.getBoundingClientRect().bottom + y - hd.offsetHeight;" + (h.includes('\r\n') ? '\r\n' : '\n') + m);
 // adornos del Carnaval de Barranquilla (se quitan solos después del martes de Carnaval)
-if (!h.includes('carnaval.js')) h = h.replace('<body>', () => '<body>' + (h.includes('\r\n') ? '\r\n' : '\n') + '<script src="carnaval.js?v=12"></script>');
-h = h.replace(/<script src="carnaval\.js\?v=\d+"><\/script>/, '<script src="carnaval.js?v=12"></script>');
+if (!h.includes('carnaval.js')) h = h.replace('<body>', () => '<body>' + (h.includes('\r\n') ? '\r\n' : '\n') + '<script src="carnaval.js?v=14"></script>');
+h = h.replace(/<script src="carnaval\.js\?v=\d+"><\/script>/, '<script src="carnaval.js?v=14"></script>');
 // Mantener el diseño de «Marcas que distribuimos» y sus imágenes.
 {
   const ruta = '.github/colecciones-marcas.json';
   if (fs.existsSync(ruta)) {
     const colecciones = JSON.parse(fs.readFileSync(ruta, 'utf8'));
     if (!h.includes('id="colecciones-marcas-redesign"')) h = h.replace('</head>', () => colecciones.css + nl + '</head>');
-    if (!h.includes('assets/colecciones/${lg}.png')) {
+    if (!h.includes('assets/colecciones/${lg}.webp')) {
       h = h.replace(/  const B4 = [^\n]*\r?\n[ \t]*\$\('#b4'\)\.innerHTML = [^\n]*/, () => colecciones.js);
     }
   }

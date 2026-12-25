@@ -41,17 +41,20 @@
     return '<rect x="' + c[0] + '" y="' + c[1] + '" width="6" height="3" rx=".8" fill="' + c[2] + '" transform="rotate(' + c[3] + ' ' + c[0] + ' ' + c[1] + ')"/>';
   }).join('');
 
+  // arma toda la decoración; no se llama si la persona la quitó (así ni siquiera se descargan las imágenes)
+  function construir() {
   var css = document.createElement('style');
   css.textContent =
     '.crn-cielo{position:relative;overflow-x:clip;height:22px;background:#07070f;z-index:42;pointer-events:none}' +
     'html body .tb__sep{visibility:hidden}' +
-    '.crn-arandela{position:absolute;left:0;right:0;top:0;transform-origin:top;background-repeat:repeat-x}' +
-    '.crn-encaje{height:33px;background-image:' + svg(40, 33, encaje) + ';background-size:auto 100%;animation:crn-ondea 3.2s ease-in-out infinite alternate!important}' +
-    '.crn-tela{margin-top:-1px;height:23px;background-image:' + svg(40, 23, tela) + ';background-size:auto 100%;background-position:20px 0;animation:crn-ondea2 2.7s ease-in-out infinite alternate!important}' +
+    '.crn-arandela{position:absolute;left:-8px;right:-8px;top:0;transform-origin:top;background-repeat:repeat-x}' +
+    '.crn-encaje{height:33px;background-image:' + svg(40, 33, encaje) + ';background-size:auto 100%;background-position:8px 0;animation:crn-ondea 3.2s ease-in-out infinite alternate!important}' +
+    '.crn-tela{margin-top:-1px;height:23px;background-image:' + svg(40, 23, tela) + ';background-size:auto 100%;background-position:28px 0;animation:crn-ondea2 2.7s ease-in-out infinite alternate!important}' +
     '.crn-adorno{position:absolute;top:2px;width:clamp(68px,calc((100vw - 1240px) / 2),124px);height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));transform-origin:50% 0;animation:crn-mece 2.6s ease-in-out infinite alternate!important}' +
     '.crn-adorno.i{left:4px}.crn-adorno.d{right:4px;animation-delay:-1.3s!important}' +
-    '.crn-lluvia{position:absolute;top:22px;width:84px;height:100px;background:' + svg(42, 64, confeti) + ';animation:crn-cae 3.2s linear infinite!important;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
-    '.crn-lluvia.i{left:0}.crn-lluvia.d{right:0;animation-delay:-1.6s!important}' +
+    '.crn-lluvia{position:absolute;top:22px;width:84px;height:100px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
+    '.crn-lluvia::before{content:"";position:absolute;left:0;right:0;top:-64px;bottom:0;background:' + svg(42, 64, confeti) + ';animation:crn-cae 3.2s linear infinite!important}' +
+    '.crn-lluvia.i{left:0}.crn-lluvia.d{right:0}.crn-lluvia.d::before{animation-delay:-1.6s!important}' +
     '.crn-piso,.crn-baila,.crn-mari{position:fixed;pointer-events:none;transition:opacity .35s,transform .35s}' +
     '.crn-piso{left:0;right:0;bottom:0;height:40px;z-index:29;background:' + svg(128, 40, piso) + ' repeat-x left bottom/auto 100%;box-shadow:0 -3px 10px rgba(10,14,30,.14)}' +
     '.crn-baila,.crn-mari{bottom:5px;z-index:30;background-repeat:no-repeat}' +
@@ -60,9 +63,9 @@
     '.crn-fuera{opacity:0;transform:translateY(40%)}' +
     '@media (min-height:461px){html.crn-alza body .wa-float{bottom:152px}html.crn-alza body .cart-float,html.crn-alza body .cart-float[hidden]{bottom:220px}}' +
     '.wa-float,.cart-float{transition:bottom .35s,transform .2s}' +
-    '@keyframes crn-ondea{from{background-position-x:-5px;transform:scaleY(.96)}to{background-position-x:5px;transform:scaleY(1.05)}}' +
-    '@keyframes crn-ondea2{from{background-position-x:24px;transform:scaleY(1.05)}to{background-position-x:16px;transform:scaleY(.95)}}' +
-    '@keyframes crn-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(3px)}}@keyframes crn-cae{to{background-position:0 64px}}' +
+    '@keyframes crn-ondea{from{transform:translateX(-5px) scaleY(.96)}to{transform:translateX(5px) scaleY(1.05)}}' +
+    '@keyframes crn-ondea2{from{transform:translateX(4px) scaleY(1.05)}to{transform:translateX(-4px) scaleY(.95)}}' +
+    '@keyframes crn-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(3px)}}@keyframes crn-cae{to{transform:translateY(64px)}}' +
     // la decoración de arriba se queda fija, y lo que ya se fijaba baja para no quedar debajo
     '@media (min-height:461px){html body .crn-cielo{position:sticky;top:0}html body .header{top:var(--crn-franja,22px)}}' +
     '@media (max-width:767px) and (min-height:461px){html body .ptabs{top:calc(var(--hdr-vis,0px) + 22px)!important}html body .psec{scroll-margin-top:222px}}' +
@@ -126,7 +129,7 @@
   if (tema && window.CSS && CSS.supports('-webkit-touch-callout', 'none')) tema.content = '#8f0c22'; // iPhone con iOS anterior al 26
 
   // ---------- el piso, los que bailan y el confeti: después de cargar la página, para no frenarla ----------
-  addEventListener('load', function () {
+  alCargar(function () {
     if (Date.now() >= FIN) return;
     var suelo = pieza('crn-piso', document.body);
     var persona = function (clase, archivo, baile) {
@@ -151,23 +154,23 @@
     // se quedan fijos al bajar, en computador y en celular; WhatsApp sube para dejarles el puesto
     document.documentElement.classList.add('crn-alza');
 
-    var mover = function (ms) {
-      var t = ms / 1000;
+    var paso = 0;
+    setInterval(function () {
+      if (document.hidden || quitado) return;
+      var t = ++paso / 12 + 0.001;
       cumbia.cuadro(t);
       mari.cuadro(t);
-      requestAnimationFrame(mover);
-    };
-    requestAnimationFrame(mover);
+    }, 83);
 
     // el desfile de mulas y carrozas, entre los que bailan
     var desfile = document.createElement('script');
-    desfile.src = 'carnaval-desfile.js?v=9';
-    document.body.appendChild(desfile);
+    desfile.src = 'carnaval-desfile.js?v=10';
+    cuandoLibre(function () { document.body.appendChild(desfile); });
 
     // confeti y serpentinas de bienvenida, una sola vez por visita
     var s = document.createElement('script');
     s.src = 'assets/lib/confetti.js';
-    s.onload = function () {
+    s.onload = function () { cuandoLibre(function () {
       try { if (sessionStorage.getItem('crn-confeti')) return; sessionStorage.setItem('crn-confeti', '1'); } catch (e) {}
       var formas = ['square', 'circle'];
       if (window.confetti.shapeFromPath) formas.push(window.confetti.shapeFromPath({ path: 'M0 4Q5 -2 10 4T20 4T30 4V8Q25 14 20 8T10 8T0 8Z' }));
@@ -175,7 +178,65 @@
         window.confetti({ particleCount: innerWidth < 768 ? 16 : 32, angle: lado ? 118 : 62, spread: 62, startVelocity: innerWidth < 768 ? 38 : 58,
           origin: { x: lado, y: 0.96 }, colors: COLORES, shapes: formas, scalar: 0.9, ticks: 160, zIndex: 31 });
       });
-    };
+    }); };
     document.body.appendChild(s);
   });
+  }
+
+  function cuandoLibre(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 2500 }); else setTimeout(f, 300); }
+  function alCargar(f) { if (document.readyState === 'complete') f(); else addEventListener('load', f); }
+
+  // ---------- interruptor: cada persona puede quitar el carnaval y volver a ponerlo ----------
+  var CLAVE = 'M&A-carnaval', quitado = false, armado = false, velo = null;
+  try { quitado = localStorage.getItem(CLAVE) === 'no'; } catch (e) {}
+  var estilo = document.createElement('style');
+  estilo.textContent = '.carnaval-sw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:none;align-self:center;margin-left:auto;padding:4px 0 4px 6px;border:0;background:none;color:inherit;font:600 10.5px/1 inherit;font-family:inherit;font-size:10.5px;cursor:pointer}' +
+    '.carnaval-sw i{position:relative;width:30px;height:16px;border-radius:9px;background:#c9ced8;transition:background .2s}' +
+    '.carnaval-sw i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}' +
+    '.carnaval-sw[aria-checked="true"] i{background:#c4122f}.carnaval-sw[aria-checked="true"] i::after{transform:translateX(14px)}' +
+    '@media (min-width:1501px){.menu__note+.carnaval-sw{margin-left:18px}}@media (max-width:767px){.menu__cats{margin-right:2px!important;padding:0 10px!important}.menu__links a{padding-inline:8px}.menu__links a::after{left:8px;right:8px}}' +
+    '@media (max-width:389px){.menu__cats{gap:5px!important;padding:0 7px!important;margin-right:0!important;font-size:13px!important}.menu__marca{width:18px!important;height:18px!important}.menu__chev{margin-left:2px!important;width:11px!important}.menu__links a{font-size:13px!important;padding-inline:6px!important}.menu__links a::after{left:6px!important;right:6px!important}.carnaval-sw{padding-left:2px;font-size:10px}}' +
+    '@media (max-height:460px),print{.carnaval-sw{display:none}}';
+  document.head.appendChild(estilo);
+  var boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'carnaval-sw';
+  boton.setAttribute('role', 'switch');
+  boton.innerHTML = '<i aria-hidden="true"></i>Carnaval';
+
+  function mostrar(si) {
+    quitado = !si;
+    boton.setAttribute('aria-checked', String(si));
+    boton.title = si ? 'Quitar la animación de carnaval' : 'Volver a mostrar el carnaval';
+    if (si && !armado) { armado = true; construir(); }
+    [].forEach.call(document.querySelectorAll('style'), function (e) { if (e !== velo && e !== estilo && e.textContent.indexOf('.crn-') > -1) e.disabled = !si; });
+    if (!si && !velo) {
+      velo = document.createElement('style');
+      velo.textContent = 'body [class*="crn-"]{display:none!important}';
+      document.head.appendChild(velo);
+    }
+    if (si && velo) { velo.remove(); velo = null; }
+    document.documentElement.classList.toggle('crn-alza', si && !!document.querySelector('.crn-piso'));
+    var meta = document.querySelector('meta[name=theme-color]');
+    if (meta && !si) meta.content = '#1f2b4d';
+    else if (meta && window.CSS && CSS.supports('-webkit-touch-callout', 'none')) meta.content = '#8f0c22';
+    if (si) dispatchEvent(new Event('resize')); // el desfile vuelve a medir el ancho
+  }
+  boton.addEventListener('click', function () {
+    mostrar(quitado);
+    try { localStorage.setItem(CLAVE, quitado ? 'no' : 'si'); } catch (e) {}
+  });
+  mostrar(!quitado);
+
+  function ponerBoton() {
+    var menu = document.querySelector('.menu > .wrap');
+    if (menu && Date.now() < FIN) menu.appendChild(boton);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ponerBoton); else ponerBoton();
+  var reloj2 = setInterval(function () {
+    if (Date.now() < FIN) return;
+    clearInterval(reloj2);
+    boton.remove();
+    estilo.remove();
+  }, 1000);
 })();

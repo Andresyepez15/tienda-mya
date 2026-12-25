@@ -409,6 +409,9 @@ section.sec.cats-first { padding: 18px 0 0; }
 .promo--a .luz__b { color: #5cc8ff; background: none; filter: none; animation: none; text-shadow: 0 1px 3px rgba(10,12,18,.9), 0 0 12px rgba(10,12,18,.7); }
 .promo--c .luz__b { color: #ffd24a; background: none; filter: none; animation: none; text-shadow: 0 1px 3px rgba(8,22,15,.9), 0 0 12px rgba(8,22,15,.75); }
 @keyframes luz-brillo { to { background-position: 183.333% 0; } }
+/* el brillo repinta en cada cuadro: solo se mueve mientras se ve y, en celular, da dos pasadas y queda quieto (se ve igual) */
+.promo:not(.en-vista) .luz__b { animation-play-state: paused !important; }
+@media (max-width: 767px) { html body .promo--b .luz__b { animation-iteration-count: 2 !important; } }
 @media (prefers-reduced-motion: reduce) { .promo--a .luz__b, .promo--b .luz__b, .promo--c .luz__b { animation: none; } }
 .promo--b p { max-width: 12em; color: #fff; text-shadow: 0 1px 3px rgba(10,15,32,.95), 0 0 12px rgba(10,15,32,.9); }
 .promo.promo--a .go, .promo.promo--b .go, .promo.promo--c .go { background: linear-gradient(90deg, #ffd66b, #ff9f45); color: #16203a; }
@@ -548,8 +551,8 @@ section.sec.cats-first { padding: 18px 0 0; }
 .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 24px -8px rgba(31,174,85,.7); transition: transform .2s var(--ease); }
 .wa-float:hover { transform: scale(1.07); }
 .wa-float svg { width: 32px; height: 32px; fill: currentColor; }
-.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: ring 2.6s infinite; }
-@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(31,174,85,.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(31,174,85,0); } }
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 3px rgba(31,174,85,.45); animation: ring 2.6s infinite; pointer-events: none; }
+@keyframes ring { 0% { transform: scale(.95); opacity: 1; } 70%, 100% { transform: scale(1.36); opacity: 0; } }
 .cart-float { display: none; }
 
 /* ---------- panel de cotización ---------- */
@@ -1045,6 +1048,8 @@ strong, b, th { font-weight: 600; }
 /* ---------- apartado Tienda ---------- */
 .menu__links a[aria-current="page"]::after { transform: scaleX(1); }
 .tcats { display: none; }
+/* el catálogo solo se ve en la Tienda, no en el inicio */
+html:not(.is-tienda) #main > #catalogo { display: none; }
 html.is-tienda #main { display: flex; flex-direction: column; }
 html.is-tienda #main > * { display: none; }
 html.is-tienda #main > .cats-first { display: block; order: 1; }
@@ -1135,32 +1140,73 @@ html body .perks + #shelves:empty + .sec { padding-top: 0; }
 <style id="titulo-marcas">
 /* «Marcas que distribuimos»: título centrado y en mayúsculas */
 html body .sec__head:has(#b4-h) { justify-content: center; text-align: center; padding-inline: 0; gap: 0; } html body .sec__head:has(#b4-h) { display: block; } html body .sec__head:has(#b4-h) > div { width: 100%; max-width: none; margin: 0; padding: 0; }
-html body h2#b4-h { text-transform: uppercase; font-weight: 400 !important; line-height: 1.15; }
+html body h2#b4-h { text-transform: uppercase; font-weight: 400 !important; line-height: 1.15; font-size: clamp(19.2px, 1.76vw, 25.6px) !important; }
 html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--orange); margin: 10px auto 0; }
 </style>
 <style id="colecciones-marcas-redesign">
-#b4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-#b4 .b4a{position:relative;display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid #e3e7ec;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(20,32,48,.07);overflow:hidden;text-align:left;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
-#b4 .b4a:hover,#b4 .b4a:focus-visible{transform:translateY(-4px);box-shadow:0 14px 32px rgba(20,32,48,.15)}
-#b4 .b4a:focus-visible{outline:3px solid #1b3555;outline-offset:3px}
-#b4 .b4a__pic{position:relative;display:block;aspect-ratio:1.2/1;padding:0;background:#e8ebef;overflow:hidden}
-#b4 .b4a__pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+/* «Marcas que distribuimos»: foto, logo y texto sueltos sobre la página, sin tarjeta; 305×395 en computador y 174×288 en celular */
+#b4{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 18px}
+#b4 .b4a{flex:0 0 calc((100% - 54px) / 4);display:flex;flex-direction:column;height:395px;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible;background:none;text-align:center;cursor:pointer}
+#b4 .b4a:hover{box-shadow:none;transform:none}
+#b4 .b4a:focus-visible{outline:3px solid #1b3555;outline-offset:4px;border-radius:14px}
+#b4 .b4a__pic{position:relative;display:block;flex:1 1 0;min-height:0;width:100%;border-radius:14px;overflow:hidden;background:#e8ebef}
+#b4 .b4a__pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 #b4 .b4a:hover .b4a__pic img{transform:scale(1.035)}
-#b4 .b4a__pan{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px;width:100%;min-height:150px;padding:17px 20px 18px;background:#fff;color:#182a40}
-#b4 .b4a__topline{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
-#b4 .b4a__logo{height:50px;width:145px;max-width:calc(100% - 42px);display:flex;align-items:center;justify-content:flex-start}
-#b4 .b4a__logo img{display:block;max-width:100%;width:auto;height:auto;max-height:48px;object-fit:contain;object-position:left center}
-#b4 .b4a__arrow{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #dbe1e8;border-radius:50%;background:#fff;color:#24374c;font-size:19px;line-height:1;transition:background .2s,color .2s,transform .2s}
-#b4 .b4a:hover .b4a__arrow{transform:translateX(2px);background:#1c3048;color:#fff}
-#b4 .b4a__copy{display:flex;flex-direction:column;gap:4px;border-top:1px solid #edf0f3;padding-top:11px}
-#b4 .b4a__title{font-size:14px;font-weight:700;line-height:1.2;color:#192b40}
-#b4 .b4a__category{font-size:12px;line-height:1.3;color:#718093}
-@media(max-width:900px){#b4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:600px){#b4{grid-template-columns:1fr;gap:16px}#b4 .b4a{border-radius:9px}#b4 .b4a__pan{min-height:150px;padding:16px 18px 18px;gap:8px}#b4 .b4a__logo{height:43px;width:105px;max-width:calc(100% - 33px)}#b4 .b4a__logo img{max-height:42px}#b4 .b4a__arrow{width:28px;height:28px;font-size:16px}#b4 .b4a__copy{padding-top:8px;gap:3px}#b4 .b4a__title{font-size:12px}#b4 .b4a__category{font-size:11px}}
+#b4 .b4a__pan{display:flex;flex-direction:column;align-items:center;flex:none;height:128px;width:100%;padding:10px 6px 0;gap:10px;background:none;color:#192b40}
+#b4 .b4a__logo{display:flex;justify-content:center;align-items:center;height:52px;width:100%}
+#b4 .b4a__wordmark{font-weight:700;font-size:20px;letter-spacing:.04em;color:#202b36;text-transform:uppercase}
+#b4 .b4a__logo img{display:block;height:52px;width:auto;max-width:100%;object-fit:contain}
+#b4 .b4a__copy{display:flex;flex-direction:column;gap:3px}
+#b4 .b4a__title{font-size:15px;font-weight:700;line-height:1.25;color:#192b40}
+#b4 .b4a__category{font-size:13px;line-height:1.35;color:#5d6b7e}
+@media(max-width:767px){#b4{gap:22px 10px}#b4 .b4a{flex-basis:calc((100% - 10px) / 2);height:288px}#b4 .b4a__pic{border-radius:10px}#b4 .b4a__pan{height:130px;padding:8px 2px 0;gap:8px}#b4 .b4a__logo{height:44px}#b4 .b4a__logo img{height:44px}#b4 .b4a__title{font-size:12.5px}#b4 .b4a__category{font-size:11px}}
+/* computador: una sola fila de 4 puestos donde las marcas se van turnando; la foto se funde sobre la anterior y el logo y el texto entran después */
+@media(min-width:768px){#b4.b4--rota{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#b4.b4--rota .b4a{grid-row:1;width:100%}
+#b4.b4--rota .b4a__pic{transition:opacity 1.2s ease-in-out!important}
+#b4.b4--rota .b4a__pic img{transition:scale 1.6s cubic-bezier(.2,.6,.2,1),transform .4s ease!important}
+#b4.b4--rota .b4a__pan{transition:opacity .7s ease .55s,translate .8s cubic-bezier(.2,.6,.2,1) .55s!important}
+#b4.b4--rota .b4a--fuera{visibility:hidden;pointer-events:none}
+#b4.b4--rota .b4a--antes .b4a__pic{opacity:0;transition:none!important}
+#b4.b4--rota .b4a--antes .b4a__pic img{scale:1.08;transition:none!important}
+#b4.b4--rota .b4a--antes .b4a__pan{opacity:0;translate:0 10px;transition:none!important}
+#b4.b4--rota .b4a--entra{z-index:2}
+#b4.b4--rota .b4a--sale{z-index:1;pointer-events:none}
+#b4.b4--rota .b4a--sale .b4a__pan{opacity:0;translate:0 -8px;transition:opacity .45s ease,translate .45s ease!important}}
+</style>
+<style id="ventajas-diseno">
+html body .perks {padding:38px 0 48px}
+html body .perks__row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:transparent;box-shadow:none;border:0;border-radius:0}
+html body .perks__row .perk {position:relative;display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;text-align:left;gap:16px;padding:20px 25px 20px 0;border:0;border-top:1px solid #c8c8c8}
+html body .perks__row .perk + .perk {margin-left:22px}
+html body .perks__row .perk__ic {display:grid;place-items:center;flex:none;width:38px;height:38px;color:#222;background:transparent}
+html body .perks__row .perk__svg {width:34px;height:34px;stroke:#222;stroke-width:1.5}
+html body .perks__row .perk__svg .a {stroke:#222}
+html body .perks__row .perk strong {display:block;font-size:15px;line-height:1.3;font-weight:700!important;color:#171717;margin:1px 0 7px}
+html body .perks__row .perk div span {display:block;font-size:13px;line-height:1.5;color:#606060}
+@media(max-width:1023px){html body .perks__row{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}html body .perks__row .perk + .perk{margin-left:0}}
+@media(max-width:600px){html body .perks{padding:26px 0 34px}html body .perks__row{column-gap:16px}html body .perks__row .perk{gap:10px;padding:16px 2px 18px 0}html body .perks__row .perk__ic{width:30px;height:30px}html body .perks__row .perk__svg{width:28px;height:28px}html body .perks__row .perk strong{font-size:13px}html body .perks__row .perk div span{font-size:12px}}
+</style>
+<style id="cotizacion-editorial">
+html body .band{margin-top:56px;background:linear-gradient(90deg,rgba(12,22,43,.73),rgba(12,22,43,.42)),url('assets/cotizacion-fondo-distribuido.webp') center / cover no-repeat;color:#fff}
+html body .band::after{display:none}
+html body .band .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:46px;align-items:center;padding-block:70px}
+html body .band .kicker{color:#a9d2ff;font-size:12px;letter-spacing:.15em;font-weight:700}
+html body .band h2 em{color:#a9d2ff}
+html body .band h2{font-size:clamp(28px,2.6vw,40px);line-height:1.14;margin-top:14px}
+html body .band p{color:#f0f2f6;line-height:1.6;margin-top:14px}
+html body .band .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+html body .band .step{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0 0 20px;background:rgba(16,27,48,.94);border:1px solid rgba(255,255,255,.2);border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+html body .band .step::before{counter-increment:s;content:counter(s);position:absolute;top:12px;left:12px;z-index:1;display:grid;place-items:center;width:30px;height:30px;margin:0;border-radius:8px;background:#a9d2ff;color:#0f1c36;font-weight:700}
+html body .band .step img{width:100%;height:145px;object-fit:cover;display:block}
+html body .band .step strong{display:block;color:#fff;font-size:16px;margin:16px 16px 6px}
+html body .band .step span{display:block;color:#e5e9f0;font-size:13px;line-height:1.5;margin:0 16px}
+@media(max-width:1000px){html body .band .wrap{grid-template-columns:1fr;gap:28px;padding-block:48px}}
+@media(max-width:600px){html body .band .steps{grid-template-columns:1fr;gap:12px}html body .band .step{display:grid;grid-template-columns:110px 1fr;padding:0;min-height:116px}html body .band .step img{grid-row:1/3;width:110px;height:100%;min-height:116px}html body .band .step strong{margin:15px 12px 4px;align-self:end}html body .band .step span{margin:0 12px 14px;align-self:start}html body .band .step::before{top:8px;left:8px}}
 </style>
 </head>
 <body>
-<script src="carnaval.js?v=12"></script>
+<script src="carnaval.js?v=14"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="ic-ilum" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="ic-cable" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="8.7" r="2.2"/><circle cx="9.1" cy="13.8" r="2.2"/><circle cx="14.9" cy="13.8" r="2.2"/></symbol>
@@ -1273,16 +1319,16 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
     <div class="top__car" id="top-car" role="group" aria-roledescription="carrusel" aria-label="Marcas destacadas">
     <div class="top__track">
     <a class="top__banner" href="#catalogo" data-brand="Lumek" aria-label="Lumek, distribuidor autorizado: ver productos Lumek">
-      <picture><source media="(max-width: 767px)" srcset="assets/banner-lumek-movil-1000.webp 1000w, assets/banner-lumek-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="(max-width: 767px) 800px, 100vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="302" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 767px)" srcset="assets/banner-lumek-movil-1000.webp 1000w, assets/banner-lumek-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-lumek.webp" srcset="assets/banner-lumek-1000.webp 1000w, assets/banner-lumek.webp 2000w" sizes="(max-width: 767px) 800px, 100vw" alt="Lumek, distribuidor autorizado: línea eléctrica, luminarias, canalización y sujeción" width="2000" height="302" loading="lazy" decoding="async"></picture>
     </a>
     <a class="top__banner" href="#catalogo" data-brand="Vatio" aria-label="Vatio: ver productos Vatio">
-      <picture><source media="(max-width: 767px)" srcset="assets/banner-vatio-movil-1000.webp 1000w, assets/banner-vatio-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-vatio.webp" srcset="assets/banner-vatio-1000.webp 1000w, assets/banner-vatio.webp 2000w" sizes="100vw" alt="Vatio: iluminación residencial y comercial, cintas LED, tecnología solar e iluminación industrial y de emergencia" width="2000" height="302" fetchpriority="low"></picture>
+      <picture><source media="(max-width: 767px)" srcset="assets/banner-vatio-movil-1000.webp 1000w, assets/banner-vatio-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-vatio.webp" srcset="assets/banner-vatio-1000.webp 1000w, assets/banner-vatio.webp 2000w" sizes="100vw" alt="Vatio: iluminación residencial y comercial, cintas LED, tecnología solar e iluminación industrial y de emergencia" width="2000" height="302" loading="lazy" decoding="async"></picture>
     </a>
     <a class="top__banner" href="#catalogo" data-brand="Procables" aria-label="Procables: ver productos Procables">
-      <picture><source media="(max-width: 767px)" srcset="assets/banner-procables-movil-1000.webp 1000w, assets/banner-procables-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-procables.webp" srcset="assets/banner-procables-1000.webp 1000w, assets/banner-procables.webp 2000w" sizes="100vw" alt="Procables, una marca de Prysmian Group: rollos y carretes de cable" width="2000" height="302" fetchpriority="low"></picture>
+      <picture><source media="(max-width: 767px)" srcset="assets/banner-procables-movil-1000.webp 1000w, assets/banner-procables-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-procables.webp" srcset="assets/banner-procables-1000.webp 1000w, assets/banner-procables.webp 2000w" sizes="100vw" alt="Procables, una marca de Prysmian Group: rollos y carretes de cable" width="2000" height="302" loading="lazy" decoding="async"></picture>
     </a>
     <a class="top__banner" href="#catalogo" data-brand="Lexmana" aria-label="Lexmana: ver productos Lexmana">
-      <picture><source media="(max-width: 767px)" srcset="assets/banner-lexmana-movil-1000.webp 1000w, assets/banner-lexmana-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-lexmana.webp" srcset="assets/banner-lexmana-1000.webp 1000w, assets/banner-lexmana.webp 2000w" sizes="100vw" alt="Lexmana, iluminación renovable y soluciones eléctricas" width="2000" height="302" fetchpriority="low"></picture>
+      <picture><source media="(max-width: 767px)" srcset="assets/banner-lexmana-movil-1000.webp 1000w, assets/banner-lexmana-movil.webp 2000w" sizes="100vw" width="2000" height="619"><img src="assets/banner-lexmana.webp" srcset="assets/banner-lexmana-1000.webp 1000w, assets/banner-lexmana.webp 2000w" sizes="100vw" alt="Lexmana, iluminación renovable y soluciones eléctricas" width="2000" height="302" loading="lazy" decoding="async"></picture>
     </a>
     </div>
     <button class="top__arr top__arr--prev" type="button" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
@@ -1305,6 +1351,12 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
       });
       todas.forEach(a => { a.style.transform = a === elegida ? 'none' : 'translateX(100%)'; a.style.visibility = a === elegida ? 'visible' : 'hidden'; });
       car.dataset.inicial = elegida.dataset.brand;
+      // el que se ve se pide ya y con prioridad; los otros tres, cuando lo demás haya cargado
+      // en la página de un producto no se ven: no se descargan
+      if (!/[?&]p=/.test(location.search)) {
+        const foto = elegida.querySelector('img'); foto.loading = 'eager'; foto.fetchPriority = 'high';
+        addEventListener('load', () => todas.forEach(a => { a.querySelector('img').loading = 'eager'; }));
+      }
     })();
     </script>
   </section>
@@ -1351,16 +1403,7 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
     </div>
   </section>
 
-  <section class="perks" aria-label="Por qué comprar aquí">
-    <div class="wrap">
-      <div class="perks__row">
-        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8.4 8.4a1.2 1.2 0 0 1 0 1.7l-7.4 7.4a1.2 1.2 0 0 1-1.7 0z"/><circle cx="7.6" cy="7.6" r="1.1"/><path class="a" d="M15.3 11.3c-.4-.7-1.1-1-1.9-1-1.1 0-1.9.6-1.9 1.5 0 2 3.9 1.1 3.9 3.1 0 .9-.9 1.6-2 1.6-.9 0-1.7-.4-2.1-1.1M13.4 9.200v1.100M13.400 16.500v1.100"/></svg></span><div><strong>El precio, sin preguntar</strong><span id="perk-items">Todo el catálogo con su valor a la vista</span></div></div>
-        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18.5h19M4.5 18.5v-3a7.5 7.5 0 0 1 15 0v3"/><path class="a" d="M9.5 8.6V6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2.600M9.500 8.600V12M14.500 8.600V12"/></svg></span><div><strong>Marcas que aguantan la obra</strong><span>Centelsa, Lumek, Tercol, Vatio, Legrand y más</span></div></div>
-        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4a8.700 8.700 0 1 1 3.200 3.2z"/><path class="a" d="M8.900 8.200c.3-.6 1-.7 1.400-.3l1.100 1.9-.8 1.1c.7 1.400 1.800 2.500 3.200 3.200l1.1-.9 1.9 1c.4.3.3 1.100-.2 1.500-.8.8-2 .9-3.400.3-2.200-.9-4.100-2.800-4.900-5-.4-1.200-.1-2.200.6-2.800z"/></svg></span><div><strong>Cotice sin hacer fila</strong><span>Arme su pedido y llega a nuestro WhatsApp</span></div></div>
-        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5V10a6.500 6.500 0 0 1 13 0v7.500z"/><circle cx="9.5" cy="10.5" r="2.4"/><path class="a" d="M16 14h5v3.500h-5M18.500 14v1.600M21 13v5.500"/></svg></span><div><strong>Justo lo que va a instalar</strong><span>Desde una sola pieza o por metro de cable</span></div></div>
-      </div>
-    </div>
-  </section>
+
 
   
 
@@ -1371,14 +1414,14 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
   <section class="band" aria-labelledby="band-h">
     <div class="wrap">
       <div>
-        <span class="kicker">Cotización en línea</span>
-        <h2 id="band-h">Su lista de materiales, <em>cotizada en minutos.</em></h2>
-        <p>Sin registrarse y sin pagar en línea: usted arma la lista y nosotros confirmamos precio y disponibilidad.</p>
+        <span class="kicker">Cotizador de materiales</span>
+        <h2 id="band-h">De las cantidades de obra <em>a su cotización.</em></h2>
+        <p>Seleccione las referencias para su instalación y envíenos el listado. Le confirmamos existencias, precio y entrega, sin registro ni pago en línea.</p>
       </div>
       <div class="steps">
-        <div class="step"><strong>Busque y agregue</strong><span>Use el buscador o las categorías y toque Agregar en cada producto.</span></div>
-        <div class="step"><strong>Revise cantidades</strong><span>En Mi carrito ajuste unidades o metros y vea el total.</span></div>
-        <div class="step"><strong>Envíela</strong><span>Mándela por WhatsApp o correo y le confirmamos precio y entrega.</span></div>
+        <div class="step"><img src="assets/cotizacion-buscar-editorial.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"><strong>Seleccione las referencias</strong><span>Busque por nombre, marca o referencia y agregue cada material a su carrito.</span></div>
+        <div class="step"><img src="assets/cotizacion-cantidades-editorial.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"><strong>Ajuste las cantidades</strong><span>En Mi carrito defina las unidades o los metros de cable y revise el total con IVA incluido.</span></div>
+        <div class="step"><img src="assets/cotizacion-enviar-editorial.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"><strong>Solicite la cotización</strong><span>Envíela por WhatsApp o correo. Verificamos existencias y coordinamos la entrega.</span></div>
       </div>
     </div>
   </section>
@@ -1421,6 +1464,17 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
           <div class="results grid" id="results"></div>
           <nav class="pager" id="pager" aria-label="Páginas"></nav>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="perks" aria-label="Por qué comprar aquí">
+    <div class="wrap">
+      <div class="perks__row">
+        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5V5h8l8 8-7 7-9-9V7.5Z"/><circle cx="8.2" cy="8.2" r="1"/><path class="a" d="M13.5 10.5v5M15 11.5c-.5-.6-2.8-.8-2.8.5 0 1.4 3 .7 3 2 0 1.2-2 1.5-3.2.6"/></svg></span><div><strong>El precio, sin preguntar</strong><span id="perk-items">Todo el catálogo con su valor a la vista</span></div></div>
+        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5.5 17v-2a6.5 6.5 0 0 1 13 0v2M8 18v-2M16 18v-2"/><path class="a" d="M10 11V8.5a2 2 0 0 1 4 0V11"/></svg></span><div><strong>Marcas que aguantan la obra</strong><span>Centelsa, Lumek, Tercol, Vatio, Legrand y más</span></div></div>
+        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.2-4A8 8 0 1 1 20 11.5Z"/><path class="a" d="M9 8.1c.4-.3.8-.2 1 .2l.7 1.3-.7.8c.7 1.4 1.8 2.5 3.2 3.2l.8-.7 1.3.7c.4.2.5.6.2 1-.6.8-1.5 1-2.6.5-2.3-1-4.1-2.8-5.1-5.1-.4-1.1-.2-1.8 1.2-1.9Z"/></svg></span><div><strong>Cotice sin hacer fila</strong><span>Arme su pedido y llega a nuestro WhatsApp</span></div></div>
+        <div class="perk"><span class="perk__ic"><svg class="perk__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10a6.5 6.5 0 1 1 13 0v9H4Z"/><circle cx="10.5" cy="10.5" r="2.5"/><path class="a" d="M17 15h4v4h-4M19 15v2"/></svg></span><div><strong>Justo lo que va a instalar</strong><span>Desde una sola pieza o por metro de cable</span></div></div>
       </div>
     </div>
   </section>
@@ -1522,7 +1576,7 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
 <script src="textos.js?v=6"></script>
 <script src="variantes.js?v=3"></script>
 <script src="sinonimos.js?v=6"></script>
-<script src="idiomas.js?v=9"></script>
+<script src="idiomas.js?v=10"></script>
 <script defer src="legal.js?v=3"></script>
 <script src="estilo.js?v=4"></script>
 <script src="ventana.js?v=1"></script>
@@ -1681,15 +1735,50 @@ const TIENDA = {
   $('#search-cat').insertAdjacentHTML('beforeend', CATS.map(x => `<option value="${esc(x.c)}">${esc(x.c)}</option>`).join(''));
 
   const B4 = [
-    ['Lumek', '#168640', 'lumek', 'Iluminación y material eléctrico'],
-    ['Centelsa', '#bd540d', 'centelsa', 'Cables y conductores'],
-    ['Tercol', '#c4191f', 'tercol', 'Tableros y cajas eléctricas'],
-    ['Vatio', '#1455ac', 'vatio', 'Soluciones de iluminación'],
-    ['Procables', '#175ca2', 'procables', 'Cables y conductores'],
-    ['Karluz', '#b08036', 'karluz', 'Iluminación para sus espacios'],
-    ['Bayter', '#85439b', 'bayter', 'Iluminación decorativa']
+    ['Lumek', '#168640', 'lumek', 'Breakers y contactores', 'Para tableros y arranque de motores'],
+    ['Centelsa', '#bd540d', 'centelsa', 'Encauchetados y dúplex', 'Automotriz, soldador y cobre desnudo'],
+    ['Tercol', '#c4191f', 'tercol', 'Tableros, cajas y tapas', 'Con breakers enchufables'],
+    ['Vatio', '#1455ac', 'vatio', 'Paneles LED y reflectores', 'Bombillos, cintas y energía solar'],
+    ['Procables', '#175ca2', 'procables', 'Alambre y cable THHN', 'Para la red de su casa u obra'],
+    ['Karluz', '#b08036', 'karluz', 'Tableros y cintas LED', 'Portalámparas y extensiones'],
+    ['Bayter', '#85439b', 'bayter', 'Colgantes y apliques', 'Luz decorativa para sus espacios'],
+    ['Magnetron', '#355b72', 'magnetron', 'Transformadores', 'Opciones monofásicas y trifásicas'],
+    ['Legrand', '#c2242f', 'legrand', 'Protección y conexiones', 'Breakers, tomas e interruptores'],
+    ['Chint', '#1555a1', 'chint', 'Protección y control', 'Contactores, relés y guardamotores'],
+    ['Sylvania', '#585858', 'sylvania', 'Iluminación LED', 'Bombillos y luces de emergencia']
   ];
-  $('#b4').innerHTML = B4.map(([n, col, lg, category]) => `<button class="b4a" type="button" data-brand="${esc(n)}" aria-label="Ver productos ${esc(n)}"><span class="b4a__pic"><img src="assets/colecciones/${lg}.png?v=4" alt="Composición ilustrativa de productos ${esc(n)}" width="1448" height="1086" loading="lazy"></span><span class="b4a__pan"><span class="b4a__topline"><span class="b4a__logo"><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" loading="lazy"></span><span class="b4a__arrow" aria-hidden="true">→</span></span><span class="b4a__copy"><span class="b4a__title">Línea de productos</span><span class="b4a__category">${esc(category)}</span></span></span></button>`).join('');
+  $('#b4').innerHTML = B4.map(([n, col, lg, titulo, detalle]) => `<button class="b4a" type="button" data-brand="${esc(n)}" aria-label="Ver productos ${esc(n)}"><span class="b4a__pic"><img src="assets/colecciones/${lg}.webp" alt="Composición ilustrativa de productos ${esc(n)}" width="1448" height="1086" loading="lazy" decoding="async"></span><span class="b4a__pan"><span class="b4a__topline"><span class="b4a__logo"><img src="assets/marcas/${lg}.webp" alt="${esc(n)}" loading="lazy" decoding="async"></span></span><span class="b4a__copy"><span class="b4a__title">${esc(titulo)}</span><span class="b4a__category">${esc(detalle)}</span></span></span></button>`).join('');
+  // computador: cambia un puesto a la vez, sin repetir ninguno hasta que hayan cambiado los 4, y las marcas pasan en fila; se detiene con el cursor encima. En celular se ven todas
+  (() => {
+    const caja = $('#b4'), cards = [...caja.children], ancho = matchMedia('(min-width:768px)');
+    if (cards.length <= 4) return;
+    let puestos, fuera, turnos, reloj, relevo, visible = false;
+    const azar = (n) => Math.floor(Math.random() * n);
+    const revolver = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = azar(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const poner = (c, i) => { c.style.gridColumn = i + 1; };
+    const limpiar = (c) => c.classList.remove('b4a--fuera', 'b4a--antes', 'b4a--entra', 'b4a--sale');
+    const esperar = () => { reloj = setTimeout(cambiar, 3300); };
+    const cambiar = () => {
+      esperar();
+      if (document.hidden || !visible || caja.matches(':hover') || caja.contains(document.activeElement)) return;
+      const puesto = turnos.shift(); turnos.push(puesto); // siempre en el mismo orden: ninguno repite antes que los demás
+      const sale = puestos[puesto], entra = fuera.shift();
+      limpiar(entra); poner(entra, puesto); entra.classList.add('b4a--antes', 'b4a--entra'); void entra.offsetWidth; entra.classList.remove('b4a--antes');
+      sale.classList.remove('b4a--entra'); sale.classList.add('b4a--sale'); puestos[puesto] = entra;
+      relevo = setTimeout(() => { limpiar(sale); sale.classList.add('b4a--fuera'); fuera.push(sale); }, 1650);
+    };
+    const armar = () => {
+      clearTimeout(reloj); clearTimeout(relevo); caja.classList.toggle('b4--rota', ancho.matches);
+      cards.forEach((c) => { limpiar(c); c.style.gridColumn = ''; });
+      if (!ancho.matches) return;
+      const mezcla = revolver(cards.slice());
+      puestos = mezcla.slice(0, 4); fuera = mezcla.slice(4); turnos = revolver([0, 1, 2, 3]);
+      puestos.forEach(poner); fuera.forEach((c) => { poner(c, 0); c.classList.add('b4a--fuera'); });
+      esperar();
+    };
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(caja);
+    ancho.addEventListener('change', armar); armar();
+  })();
 
   /* ---------- estantes de productos por categoría (como el inicio de una tienda) ---------- */
   const DEST = [];   // en Inicio no van filas de productos por categoría
@@ -1903,20 +1992,22 @@ const TIENDA = {
     else { root.removeProperty('--hdr-top'); root.removeProperty('--hdr-vis'); }
   };
   hdrSet(); addEventListener('resize', hdrSet); addEventListener('load', hdrSet);
+  if ('IntersectionObserver' in window) { const enVista = new IntersectionObserver((es) => es.forEach((x) => x.target.classList.toggle('en-vista', x.isIntersecting))); $$('.promo').forEach((a) => enVista.observe(a)); }
   const goCatalog = () => {
     const h = $('.header'), off = getComputedStyle(h).position === 'sticky' ? h.offsetHeight + parseFloat(getComputedStyle(h).top || 0) + 8 : 8;
     scrollTo({ top: $('#catalogo').getBoundingClientRect().top + scrollY - off, behavior: reduce ? 'auto' : 'smooth' });
   };
   function setFilter(o, scroll = true) {
-    if (PDP) {
-      // En la página de un producto, los filtros llevan al catálogo de la tienda.
+    if (PDP || !TIENDA_VISTA) {
+      // Fuera de la Tienda (producto o inicio), los filtros llevan al catálogo de la Tienda.
       const p = new URLSearchParams();
       const v = { ...S, ...o };
       if (v.q) p.set('q', v.q);
       if (v.cat) p.set('cat', v.cat);
       if (v.sub) p.set('sub', v.sub);
       if (v.brands && v.brands.size) p.set('marca', [...v.brands][0]);
-      location.href = location.pathname + '?tienda' + (p.toString() ? '&' + p : '');
+      const url = location.pathname + '?tienda' + (p.toString() ? '&' + p : '');
+      if (scroll) location.href = url; else location.replace(url); // al cargar, sin atrapar el botón Atrás
       return;
     }
     Object.assign(S, { page: 1 }, o);
