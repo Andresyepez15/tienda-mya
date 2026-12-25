@@ -3,9 +3,14 @@
    Confeti: canvas-confetti 1.9.4 (licencia ISC), en assets/lib.
    Se anima aunque el sistema pida menos movimiento (pedido del cliente, igual que la barra superior). */
 (function () {
-  var DESDE = '2026-12-24', HASTA = '2027-02-09'; // del montaje al martes de Carnaval: después se quitan solos
-  var d = new Date(), hoy = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  if (hoy < DESDE || hoy > HASTA) return;
+  // Temporadas en hora de Colombia: [se enciende, se apaga]. Fuera de ellas no se muestra nada.
+  // 2027 se apaga al empezar el miércoles de ceniza (10 de febrero); 2028, al terminar el 29 de febrero.
+  var TEMPORADAS = [['2026-12-24', '2027-02-10'], ['2028-01-01', '2028-03-01']].map(function (t) {
+    return t.map(function (dia) { return Date.parse(dia + 'T00:00:00-05:00'); });
+  });
+  var actual = TEMPORADAS.filter(function (t) { return Date.now() >= t[0] && Date.now() < t[1]; })[0];
+  if (!actual) return;
+  var FIN = actual[1];
 
   var COLORES = ['#e5322d', '#ffc816', '#1fa24a', '#1e7fd6', '#f7941d'];
   // cuadros de cada baile: cuántos, por fila y ancho (alto 330)
@@ -45,7 +50,7 @@
     '.crn-tela{margin-top:-1px;height:23px;background-image:' + svg(40, 23, tela) + ';background-size:auto 100%;background-position:20px 0;animation:crn-ondea2 2.7s ease-in-out infinite alternate!important}' +
     '.crn-adorno{position:absolute;top:2px;width:clamp(68px,calc((100vw - 1240px) / 2),124px);height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));transform-origin:50% 0;animation:crn-mece 2.6s ease-in-out infinite alternate!important}' +
     '.crn-adorno.i{left:4px}.crn-adorno.d{right:4px;animation-delay:-1.3s!important}' +
-    '.crn-lluvia{position:absolute;top:22px;width:84px;height:190px;background:' + svg(42, 64, confeti) + ';animation:crn-cae 3.2s linear infinite!important;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
+    '.crn-lluvia{position:absolute;top:22px;width:84px;height:100px;background:' + svg(42, 64, confeti) + ';animation:crn-cae 3.2s linear infinite!important;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
     '.crn-lluvia.i{left:0}.crn-lluvia.d{right:0;animation-delay:-1.6s!important}' +
     '.crn-piso,.crn-baila,.crn-mari{position:fixed;pointer-events:none;transition:opacity .35s,transform .35s}' +
     '.crn-piso{left:0;right:0;bottom:0;height:40px;z-index:29;background:' + svg(128, 40, piso) + ' repeat-x left bottom/auto 100%;box-shadow:0 -3px 10px rgba(10,14,30,.14)}' +
@@ -66,7 +71,7 @@
     // el desfile no se quita: el pie de página deja el espacio para que no lo tape
     '@media (min-height:461px){html body .footer{padding-bottom:160px}}@media (max-width:767px) and (min-height:461px){html body .footer{padding-bottom:124px}}' +
     // en celular bailan juntos a la derecha, sobre las fotos y no sobre los textos
-    '@media (max-width:767px){.crn-encaje{height:26px}.crn-tela{height:18px}.crn-adorno{width:54px}.crn-adorno.i,.crn-adorno.d{top:4px}.crn-adorno.i{left:2px}.crn-adorno.d{right:2px}.crn-lluvia{width:42px;height:120px}' +
+    '@media (max-width:767px){.crn-encaje{height:26px}.crn-tela{height:18px}.crn-adorno{width:54px}.crn-adorno.i,.crn-adorno.d{top:4px}.crn-adorno.i{left:2px}.crn-adorno.d{right:2px}.crn-lluvia{width:42px;height:72px}' +
     '.crn-piso{height:26px}.crn-baila,.crn-mari{bottom:3px}.crn-mari{left:auto;right:2px;height:106px}.crn-baila{right:66px;height:96px}' +
     'html.crn-alza body .wa-float{bottom:136px}html.crn-alza body .cart-float,html.crn-alza body .cart-float[hidden]{bottom:202px}}' +
     '@media (max-height:460px){.crn-baila,.crn-mari,.crn-piso,.crn-lluvia{display:none}}' +
@@ -89,6 +94,18 @@
     return e;
   }
 
+  var tema = document.querySelector('meta[name=theme-color]'), colorTema = tema && tema.content;
+
+  // ---------- si la página está abierta cuando llega la hora, se quita sin recargarla ----------
+  var reloj = setInterval(function () {
+    if (Date.now() < FIN) return;
+    clearInterval(reloj);
+    [].forEach.call(document.querySelectorAll('style'), function (e) { if (e.textContent.indexOf('.crn-') > -1) e.remove(); });
+    [].forEach.call(document.querySelectorAll('[class*="crn-"]'), function (e) { if (e !== document.documentElement) e.remove(); });
+    document.documentElement.classList.remove('crn-alza');
+    if (tema) tema.content = colorTema;
+  }, 1000);
+
   // ---------- arriba ----------
   var cielo = pieza('crn-cielo', document.body);
   document.body.insertBefore(cielo, document.body.firstChild);
@@ -106,11 +123,11 @@
   });
 
   pieza('crn-borde b', document.body);
-  var tema = document.querySelector('meta[name=theme-color]');
   if (tema && window.CSS && CSS.supports('-webkit-touch-callout', 'none')) tema.content = '#8f0c22'; // iPhone con iOS anterior al 26
 
   // ---------- el piso, los que bailan y el confeti: después de cargar la página, para no frenarla ----------
   addEventListener('load', function () {
+    if (Date.now() >= FIN) return;
     var suelo = pieza('crn-piso', document.body);
     var persona = function (clase, archivo, baile) {
       var e = pieza(clase, document.body), filas = Math.ceil(baile.n / baile.cols), actual = -1;

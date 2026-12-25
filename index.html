@@ -176,6 +176,17 @@ a.tb__slot:hover { background: rgba(255,255,255,.07); }
 .menu__links a:hover::after { transform: scaleX(1); }
 .menu__note { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 .menu__note .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+.menu__cats { display: inline-flex; align-items: center; gap: 10px; align-self: stretch; flex: none; margin: 6px 10px 0 0; padding: 0 16px 2px; border: 0; border-radius: 6px 6px 0 0; background: #f3f3f2; color: var(--txt); font: inherit; font-weight: 600; font-size: 14.5px; white-space: nowrap; cursor: pointer; }
+.menu__marca { width: 23px; height: 23px; flex: none; overflow: visible; filter: drop-shadow(0 2px 2px rgba(27,33,82,.3)); }
+.menu__marca path { fill: url(#g-marca); stroke: url(#g-marca); stroke-width: 2; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.menu__cats:is(:hover, [aria-expanded="true"]) path:nth-of-type(2) { transform: translate(14px, -14px); fill: #f7941d; stroke: #f7941d; }
+.menu__cats:is(:hover, [aria-expanded="true"]) path:nth-of-type(3) { transform: translate(-10px, 10px); }
+.menu__chev { width: 14px; height: 14px; flex: none; margin-left: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.menu__cats[aria-expanded="true"] .menu__chev { transform: rotate(180deg); }
+#mega-cats button { padding-block: 5px; }
+@media (max-width: 767px) { #mega-cats button { padding-block: 7px; } html:has(.mega.open) :is(.wa-float, .cart-float) { visibility: hidden; } }
+#mega-cats .ic { color: var(--navy-d); }
+.mega.open { max-height: calc(100vh - 210px); overflow: auto; overscroll-behavior: contain; }
 .mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; box-shadow: var(--shadow-lg); border-top: 1px solid var(--line); display: none; z-index: 45; }
 .mega.open { display: block; }
 .mega > .wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr) 260px; min-height: 420px; }
@@ -886,6 +897,8 @@ section.sec.cats-first { padding: 18px 0 0; }
   .promos { grid-template-columns: 1fr; }
   .promo { min-height: 220px; padding: 22px; }
   .promo img { width: 52%; }
+  html body .wrap.promos { width: 100%; max-width: none; margin-inline: 0; padding-inline: 0; gap: 0; }
+  html body .promos .promo { border-radius: 0; transform: none; box-shadow: none; }
   .steps { grid-template-columns: 1fr; }
   .logos { --per: 2; --gap: 12px; }
   .logo-card { height: 92px; }
@@ -1042,6 +1055,8 @@ html.is-tienda #main > #marcas { display: block; order: 3; border-top: 1px solid
   html.is-tienda .top__banner img { aspect-ratio: 2000 / 250; }
 }
 @media (max-width: 767px) { html.is-tienda #main > .top { display: block; order: 0; } }
+/* celular: las imágenes van pegadas al menú, sin franja blanca ni línea */
+@media (max-width: 767px) { html body .header { box-shadow: none; } html body #main > .top { padding-top: 0; } }
 @media (max-width: 767px) { .header .logo { justify-self: center; } .header .logo img { height: 48px; } }
 .verfiltros, .ocultar-col { display: none; }
 html.is-tienda .btn.verfiltros, html.is-tienda .btn.ocultar-col { background: var(--navy-d); color: #fff; box-shadow: none; font-weight: 700; }
@@ -1125,7 +1140,7 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
 </style>
 </head>
 <body>
-<script src="carnaval.js?v=10"></script>
+<script src="carnaval.js?v=11"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="ic-ilum" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="ic-cable" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="8.7" r="2.2"/><circle cx="9.1" cy="13.8" r="2.2"/><circle cx="14.9" cy="13.8" r="2.2"/></symbol>
@@ -1216,6 +1231,7 @@ html body h2#b4-h::after { content: ""; display: block; width: 64px; height: 4px
   <nav class="menu" aria-label="Categorías">
     <div class="wrap">
       <div class="menu__links">
+        <button type="button" id="mega-btn" class="menu__cats" aria-expanded="false" aria-controls="mega"><svg class="menu__marca" viewBox="4 16 248 244" aria-hidden="true"><defs><linearGradient id="g-marca" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="190" y2="255"><stop offset="0" stop-color="#1b2152"/><stop offset="1" stop-color="#0a4aa8"/></linearGradient></defs><path d="M65 24H171L140 129H33Z"/><path d="M176 70H246L229 128H159Z"/><path d="M25 150H97L83 199H11Z"/><path d="M103 150H212L181 253H72Z"/></svg>Categorías<svg class="menu__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>
         <a href="./" data-inicio>Inicio</a>
         <a href="?tienda" data-tienda>Tienda</a>
       </div>
@@ -1711,8 +1727,9 @@ const TIENDA = {
   carrusel($('#cats-box'), $('#cats'), $('#cats-dots'), $('#cats-prev'), $('#cats-next'), CATS.length);
 
   /* ---------- menú de categorías ---------- */
+  const CAT_IC = {"Iluminación":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/></g><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3zM9.8 19h4.4M10.8 21.5h2.4\"/>","Cables y conductores":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><circle cx=\"10\" cy=\"11\" r=\"7\"/></g><circle cx=\"10\" cy=\"11\" r=\"7\"/><circle cx=\"10\" cy=\"11\" r=\"3\"/><path d=\"M10 18h7a3 3 0 0 0 3-3v-2M18.5 13v-3M21.5 13v-3\"/>","Protección y tableros":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/></g><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8v4M12 8v4M15 8v4M9 16.5h6\"/>","Tomas e interruptores":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/></g><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/><path d=\"M9 8.5v4M15 8.5v4M12 16v.5\"/>","Canalización":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><path d=\"M4 4h6v7a3 3 0 0 0 3 3h7v6h-7a9 9 0 0 1-9-9z\"/></g><path d=\"M4 4h6v7a3 3 0 0 0 3 3h7v6h-7a9 9 0 0 1-9-9zM3 4h8M20 13v8\"/>","Conexión y puesta a tierra":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><path d=\"M5 12h14l-3 4H8z\"/></g><path d=\"M12 3v9M5 12h14M8 16h8M11 20h2\"/>","Control y arranque":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></g><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5M9 9.2a4 4 0 1 0 6 0\"/>","Ferretería y fijaciones":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><path d=\"M7 3h10l1 4H6z\"/></g><path d=\"M7 3h10l1 4H6zM10 7v11l2 3 2-3V7M10 10.5l4 1.2M10 14l4 1.2\"/>","Herrajería":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><rect x=\"3\" y=\"9\" width=\"18\" height=\"4\" rx=\"1\"/></g><rect x=\"3\" y=\"9\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M6 9V5M12 9V5M18 9V5M5 5h2M11 5h2M17 5h2M12 13v8M8 13l4 4 4-4\"/>","Energía solar y respaldo":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><path d=\"M6 11h12l3 8H3z\"/></g><path d=\"M6 11h12l3 8H3zM12 11v8M4.6 15h14.8M12 3v2M6.5 5l1.3 1.3M17.5 5l-1.3 1.3M9.5 8.5a2.5 2.5 0 0 1 5 0\"/>","Transformadores y medición":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><circle cx=\"12\" cy=\"13\" r=\"8\"/></g><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 13l4-3M7 13h1M16 13h1M12 8v1M9 3h6M12 3v2\"/>","Capacitores":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><rect x=\"6\" y=\"7\" width=\"12\" height=\"14\" rx=\"3\"/></g><rect x=\"6\" y=\"7\" width=\"12\" height=\"14\" rx=\"3\"/><path d=\"M9 7V3M15 7V3M6 11h12\"/>","Ventilación":"<g style=\"fill:#f7941d;fill-opacity:.3;stroke:none\"><path d=\"M12 12c-1-4 0-8 3-8s3 5-3 8zM12 12c4 1 7 4 5.5 6.5S12 18 12 12zM12 12c-3 3-7 4-8.5 1.500S6 8 12 12z\"/></g><path d=\"M12 12c-1-4 0-8 3-8s3 5-3 8zM12 12c4 1 7 4 5.5 6.5S12 18 12 12zM12 12c-3 3-7 4-8.5 1.500S6 8 12 12z\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/>"};
   const subsOf = (c) => { const m = {}; D.forEach(i => { if (i.c === c) m[i.sc] = (m[i.sc] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-  $('#mega-cats').innerHTML = CATS.map((x, k) => `<button type="button" data-mega="${esc(x.c)}" class="${k ? '' : 'on'}"><svg class="ic" aria-hidden="true"><use href="#ic-${x.ic}"/></svg>${esc(x.c)}<span class="n">${x.n}</span></button>`).join('');
+  $('#mega-cats').innerHTML = CATS.map((x, k) => `<button type="button" data-mega="${esc(x.c)}" class="${k ? '' : 'on'}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${CAT_IC[x.c] || ''}</svg>${esc(x.c)}<span class="n">${x.n}</span></button>`).join('');
   function megaShow(c) {
     const x = CAT[c]; if (!x) return;
     $$('#mega-cats button').forEach(b => b.classList.toggle('on', b.dataset.mega === c));
@@ -2395,7 +2412,9 @@ const TIENDA = {
     if (pq && on('[data-pq-inc]')) { pq.value = (+pq.value || 0) + 1; return; }
     if (pq && on('[data-pq-dec]')) { pq.value = Math.max(1, (+pq.value || 1) - 1); return; }
     if (pq && (el = on('[data-pq-add]'))) { add(el.dataset.pqAdd, Math.max(1, Math.round(+pq.value || 1))); return; }
-    if ((el = on('[data-mega]'))) { if (mobile()) setFilter({ cat: el.dataset.mega, sub: '', q: '', brands: new Set() }); else megaShow(el.dataset.mega); return; }
+    // desde el menú de categorías se va a la Tienda, no al catálogo del inicio
+    if (!TIENDA_VISTA && (el = on('.mega [data-mega], .mega [data-cat]'))) { e.preventDefault(); const q = new URLSearchParams({ cat: el.dataset.mega || el.dataset.cat }); if (el.dataset.sub) q.set('sub', el.dataset.sub); location.href = location.pathname + '?tienda&' + q; return; }
+    if ((el = on('[data-mega]'))) { megaOpen(false); setFilter({ cat: el.dataset.mega, sub: '', q: '', brands: new Set() }); return; }
     if (on('#mega-btn')) { megaOpen(!mega.classList.contains('open')); return; }
     if ((el = on('[data-cat]'))) { e.preventDefault(); closeQv(); setFilter({ cat: el.dataset.cat, sub: el.dataset.sub || '', q: '', brands: new Set() }); return; }
     if ((el = on('[data-brand]'))) { e.preventDefault(); setFilter({ brands: new Set([el.dataset.brand]), cat: '', sub: '', q: '' }); return; }

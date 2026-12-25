@@ -271,6 +271,6 @@ if (!h.includes('const carrusel =')) h = h.replace(/^([ \t]*)if \(y < desde \|\|
 // en Inicio el buscador se oculta al pasar las tarjetas de líneas de producto (canalización)
 if (!h.includes('const lineas =')) h = h.replace(/^([ \t]*)if \(y < desde \|\| \(hd\.contains/m, (m, s) => s + "const lineas = !document.documentElement.classList.contains('is-tienda') && document.querySelector('.promos'); if (lineas && lineas.offsetHeight) desde = lineas.getBoundingClientRect().bottom + y - hd.offsetHeight;" + (h.includes('\r\n') ? '\r\n' : '\n') + m);
 // adornos del Carnaval de Barranquilla (se quitan solos después del martes de Carnaval)
-if (!h.includes('carnaval.js')) h = h.replace('<body>', () => '<body>' + (h.includes('\r\n') ? '\r\n' : '\n') + '<script src="carnaval.js?v=10"></script>');
-h = h.replace(/<script src="carnaval\.js\?v=\d+"><\/script>/, '<script src="carnaval.js?v=10"></script>');
+if (!h.includes('carnaval.js')) h = h.replace('<body>', () => '<body>' + (h.includes('\r\n') ? '\r\n' : '\n') + '<script src="carnaval.js?v=11"></script>');
+h = h.replace(/<script src="carnaval\.js\?v=\d+"><\/script>/, '<script src="carnaval.js?v=11"></script>');
 fs.writeFileSync('index.html', h);
